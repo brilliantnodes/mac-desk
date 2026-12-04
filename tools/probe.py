@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 args = sys.argv[2:]
 RUNS = int(args[args.index("--runs") + 1]) if "--runs" in args else 5
 THREADS = int(args[args.index("--threads") + 1]) if "--threads" in args else 6
-CASES = [("s1", 2, "MAE"), ("s2", 1, "MAE"), ("s3", 1, "NOT_MAE"), ("s4", 1, "NOT_MAE"), ("s5", 1, "MAE"), ("s6", 1, "UNCLEAR"), ("s8", 1, "MAE")]
+CASES = [("s1", 2, "MAE"), ("s2", 1, "MAE"), ("s3", 1, "NOT_MAE"), ("s4", 1, "NOT_MAE"), ("s5", 1, "MAE"), ("s6", 1, "UNCLEAR"), ("s8", 1, "MAE"),
+         ("h1", 1, "MAE"), ("h2", 1, "NOT_MAE"), ("h3", 1, "MAE"), ("h4", 1, "MAE")]  # h1-h4: held out, never used to tune the prompt
 
 
 def figs(slug, k):
@@ -103,7 +104,9 @@ def main():
         out = res.get("result") if isinstance(res.get("result"), dict) else {}
         status = res.get("status")
         if status in ("ACCEPTED", "FINALIZED") and res.get("execution") != "SUCCESS":
-            status = "STUDIO_ERROR"  # the GenVM itself failed (module crash), not the contract's rules
+            err = str(res.get("result"))
+            # only a crash of the GenVM or its web/LLM modules is Studio's; any other error is the contract's and counts as a miss
+            status = "STUDIO_ERROR" if ("GenVM crashed" in err or "module error" in err or "sending request to module" in err) else "CONTRACT_ERROR"
         row = {"story": slug, "quarter": k, "expected": want, "run": n, "attempt": a, "probe": addr, "deploy_tx": dtx, "tx": tx, "status": status,
                "execution": res.get("execution"), "result": out, "error": None if out else str(res.get("result"))[:300], "votes": res.get("votes") or {}}
         log(f"[{slug} #{n}.{a}] {status} {out or row['error'][:120]}")
@@ -128,9 +131,12 @@ def main():
                               "all_expected": bool(verdicts) and all(v == want for v in verdicts),
                               "studio_failures": [r["status"] for r in rows if r["status"] in INFRA],
                               "votes": {x: sum(1 for v in votes if v == x) for x in sorted(set(votes))}}
-    rec["summary"] = {"rulings": sum(len(c["verdicts"]) for c in rec["cases"].values()),
+    rec["summary"] = {"attempted_runs": len(jobs), "rulings": sum(len(c["verdicts"]) for c in rec["cases"].values()),
                       "as_expected": sum(c["expected_count"] for c in rec["cases"].values()),
-                      "studio_failures": sum(len(c["studio_failures"]) for c in rec["cases"].values())}
+                      "studio_failures": sum(len(c["studio_failures"]) for c in rec["cases"].values()),
+                      "held_out": {"cases": [c for c, _k, _w in CASES if c.startswith("h")],
+                                   "as_expected": sum(rec["cases"][c]["expected_count"] for c, _k, _w in CASES if c.startswith("h")),
+                                   "rulings": sum(len(rec["cases"][c]["verdicts"]) for c, _k, _w in CASES if c.startswith("h"))}}
     rec["finished"] = utc()
     out = ROOT / "examples" / "probe-studio.json"
     out.write_text(json.dumps(rec, indent=1, default=str))

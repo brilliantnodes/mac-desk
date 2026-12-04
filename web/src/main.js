@@ -116,7 +116,7 @@ const STEPS = [
   ["ACCEPTED", "Accepted", "A majority agreed; the new state is recorded."], ["FINALIZED", "Finalized", "The appeal window has passed; finality marks arrive now."],
 ];
 const ORDER = STEPS.map((s) => s[0]);
-const BAD = { UNDETERMINED: "No majority was reached, so nothing changed. Send it again while the window is open.", CANCELED: "The transaction was cancelled. Nothing changed.", LEADER_TIMEOUT: "The leader did not answer in time; check the explorer before trying again.", VALIDATORS_TIMEOUT: "The validators did not answer in time; check the explorer before trying again." };
+const BAD = { UNDETERMINED: "No majority was reached, so nothing is recorded for now. You may send it again while the window is open: the contract refuses a step that is no longer allowed.", CANCELED: "The transaction was cancelled. Nothing changed.", LEADER_TIMEOUT: "The leader did not answer in time; check the explorer before trying again.", VALIDATORS_TIMEOUT: "The validators did not answer in time; check the explorer before trying again." };
 const statusOf = (tx) => String(tx?.statusName ?? tx?.status_name ?? "").toUpperCase();
 function drawSteps(cur, failed) {
   const ol = $("steps"); ol.replaceChildren(); const at = ORDER.indexOf(cur);
