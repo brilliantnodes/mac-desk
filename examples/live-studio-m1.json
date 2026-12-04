@@ -1,0 +1,508 @@
+{
+ "net": "studio",
+ "name": "m1",
+ "base": "https://brilliantnodes.github.io/mac-desk",
+ "windows": {
+  "funding": 4,
+  "read": 10,
+  "claim": 12,
+  "response": 3,
+  "ruling": 15,
+  "appeal": 5,
+  "appeal_ruling": 15,
+  "termination": 5
+ },
+ "desks": {
+  "desk1": {
+   "address": "0x6134582Dd49F147986D389D82734139ADE7E7A36",
+   "tx": "0x714e1d90d9cd51ba4b26ab5b88d17659501ad6f07eb99e9195bf1ab55e25e2ed",
+   "deals": [
+    "s1",
+    "s0",
+    "s7"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   }
+  },
+  "desk2": {
+   "address": "0x48789CCF96F07bbc4a59c067299cFcB983837da1",
+   "tx": "0x89ff07f45244cc0bdb497d3854367066c05eeb57b3c7112c55a4698f3f2bee05",
+   "deals": [
+    "s2",
+    "s3"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   }
+  },
+  "desk3": {
+   "address": "0xcc6836c8b3F678Dc8A84595604ABe05682055188",
+   "tx": "0x30c16f9dd72b2a04812862f513fc8a540115e67445c30ec1e9cf53730ed4c128",
+   "deals": [
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   }
+  }
+ },
+ "accounts": {
+  "s1-seller": "0x685c1A33238dcd2E6aB0f5999cE034C02ebc548a",
+  "s1-buyer": "0x1aa211F313e3515981741Dfed82B39c0d5f916EF",
+  "s1-keeper": "0x2D654ca3e0e247416069F9647567e0F0b954f292",
+  "s0-seller": "0x7922041c952309aE0f582bB25Ae02E308A18daEa",
+  "s0-buyer": "0xd4fB2abE32d4b6A296ae494dE5b4bb3eB9026c2f",
+  "s0-keeper": "0x544a4D79C31df3Bb401edCa9835333ee051a16D6",
+  "s7-seller": "0x257Be059Ef905B55bf8A6A390B98f805631EC5A0",
+  "s7-buyer": "0xa72aBBa7d2AdFEb8fC08FA77a2Ea1Ed457d373BE",
+  "s7-keeper": "0xec7154EfBbb4FBcb0C9b152B051AA4e2aa09A7D7",
+  "s2-seller": "0x4f98AEc8b42009B25C2f17DDc9f9B858F507bB1C",
+  "s2-buyer": "0xD907B961fdd56bc8b49564380FF055dDEa1BBfcB",
+  "s2-keeper": "0xb7b8F3392b5901C1197f662Df246DC48700dE450",
+  "s3-seller": "0x3079b073e7Ec9d3B9C1179dDE44Bb54cBd3F0d64",
+  "s3-buyer": "0x3E2bd1efd424b93bD194fe7ECa941Dc23Ed1B78b",
+  "s3-keeper": "0x3d12938f644aD34102dE1eC58c5299B2fdb3a3AF",
+  "s4-seller": "0x6eaaC763150D820dc80Fbc40Becd7Cc978a1D652",
+  "s4-buyer": "0xa57dB14dcb2096eB5e2A2f80fD330A1Fe18dB9B9",
+  "s4-keeper": "0xDf7d82f7F81C95e33755bE98D66eBCAF782c2AEA",
+  "s5-seller": "0x2Bd7e6434539d111422533630e1dA800ad86a44C",
+  "s5-buyer": "0xD4221a310161F4AC1C4c86761688fef5b181D449",
+  "s5-keeper": "0x55f7bFf151E2CFb13BB92E6D51c92881C3eb6104",
+  "s6-seller": "0xa9cB77C8CaEAD432CAf873f2A9174bD30525Db97",
+  "s6-buyer": "0xfF9ebe9D23aCF762D97bDDE03FD92a15b991206a",
+  "s6-keeper": "0x06aD63cc313bD48df6d8f1b8166FA9aA1a7b0866",
+  "deployer": "0x667098b28BbAC268Cb54eDEe277f2b78d0801Be3"
+ },
+ "deals": {
+  "s1": {
+   "story": "s1",
+   "title": "Plant failure",
+   "expect": "claim on quarter 1 REFUSED (DURATION); claim on quarter 2 MAE; the seller appeals; MAE; TERMINATED",
+   "desk": "desk1",
+   "events": [],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Heron",
+    "target_name": "Calder Generics plc",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845002CALDERGEN0134",
+    "buyer": "0x1aa211F313e3515981741Dfed82B39c0d5f916EF",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-04 19:25"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-04 19:28"
+     },
+     {
+      "period_end": "2027-06-30",
+      "publish_at": "2026-12-04 20:23"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/s1/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/s1/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/s1/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 5,
+     "appeal_ruling": 15,
+     "termination": 5
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000"
+   },
+   "opened": {
+    "closing_from": "2026-12-04 20:45",
+    "deal": 0,
+    "funding_until": "2026-12-04 19:23",
+    "ok": true
+   }
+  },
+  "s0": {
+   "story": "s0",
+   "title": "The buyer never funds",
+   "expect": "VOID",
+   "desk": "desk1",
+   "events": [],
+   "deal": 1,
+   "terms": {
+    "deal_name": "Project Wren",
+    "target_name": "Kestrel Generics Ltd",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845005KESTRELGN0081",
+    "buyer": "0xd4fB2abE32d4b6A296ae494dE5b4bb3eB9026c2f",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-04 19:25"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-04 19:28"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/s0/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/s0/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/s0/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 5,
+     "appeal_ruling": 15,
+     "termination": 5
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000"
+   },
+   "opened": {
+    "closing_from": "2026-12-04 19:50",
+    "deal": 1,
+    "funding_until": "2026-12-04 19:23",
+    "ok": true
+   }
+  },
+  "s7": {
+   "story": "s7",
+   "title": "Results never filed in the agreed form",
+   "expect": "quarter 0 not read (N_FORMAT); report_missing; TERMINATED",
+   "desk": "desk1",
+   "events": [],
+   "deal": 2,
+   "terms": {
+    "deal_name": "Project Corrib",
+    "target_name": "Corrib Diagnostics Ltd",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845007CORRIBDX00041",
+    "buyer": "0xa72aBBa7d2AdFEb8fC08FA77a2Ea1Ed457d373BE",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-04 19:25"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-04 19:28"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/s7/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/s7/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/s7/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 5,
+     "appeal_ruling": 15,
+     "termination": 5
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000"
+   },
+   "opened": {
+    "closing_from": "2026-12-04 19:50",
+    "deal": 2,
+    "funding_until": "2026-12-04 19:23",
+    "ok": true
+   }
+  },
+  "s2": {
+   "story": "s2",
+   "title": "The company blames the industry",
+   "expect": "MAE; the buyer waives; CLOSED at once",
+   "desk": "desk2",
+   "events": [],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Fjord",
+    "target_name": "Halvorsen Biologics ASA",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845004HALVORSN00716",
+    "buyer": "0xD907B961fdd56bc8b49564380FF055dDEa1BBfcB",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-04 19:26"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-04 19:29"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/s2/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/s2/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/s2/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 5,
+     "appeal_ruling": 15,
+     "termination": 5
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000"
+   },
+   "opened": {
+    "closing_from": "2026-12-04 19:51",
+    "deal": 0,
+    "funding_until": "2026-12-04 19:24",
+    "ok": true
+   }
+  }
+ },
+ "steps": [
+  {
+   "story": "s1",
+   "deal": null,
+   "desk": "desk1",
+   "at": "2026-12-04 19:19:24",
+   "from": "0x685c1A33238dcd2E6aB0f5999cE034C02ebc548a",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Heron\", \"target_name\": \"Calder Generics plc\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845002CALDERGEN0134\", \"buyer\": \"0x1aa211F313e3515981741Dfed82B39c0d5f916EF\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-04 19:25\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-04 19:28\"}, {\"period_end\": \"2027-06-30\", \"publish_at\": \"2026-12-04 20:23\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/s1/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/s1/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/s1/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 5, \"appeal_ruling\": 15, \"termination\": 5}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\"}"
+   ],
+   "value": "0",
+   "tx": "0xf1845b5dfa6236dc6d04989083fc0e2a8e41f628ac3efc5d89c420d88c273cbe",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-04 20:45",
+    "deal": 0,
+    "funding_until": "2026-12-04 19:23",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  },
+  {
+   "story": "s0",
+   "deal": null,
+   "desk": "desk1",
+   "at": "2026-12-04 19:19:43",
+   "from": "0x7922041c952309aE0f582bB25Ae02E308A18daEa",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Wren\", \"target_name\": \"Kestrel Generics Ltd\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845005KESTRELGN0081\", \"buyer\": \"0xd4fB2abE32d4b6A296ae494dE5b4bb3eB9026c2f\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-04 19:25\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-04 19:28\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/s0/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/s0/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/s0/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 5, \"appeal_ruling\": 15, \"termination\": 5}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\"}"
+   ],
+   "value": "0",
+   "tx": "0x13dc55a8591cf67e4a314ce01eff232944294b7ce9ac03d2c14bf538ccfabaf3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-04 19:50",
+    "deal": 1,
+    "funding_until": "2026-12-04 19:23",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   }
+  },
+  {
+   "story": "s1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-04 19:20:03",
+   "from": "0x1aa211F313e3515981741Dfed82B39c0d5f916EF",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0xd4ea5be15d277b72cfd6404bf1376b740c8831b97ff8e2a76a39272f450e6ba6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-04 20:45",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "expect": "LIVE"
+  },
+  {
+   "story": "s7",
+   "deal": null,
+   "desk": "desk1",
+   "at": "2026-12-04 19:20:37",
+   "from": "0x257Be059Ef905B55bf8A6A390B98f805631EC5A0",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Corrib\", \"target_name\": \"Corrib Diagnostics Ltd\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845007CORRIBDX00041\", \"buyer\": \"0xa72aBBa7d2AdFEb8fC08FA77a2Ea1Ed457d373BE\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-04 19:25\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-04 19:28\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/s7/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/s7/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/s7/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 5, \"appeal_ruling\": 15, \"termination\": 5}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\"}"
+   ],
+   "value": "0",
+   "tx": "0x70dc53db68e5f47462d688ee1fdf3480299226f4b7224b7748e6cf8db1c2f054",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-04 19:50",
+    "deal": 2,
+    "funding_until": "2026-12-04 19:23",
+    "ok": true
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  },
+  {
+   "story": "s2",
+   "deal": null,
+   "desk": "desk2",
+   "at": "2026-12-04 19:20:41",
+   "from": "0x4f98AEc8b42009B25C2f17DDc9f9B858F507bB1C",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Fjord\", \"target_name\": \"Halvorsen Biologics ASA\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845004HALVORSN00716\", \"buyer\": \"0xD907B961fdd56bc8b49564380FF055dDEa1BBfcB\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-04 19:26\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-04 19:29\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/s2/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/s2/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/s2/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 5, \"appeal_ruling\": 15, \"termination\": 5}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\"}"
+   ],
+   "value": "0",
+   "tx": "0x266a3f9ede626f9b5c5fc6026e916853714c50f739b178b543650297014d8d70",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-04 19:51",
+    "deal": 0,
+    "funding_until": "2026-12-04 19:24",
+    "ok": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  }
+ ],
+ "started": "2026-12-04 19:17:12"
+}
