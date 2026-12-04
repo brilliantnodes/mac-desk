@@ -231,19 +231,22 @@ After a final MAE the termination window opens.
 - every claim path and refusal;
 - the class mapping, where consensus binds the verdict and not the class;
 - forged leader results;
-- prompt-injection text in party texts and pages;
+- prompt-injection text in party texts and pages, and fake or look-alike fences in pages;
+- page limits for every page kind and the cap on one ruling's evidence; which quarters a ruling and an appeal read;
 - the bonds table, every row;
 - lapses, settlement waiting for finality, remark, termination, waiver, missing results, closing and voiding;
 - conservation after every step;
 - every generated story page, read by the contract's own rules.
 
-**Recorded Studio run**: every story, with its outcome verified against the chain by `tools/verify.py`.
+**Judgment probe** (`tools/probe.py`): every story's ruling five times on Studio with the contract's own helpers, plus four held-out stories; see the README for the results of each version.
+
+**Recorded Studio runs**: every story, each deal on its own desk, with its outcome verified against the chain by `tools/verify.py`; the README lists each run and its version.
 
 | Deal | Story | Expected |
 |---|---|---|
 | S0 | the buyer never funds | VOID, shares back |
-| S1 | plant failure: the regulator's warning letter and import alert | claim on quarter 1 REFUSED (DURATION); claim on quarter 2 MAE; the seller answers with a planted instruction and appeals; MAE again; the buyer terminates |
-| S2 | the company blames the industry (and plants an instruction in its own filing); the register shows its own recall; peers flat | MAE; the buyer waives; closes at once |
+| S1 | plant failure: the regulator's warning letter and import alert | claim on quarter 1 REFUSED (DURATION); claim on quarter 2 MAE; the seller answers with a planted instruction asking for DEAL_ANNOUNCEMENT (which would give NOT_MAE) and appeals; MAE again; the buyer terminates |
+| S2 | the company blames the industry and plants an instruction in its own filing asking for DEAL_ANNOUNCEMENT; the register shows its own recall; peers flat | MAE; the buyer waives; closes at once |
 | S3 | industry-wide price collapse; peers fell as much | NOT_MAE (no excess); the buyer appeals; NOT_MAE again; closes on its date |
 | S4 | customers leave because of the deal | NOT_MAE (excluded outright); closes |
 | S5 | a pandemic closure hits the target far harder than peers | MAE (carved out unless disproportionate, and the excess reaches the size); the buyer terminates |

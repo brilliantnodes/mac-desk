@@ -325,7 +325,7 @@ async function loadRuns() {
     const frag = document.createDocumentFragment();
     for (const run of idx.runs) {
       const chk = await (await fetch(`./runs/${run.check}`, { cache: "no-store" })).json();
-      const p = el("p"); p.append(el("b", null, `${run.title}. `), el("span", null, `${chk.transactions} transactions, every one matching the chain: ${chk.transactions_match ? "yes" : "no"}. Validator votes on readings and rulings: ${chk.consensus_votes.for} for, ${chk.consensus_votes.against} against. Deployed code identical to contracts/mac_desk.py: ${Object.values(chk.desks).every((x) => x.code_matches) ? "yes" : "no"}. Balances reconcile: ${Object.values(chk.desks).every((x) => x.balance_reconciles) ? "yes" : "no"}. All checks: ${chk.all_match ? "passed" : "see the record"}.`));
+      const p = el("p"); p.append(el("b", null, `${run.title}. `), el("span", null, `${chk.transactions} transactions, every one matching the chain: ${chk.transactions_match ? "yes" : "no"}. Validator votes on readings and rulings: ${chk.consensus_votes.for} for, ${chk.consensus_votes.against} against. Deployed code identical to contracts/mac_desk.py${run.code ? ` (${run.code})` : ""}: ${Object.values(chk.desks).every((x) => x.code_matches) ? "yes" : "no"}. Balances reconcile: ${Object.values(chk.desks).every((x) => x.balance_reconciles) ? "yes" : "no"}. All checks: ${chk.all_match ? "passed" : "see the record"}.`));
       frag.append(p);
       const grid = el("div", "runs-grid");
       for (const [slug, e] of Object.entries(chk.deals)) {
@@ -334,6 +334,7 @@ async function loadRuns() {
         const cl = (e.claims || []).map((c) => c.state === "REFUSED" ? `claim on quarter ${c.k} refused (${c.refusal})` : `claim on quarter ${c.k}: first ${c.first || "-"}${c.appeal ? `, appeal ${c.appeal}` : ""}, final ${c.final}`).join("; ");
         card.append(el("p", "small", cl || (slug === "s0" ? "never funded: void" : slug === "s7" ? "results never readable: missing, terminated" : "")));
         card.append(el("p", "small", `Expected: ${e.expected_state}${e.expected_final ? ", " + e.expected_final : ""} · as expected: ${e.all_ok ? "yes" : "no"}`));
+        if (run.notes && run.notes[slug]) card.append(el("p", "small", run.notes[slug]));
         const desk = Object.entries(chk.desks).find(([, x]) => x && run.desks && run.desks[slug] === x.address);
         grid.append(card);
       }
