@@ -248,8 +248,9 @@ function drawDeal(d, terms) {
       const r = d.readings[String(q.k)]; const pub = parseUTC(q.publish_at), ru = parseUTC(q.read_until), cu = parseUTC(q.claim_until);
       if ((!r || r.kind !== "RESULTS") && now >= pub && now < ru) doit(`Read quarter ${q.k}`, "", anyone, "read", [d.id, q.k], 0n, `Read quarter ${q.k}: the validators render the results page and the peer page`);
       if ((!r || r.kind !== "RESULTS") && now < pub) acts.append(el("span", "small", `Quarter ${q.k} is published ${rel(pub)}. `));
-      if ((!r || r.kind !== "RESULTS") && now >= ru && !d.term_until && !open && !(d.missing || []).includes(q.k)) doit(`Report quarter ${q.k} missing`, "warn", anyone, "report_missing", [d.id, q.k], 0n, `Report quarter ${q.k}'s results missing`);
-      if (r && r.kind === "RESULTS" && q.k >= 1 && now < cu && !open && !d.term_until && !d.claims.some((c) => c.k >= q.k && c.state !== "REFUSED")) {
+      const running = d.term_until && now < d.term_until;
+      if ((!r || r.kind !== "RESULTS") && now >= ru && now < parseUTC(d.report_until[q.k]) && !running && !d.waived && !open && !(d.missing || []).includes(q.k) && !(r && r.target_seen)) doit(`Report quarter ${q.k} missing`, "warn", anyone, "report_missing", [d.id, q.k], 0n, `Report quarter ${q.k}'s results missing`);
+      if (r && r.kind === "RESULTS" && q.k >= 1 && now < cu && !open && !running && !d.waived && !d.claims.some((c) => c.k >= q.k && c.state !== "REFUSED")) {
         if (r.marked && d.readings[String(q.k - 1)] && d.readings[String(q.k - 1)].marked) doit(`Claim an MAE ending with quarter ${q.k} (buyer, bond 0.2)`, "warn", B, "claim", [d.id, q.k, CLAIM_TEXT], BOND, `The buyer claims an MAE on quarters ${q.k - 1} and ${q.k}`);
         else acts.append(el("span", "small", "Waiting for the readings to be finalized before a claim. "));
       }
@@ -277,9 +278,10 @@ function drawDeal(d, terms) {
       }
     }
     if (d.term_until && now < d.term_until) { doit(`Terminate (buyer) · ${d.term_reason}`, "warn", B, "terminate", [d.id], 0n, "The buyer terminates"); acts.append(el("span", "small", `Termination right until ${rel(d.term_until)}; letting it pass is a waiver and the deal can close at once. `)); }
-    const waived = d.term_until && now >= d.term_until;
-    if (!open && (!d.term_until || waived) && (waived || now >= parseUTC(d.closing_from))) doit("Close the deal", "go", anyone, "close", [d.id], 0n, "Close: price to the seller, shares to the buyer");
-    else if (!open && !d.term_until) acts.append(el("span", "small", `The deal closes from ${d.closing_from.slice(11)} UTC (${rel(parseUTC(d.closing_from))}). `));
+    const running = d.term_until && now < d.term_until;
+    const unreadOpen = d.schedule.some((q) => { const r = d.readings[String(q.k)]; return (!r || r.kind !== "RESULTS") && !(d.missing || []).includes(q.k) && now < parseUTC(d.report_until[q.k]); });
+    if (!open && !running && (d.waived || (now >= parseUTC(d.closing_from) && !unreadOpen))) doit("Close the deal", "go", anyone, "close", [d.id], 0n, "Close: price to the seller, shares to the buyer");
+    else if (!open && !running) acts.append(el("span", "small", `The deal closes from ${d.closing_from.slice(11)} UTC (${rel(parseUTC(d.closing_from))}). `));
   }
   if (["CLOSED", "TERMINATED", "VOID"].includes(d.state)) acts.append(el("span", "small", `Ended ${hhmm(d.ended_at)}: ${d.ended_how}. Withdraw what was credited from the accounts card.`));
   box.append(acts);

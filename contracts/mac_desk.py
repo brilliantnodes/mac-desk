@@ -21,8 +21,8 @@ and closing the buyer may claim a material adverse effect.
   2. READINGS (code only, no model). After a quarter's publication time anyone
      asks the validators to read the target's results page and the peer
      index page. Plain Python applies closed rules (get_rules): the publisher
-     anchor, the LEI lines, one fixed results template and one fixed peer
-     template, status words, footnote marks, the number format. Validators
+     anchor (the target's name), the LEI lines, one fixed results template and one
+     fixed peer template, status words, footnote marks, the number format. Validators
      accept only an exactly equal reading. Two flags are then computed with
      exact integers: size (the decline reaches size_bps) and excess (the
      decline beyond the peer median reaches size_bps: only the incremental
@@ -139,12 +139,9 @@ GENERAL_WORDS = {
 VERDICTS = ("MAE", "NOT_MAE", "UNCLEAR")
 RANK = {"NOT_MAE": 0, "UNCLEAR": 1, "MAE": 2}  # from the buyer's side
 UNEXPLAINED = ("MAE", "UNCLEAR")
-DEAL_STATES = ("FUNDING", "LIVE", "CLOSED", "TERMINATED", "VOID")
-CLAIM_STATES = ("REFUSED", "OPEN", "RULED", "APPEALED", "SETTLED")
 READ_REASONS = ("N_DARK", "N_TOO_LONG", "N_WRONG_PAGE", "N_NO_LEI", "N_TOO_MANY", "N_FORMAT", "N_DUPLICATE", "N_STATUS", "N_FOOTNOTE",
-                "N_BASE", "P_DARK", "P_TOO_LONG", "P_WRONG_PAGE", "P_FORMAT", "P_DUPLICATE")
+                "N_BASE", "P_DARK", "P_TOO_LONG", "P_WRONG_PAGE", "P_FORMAT", "P_DUPLICATE", "P_STATUS")
 RULE_REASONS = ("E_DARK", "E_TOO_LONG", "E_WRONG_PAGE", "R_DARK", "R_TOO_LONG", "R_WRONG_PAGE", "N_JUDGMENT")
-REFUSALS = ("EARLY_QUARTER", "SIZE", "DURATION")  # recorded; a missing or unfinalized reading is refused without a record
 STATUS_PREFIXES = ("withdraw", "supersed", "restat", "correct", "amend", "revis", "error", "erroneous", "preliminar", "estimat", "provisional")
 
 MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
@@ -512,10 +509,7 @@ def _percent_bps(text: str):
     whole, dot, frac = text.partition(".")
     if not dot or len(frac) != 1 or not _digits(frac) or not _digits(whole) or len(whole) > 4 or (len(whole) > 1 and whole[0] == "0"):
         return None
-    v = int(whole) * 100 + int(frac) * 10
-    if sign < 0 and v == 0:
-        return None
-    return sign * v
+    return sign * (int(whole) * 100 + int(frac) * 10)  # '-0.0' and '+0.0' read as 0
 
 
 # ------------------------------------------------------------------ HTML render: footnote marks (DividendDeclared)
@@ -724,6 +718,12 @@ def _claim_until(t: dict, k: int) -> int:
     return _read_until(t, k) + t["windows"]["claim"] * 60
 
 
+def _report_until(t: dict, k: int) -> int:
+    """A quarter left unread can be reported missing from the end of its read window until this time,
+    which is also when the termination right it gives ends (fixed by the calendar, not by the call)."""
+    return _read_until(t, k) + t["windows"]["termination"] * 60
+
+
 def _closing_from(t: dict) -> int:
     """Closing opens when the last quarter's claim window has closed."""
     return _claim_until(t, len(t["quarters"]) - 1)
@@ -765,7 +765,8 @@ def _definition(t: dict) -> str:
 
 
 def _strip_lei(line: str, lei: str) -> str:
-    """The line with its LEI marker taken out: '(LEI x)', 'LEI x', '(x)' or 'x'."""
+    """The line with its first LEI marker taken out, wherever it stands: '(LEI x)', '(LEI: x)', 'LEI: x', 'LEI x', '(x)'
+    or the bare LEI; then spaces before ':', ',' and ')' are closed."""
     low = lei.lower()
     for form in (f"(lei {low})", f"(lei: {low})", f"lei: {low}", f"lei {low}", f"({low})", low):
         i = line.find(form)
@@ -829,9 +830,21 @@ def _match_peer(t: dict, k: int, line: str):
     return _percent_bps(s[j + 2:])
 
 
-def _status_word(line: str) -> bool:
+def _status_word(line: str, name: str = "") -> bool:
+    """A word starting with a status prefix, the company's or index's own name taken out first
+    (so that a name such as 'Correct Craft plc' does not refuse every line)."""
     words = "".join(c if c.isalnum() else " " for c in line).split()
-    return any(w.startswith(STATUS_PREFIXES) for w in words)
+    nw = _name_words(name).split() if name else []
+    if nw:
+        i, out = 0, []
+        while i < len(words):
+            if [w.lower() for w in words[i:i + len(nw)]] == nw:
+                i += len(nw)
+            else:
+                out.append(words[i])
+                i += 1
+        words = out
+    return any(w.lower().startswith(STATUS_PREFIXES) for w in words)
 
 
 def _interpret_target(t: dict, k: int, page: str, marks) -> dict:
@@ -853,9 +866,10 @@ def _interpret_target(t: dict, k: int, page: str, marks) -> dict:
         return {"kind": "NONE", "reason": "N_FORMAT", "n1": 0, "n0": 0}
     if len(found) > 1:
         return {"kind": "NONE", "reason": "N_DUPLICATE", "n1": 0, "n0": 0}
-    if any(_status_word(ln) for ln, h in hits if h is None):
-        return {"kind": "NONE", "reason": "N_STATUS", "n1": 0, "n0": 0}
     ln, (n1, n0) = found[0]
+    head = lines[:min(ANCHOR_LINES, lines.index(ln))]  # the headline above the figure, as well as every other LEI line
+    if any(_status_word(x, t["target_name"]) for x, h in hits if h is None) or any(_status_word(x, t["target_name"]) for x in head):
+        return {"kind": "NONE", "reason": "N_STATUS", "n1": 0, "n0": 0}
     if marks and any(tok.strip("():,;") in marks or tok in marks for tok in ln.split(" ")):
         return {"kind": "NONE", "reason": "N_FOOTNOTE", "n1": 0, "n0": 0}
     if n0 <= 0:
@@ -870,6 +884,8 @@ def _interpret_peer(t: dict, k: int, page: str) -> tuple:
         return "P_DARK", 0
     if not _anchored(lines, t["peer_index_name"]):
         return "P_WRONG_PAGE", 0
+    if any(_status_word(ln, t["peer_index_name"]) for ln in lines):
+        return "P_STATUS", 0
     vals = [v for v in (_match_peer(t, k, ln) for ln in lines if ("(" + t["peer_index_code"].lower() + ")") in ln) if v is not None]
     if not vals:
         return "P_FORMAT", 0
@@ -1240,8 +1256,9 @@ class MacDesk(gl.Contract):
         return v
 
     def _waived(self, d: dict, now: int) -> bool:
-        """A termination right that ran out unused: the buyer has chosen to close."""
-        return d["term_until"] > 0 and now >= d["term_until"]
+        """A termination right after a final MAE that ran out unused: the buyer has chosen to close.
+        (A missing-results right that runs out waives only itself.)"""
+        return d["term_reason"] == "MAE" and now >= d["term_until"]
 
     # ---- opening, funding, voiding
 
@@ -1322,7 +1339,8 @@ class MacDesk(gl.Contract):
         self.readings_count = u256(int(self.readings_count) + 1)
         tries = (rec["tries"] if rec else 0) + 1
         if r["kind"] == "NONE":
-            d["readings"][str(k)] = {"kind": "NONE", "reason": r["reason"], "tries": tries, "at": now, "by": self._me()}
+            seen = bool(rec and rec.get("target_seen")) or r["reason"].startswith("P_")  # the filing was readable; only the peer page failed
+            d["readings"][str(k)] = {"kind": "NONE", "reason": r["reason"], "tries": tries, "at": now, "by": self._me(), "target_seen": seen}
             self._save(deal, d)
             return {"ok": True, "deal": deal, "quarter": k, "kind": "NONE", "reason": r["reason"]}
         rec = {"kind": "RESULTS", "reason": "", "n1": r["n1"], "n0": r["n0"], "pm": r["pm"], "change_bps": _change_bps(r["n1"], r["n0"]),
@@ -1336,8 +1354,9 @@ class MacDesk(gl.Contract):
 
     @gl.public.write
     def report_missing(self, deal: int, quarter: int) -> dict:
-        """Quarter k's read window closed with no reading: the seller did not file its results in the agreed form,
-        and the buyer may terminate within the termination window (a reporting covenant breach)."""
+        """Quarter k's read window closed with no reading of its filing: the seller did not file its results in the
+        agreed form (a reporting covenant breach), and the buyer may terminate until the right's fixed end. A failure
+        of the peer index alone (a third party's page) gives no such right."""
         now = self._tick()
         d, t = self._deal(deal)
         k = _as_int(quarter, "quarter")
@@ -1347,17 +1366,23 @@ class MacDesk(gl.Contract):
             raise gl.vm.UserError(f"the deal is {d['state']}")
         if now < _read_until(t, k):
             raise gl.vm.UserError(f"quarter {k} can be read until {_fmt(_read_until(t, k))} UTC")
+        if now >= _report_until(t, k):
+            raise gl.vm.UserError(f"quarter {k} could be reported missing until {_fmt(_report_until(t, k))} UTC")
         r = d["readings"].get(str(k))
         if r is not None and r["kind"] == "RESULTS":
             raise gl.vm.UserError(f"quarter {k} was read")
+        if r is not None and r.get("target_seen"):
+            raise gl.vm.UserError(f"quarter {k}'s filing was read in the agreed form; only the peer index page failed, which gives no termination right")
         if k in d["missing"]:
             raise gl.vm.UserError(f"quarter {k} is already reported missing")
-        if d["term_until"]:
-            raise gl.vm.UserError("a termination right has already been given (used, running or waived)")
+        if now < d["term_until"]:
+            raise gl.vm.UserError("a termination right is already running")
+        if self._waived(d, now):
+            raise gl.vm.UserError("the buyer let its termination right after an MAE pass: the deal can only close")
         if self._open_claim(d) is not None:
             raise gl.vm.UserError("a claim is open: settle it first")
         d["missing"].append(k)
-        d["term_until"], d["term_reason"] = now + t["windows"]["termination"] * 60, "MISSING_RESULTS"
+        d["term_until"], d["term_reason"] = _report_until(t, k), "MISSING_RESULTS"
         self._save(deal, d)
         return {"ok": True, "deal": deal, "quarter": k, "terminate_until": _fmt(d["term_until"]), "reason": "MISSING_RESULTS"}
 
@@ -1412,9 +1437,10 @@ class MacDesk(gl.Contract):
             return self._refund(me, v, deal, f"quarter {k}'s claim window closed at {_fmt(_claim_until(t, k))} UTC")
         if self._open_claim(d) is not None:
             return self._refund(me, v, deal, "a claim is already open on this deal")
-        if d["term_until"]:
-            why = "a termination window is running: terminate, or let it pass" if now < d["term_until"] else "the buyer let its termination right pass: the deal can only close"
-            return self._refund(me, v, deal, why)
+        if now < d["term_until"]:
+            return self._refund(me, v, deal, "a termination window is running: terminate, or let it pass")
+        if self._waived(d, now):
+            return self._refund(me, v, deal, "the buyer let its termination right after an MAE pass: the deal can only close")
         last = max([c["k"] for c in d["claims"] if c["state"] != "REFUSED"], default=-1)
         if k <= last:
             return self._refund(me, v, deal, f"quarter {last} has been claimed: a new claim must end with a later quarter")
@@ -1626,7 +1652,7 @@ class MacDesk(gl.Contract):
             raise gl.vm.UserError(f"the deal is {d['state']}")
         if self._me() != d["buyer"]:
             raise gl.vm.UserError("only the buyer can terminate")
-        if not d["term_until"] or now >= d["term_until"]:
+        if now >= d["term_until"]:
             raise gl.vm.UserError("no termination right is open: one follows a final MAE ruling or missing quarterly results, for the termination window")
         price = int(t["price_wei"])
         self.escrow_wei = u256(int(self.escrow_wei) - price)
@@ -1645,11 +1671,16 @@ class MacDesk(gl.Contract):
             raise gl.vm.UserError(f"the deal is {d['state']}")
         if self._open_claim(d) is not None:
             raise gl.vm.UserError("a claim is open: settle it first")
-        if d["term_until"] and now < d["term_until"]:
+        if now < d["term_until"]:
             raise gl.vm.UserError(f"the buyer may terminate until {_fmt(d['term_until'])} UTC")
         waived = self._waived(d, now)
-        if not waived and now < _closing_from(t):
-            raise gl.vm.UserError(f"the deal closes after the last claim window, from {_fmt(_closing_from(t))} UTC")
+        if not waived:
+            if now < _closing_from(t):
+                raise gl.vm.UserError(f"the deal closes after the last claim window, from {_fmt(_closing_from(t))} UTC")
+            for k in range(len(t["quarters"])):
+                r = d["readings"].get(str(k))
+                if (r is None or r["kind"] != "RESULTS") and k not in d["missing"] and now < _report_until(t, k):
+                    raise gl.vm.UserError(f"quarter {k} was not read and can be reported missing until {_fmt(_report_until(t, k))} UTC")
         price = int(t["price_wei"])
         self.escrow_wei = u256(int(self.escrow_wei) - price)
         self._credit(d["seller"], price)
@@ -1667,7 +1698,7 @@ class MacDesk(gl.Contract):
             raise gl.vm.UserError("only this contract can mark finality: the network delivers the message once the transaction is finalized")
         d, _t = self._deal(deal)
         ok = False
-        if which == "reading" and isinstance(ref, int):
+        if which == "reading" and isinstance(ref, int) and not isinstance(ref, bool):
             r = d["readings"].get(str(ref))
             if r is not None and r["kind"] == "RESULTS" and not r["marked"] and h == _reading_hash(deal, ref, r):
                 r["marked"] = ok = True
@@ -1735,6 +1766,7 @@ class MacDesk(gl.Contract):
             d[f] = t[f]
         d["clock"] = _fmt(now)
         d["waived"] = self._waived(d, now) and d["state"] == "LIVE"
+        d["report_until"] = [_fmt(_report_until(t, k)) for k in range(len(t["quarters"]))]
         return d
 
     @gl.public.view
@@ -1777,14 +1809,16 @@ class MacDesk(gl.Contract):
             "R0": f"target page: empty N_DARK; over {PAGE_CHARS} characters N_TOO_LONG",
             "R1": f"the target's name as whole words in the first {ANCHOR_LINES} lines, else N_WRONG_PAGE",
             "R2": f"lines holding the LEI as a whole token: none N_NO_LEI, more than {MAX_LEI_LINES} N_TOO_MANY",
-            "R3": "exactly one LEI line, with the LEI marker taken out, is word for word '[<target name>:] <metric> for the quarter ended <period end>: "
-                  "<currency> <N1> (same quarter of <year - 1>: <currency> <N0>)': none N_FORMAT, two N_DUPLICATE",
-            "R4": "no other LEI line holds a word starting with: " + ", ".join(STATUS_PREFIXES) + " (N_STATUS)",
+            "R3": "exactly one LEI line is '[<target name>:] <metric> for the quarter ended <period end>: <currency> <N1> (same quarter of <year - 1>: "
+                  "<currency> <N0>)' once its first LEI marker ('(LEI x)', '(LEI: x)', 'LEI: x', 'LEI x', '(x)' or the bare LEI) is taken out "
+                  "wherever it stands and spaces before ':' ',' ')' are closed: none N_FORMAT, two N_DUPLICATE",
+            "R4": "no other LEI line, and no line of the headline above the figure (within the first " + str(ANCHOR_LINES) + " lines), holds a word "
+                  "starting with: " + ", ".join(STATUS_PREFIXES) + ", once the target's own name is taken out (N_STATUS)",
             "R5": "no footnote mark glued to a token of the results line in the HTML render (N_FOOTNOTE)",
             "R6": "both figures in the deal's number format with exactly its decimals; N1 may carry a leading '-' (a loss); N0 must be above zero (N_BASE)",
             "P1": f"peer page: empty P_DARK; too long P_TOO_LONG; the index name as whole words in the first {ANCHOR_LINES} lines, else P_WRONG_PAGE",
-            "P2": "exactly one line '[<index name>] (<code>): median change in <metric> for the quarter ended <period end>: <signed one-decimal>%' "
-                  "(none P_FORMAT, two P_DUPLICATE)",
+            "P2": "no status word on the page, the index's own name taken out (P_STATUS); exactly one line '[<index name>] (<code>): median "
+                  "change in <metric> for the quarter ended <period end>: <signed one-decimal>%' (none P_FORMAT, two P_DUPLICATE); '-0.0' reads as 0",
             "size": "(N0 - N1) x 10000 >= size_bps x N0",
             "excess": "(N1 - N0) x 10000 <= (peer median bps - size_bps) x N0: the incremental effect beyond the peer median reaches the size",
             "admission": "k < Q-1 EARLY_QUARTER; quarters k-Q+1..k all read and finalized (else the filing is refused and nothing is recorded); "
@@ -1799,6 +1833,10 @@ class MacDesk(gl.Contract):
                          "under the deal's table, written by code",
             "bonds": "claim bond: to the seller on NOT_MAE, else back to the buyer; appeal bond (ranking NOT_MAE < UNCLEAR < MAE from the buyer's side): "
                      "back to the appellant if the appeal ruling moved strictly its way, else to the other side; back to the appellant if the appeal lapses",
-            "termination": "after a final MAE, or after quarterly results that could not be read in the read window (report_missing), the buyer may "
-                           "terminate within the termination window; letting it pass is a waiver: no further claims, and the deal may close at once",
+            "termination": "after a final MAE the buyer may terminate within the termination window; letting it pass is a waiver: no further "
+                           "claims, and the deal may close at once. A quarter whose filing could not be read in its read window may be reported "
+                           "missing from the end of that window for the termination window (not if only the peer page failed, and not while a "
+                           "claim is open); the right it gives ends at that fixed time and, if unused, waives only itself",
+            "closing": "from the last claim deadline, with no claim open, no termination right running and every unread quarter's report window over; "
+                       "at once after an MAE waiver",
         }

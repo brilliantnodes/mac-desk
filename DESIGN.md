@@ -42,15 +42,15 @@ MAC Desk is one GenLayer contract that holds many acquisition escrows ("deals").
 
 | Field | Meaning | Checks |
 |---|---|---|
-| deal_name, target_name, buyer_name, peer_index_name | printed names | 1–80 characters, at least 3 letters, no colons; target and buyer differ |
+| deal_name, target_name, buyer_name, peer_index_name | printed names | 1–80 characters, at least 3 letters, one line, no colons, braces, angle brackets, quotes, backticks or "="; target and buyer differ |
 | target_lei | the target's Legal Entity Identifier | 20 characters, ISO 17442 check digits (mod 97 = 1) |
 | buyer | the buyer's address | not the zero address, not the seller |
 | price_wei | purchase price | 1 to 10^30 |
 | shares | target shares delivered at closing | 1 to 10^15 |
-| quarters | 1–6 entries {period_end, publish_at} | both strictly increasing; the first publication at least 3 minutes after opening |
+| quarters | up to 6 entries {period_end, publish_at}, at least quarters_required of them | both strictly increasing; the first publication at least 3 minutes after opening |
 | results_url_template, peer_url_template | pages for quarter k: {k} and {date} filled | https, a public host name, at most 300 characters |
 | regulator_url | the regulator's register page for the target | same host as the results template: results are filings with the regulator, not the company's own website |
-| peer_index_code | as the peer page prints it | 2–12 capital letters or digits |
+| peer_index_code | as the peer page prints it | 2–12 capital letters or digits, at least one letter |
 | metric | EBITDA or operating income | closed list |
 | currency_label, number_format | as printed before each figure (e.g. "EUR m"); decimal and thousands separators, 1–3 decimals | |
 | size_bps | the minimum decline, e.g. 4000 = 40% | 1000–9000 |
@@ -78,20 +78,21 @@ Two cross-checks protect the parties:
 | R0 | the page renders, and is at most 20,000 characters | N_DARK, N_TOO_LONG |
 | R1 | the target's name, as whole words, in the first 8 lines | N_WRONG_PAGE |
 | R2 | 1 to 12 lines hold the LEI as a whole token | N_NO_LEI, N_TOO_MANY |
-| R3 | exactly one LEI line is word for word `[<target name>:] <metric> for the quarter ended <period end>: <currency> <N1> (same quarter of <year − 1>: <currency> <N0>)`, once the LEI marker ("(LEI x)", "LEI x", "LEI: x" or "(x)") is taken out | N_FORMAT, N_DUPLICATE |
-| R4 | no other LEI line holds a word starting with withdraw, supersed, restat, correct, amend, revis, error, erroneous, preliminar, estimat or provisional | N_STATUS |
+| R3 | exactly one LEI line is `[<target name>:] <metric> for the quarter ended <period end>: <currency> <N1> (same quarter of <year − 1>: <currency> <N0>)`, once its first LEI marker is taken out wherever it stands and spaces before ":", "," and ")" are closed | N_FORMAT, N_DUPLICATE |
+| R4 | no other LEI line, and no line of the headline above the figure (within the first 8 lines), holds a word starting with withdraw, supersed, restat, correct, amend, revis, error, erroneous, preliminar, estimat or provisional. The target's own name is taken out first, so a name like "Correct Craft plc" does not block every line | N_STATUS |
 | R5 | no footnote mark is glued to a token of the results line in the HTML render | N_FOOTNOTE |
 | R6 | both figures are in the deal's number format with exactly its decimals; N1 may carry a leading "−" (a loss); N0 must be above zero | N_FORMAT, N_BASE |
 
 R3 notes:
 
+- The LEI marker may be "(LEI x)", "(LEI: x)", "LEI: x", "LEI x", "(x)" or the bare LEI.
 - The period end may be printed in any unambiguous date form the parser accepts, but it must be quarter k's.
 - "Adjusted EBITDA", "preliminary", "restated" or a trailing remark give no reading.
 
 **Peer page**
 
 - **P1:** the index name in the first 8 lines (P_WRONG_PAGE); P_DARK, P_TOO_LONG.
-- **P2:** exactly one line `[<index name>] (<code>): median change in <metric> for the quarter ended <period end>: <signed one-decimal>%` (P_FORMAT, P_DUPLICATE).
+- **P2:** no status word anywhere on the page, the index's own name taken out (P_STATUS); exactly one line `[<index name>] (<code>): median change in <metric> for the quarter ended <period end>: <signed one-decimal>%` (P_FORMAT, P_DUPLICATE); "−0.0" reads as 0.
 
 **Flags**, computed by code from the agreed reading with exact integers:
 
@@ -100,7 +101,13 @@ R3 notes:
 
 A NONE reading binds nothing and may be retried within the window. A RESULTS reading is kept and posts a finality mark (a message the contract sends itself with on="finalized"). Claims use only finalized readings.
 
-**Missing results.** If a quarter has no RESULTS reading when its read window closes, `report_missing(deal, k)` gives the buyer a termination right for the termination window. The seller did not file its results in the agreed form: a reporting covenant breach.
+**Missing results.** If a quarter's filing could not be read in the agreed form by the end of its read window, the seller has breached a reporting covenant. `report_missing(deal, k)` then gives the buyer a termination right.
+
+- The report can be made from the end of the read window for one termination window, and the right ends at that fixed time.
+- A failure of the peer index alone, a third party's page, gives no such right. Its reading records that the filing itself was readable.
+- No report can be made while a claim is open or another termination right is running.
+- A missing-results right left to run out waives only itself: later quarters can still be claimed.
+- The deal cannot close while an unread quarter's report window is still open.
 
 ## 6. Claims
 
@@ -179,10 +186,10 @@ After a final MAE the termination window opens.
 ## 7. Termination, closing, voiding
 
 - `terminate(deal)`: buyer only, while a termination right is running (after a final MAE, or after missing results). The price is credited to the buyer, the shares go back to the seller, and the deal is TERMINATED.
-- **Waiver.** If the buyer lets a termination right pass, it has waived it: no further claims, and the deal may close at once.
-- `close(deal)`: anyone, from the last quarter's claim deadline (or at once after a waiver), with no claim open and no termination right running. The price goes to the seller, the shares to the buyer, and the deal is CLOSED.
+- **Waiver.** If the buyer lets the termination right after a final MAE pass, it has waived it: no further claims, and the deal may close at once.
+- `close(deal)`: anyone, with no claim open and no termination right running, from the last quarter's claim deadline once every unread quarter's report window is over, or at once after an MAE waiver. The price goes to the seller, the shares to the buyer, and the deal is CLOSED.
 - `fund(deal)` is payable and never raises. Only the exact price from the buyer before the funding deadline is accepted; anything else is credited back. `void(deal)`: anyone, after the funding deadline, if the deal was never funded.
-- `withdraw()` sends what has been credited to the caller (pull payments). Every write moves one clock that never runs back. No method takes a time argument.
+- `withdraw()` sends what has been credited to the caller (pull payments). Every timed write moves one clock that never runs back. No method takes a time argument.
 
 **Conservation**, checked in tests after every step and on the chain after every run: received − withdrawn = credited + escrowed prices + bonds held, and the contract's balance equals the right side.
 
@@ -207,12 +214,14 @@ After a final MAE the termination window opens.
   - The buyer funds at signing ("certain funds").
 - **One line item.** The metric is one line item per quarter from one page, against the same quarter of the prior year. Restatements after a reading are not applied.
 - **Simplified causes.** The cause classes simplify real definitions, and the model classifies only from the two pages. A ruling that cannot reach a majority settles as NO_RULING (bond back, the deal goes on).
+- **Missing results while a claim is open.** A missing quarter cannot be reported while a claim is open. If its report window passes during the claim, the right is lost.
 
 ## 11. Tests and runs
 
 **Direct tests** (GenVM direct mode, mocked web and model):
 
 - terms checks and the gap check;
+- missing results: a peer-only failure, the fixed report window, closing waits for it, a lapse that waives only itself;
 - R0–R6 and P1–P2 case by case;
 - size and excess at their exact boundaries;
 - every claim path and refusal;

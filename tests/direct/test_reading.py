@@ -219,3 +219,23 @@ def test_reading_mark_only_from_the_contract_and_only_once(env):
     assert e.c.get_deal(0)["readings"]["0"]["marked"] is True
     e.vm.sender = e.vm._contract_address
     assert e.c.mark_final(0, "reading", 0, "0" * 64)["ok"] is False
+
+
+def test_withdrawn_headline_and_names_with_status_words(env, mod):
+    t = T(env)
+    page = results_page(results_line("41.2", "96.0"), head=[TARGET, "THIS ANNOUNCEMENT HAS BEEN WITHDRAWN AND SUPERSEDED", f"LEI {LEI}"])
+    none(tgt(mod, t, 0, page), "N_STATUS")
+    # commentary below the figure is not the headline
+    ok(tgt(mod, t, 0, results_page(results_line("41.2", "96.0"), commentary=("Revised guidance follows.",))), 412, 960)
+    t2 = T(env, target_name="Correct Craft plc")
+    pre = f"Correct Craft plc (LEI {LEI})"
+    page = results_page(results_line("41.2", "96.0", prefix=pre), f"{pre}: revenue fell.", head=["Correct Craft plc", "Results", f"Correct Craft plc LEI {LEI}"])
+    ok(tgt(mod, t2, 0, page), 412, 960)
+    page = results_page(results_line("41.2", "96.0", prefix=pre), f"{pre}: figures restated.", head=["Correct Craft plc", "Results"])
+    none(tgt(mod, t2, 0, page), "N_STATUS")
+
+
+def test_peer_status_words_and_negative_zero(env, mod):
+    t = T(env)
+    assert mod._interpret_peer(t, 0, peer_page(peer_line("-4.5"), "Preliminary estimates; to be revised."))[0] == "P_STATUS"
+    assert mod._interpret_peer(t, 0, peer_page(peer_line("-0.0"))) == ("", 0)

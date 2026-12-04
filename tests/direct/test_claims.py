@@ -6,7 +6,8 @@ import pytest
 
 from tests.direct.common import (  # noqa: F401
     accounts, env, mod, G, PRICE, BOND, ABOND, WIN, call, deliver, open_deal, fund, read, claim, rule, qtime, claim_until, read_until,
-    two_bad_quarters, terms, at, JUDGE_RE, cause_json, evidence, RES_RE, REG_RE, results_page, results_line, register_page, LEI_OTHER, TARGET,
+    two_bad_quarters, terms, at, JUDGE_RE, cause_json, evidence, RES_RE, REG_RE, PEER_RE, results_page, results_line, register_page, LEI_OTHER,
+    TARGET, fmt,
 )
 
 
@@ -98,7 +99,7 @@ def test_one_open_claim_and_later_quarters_only(env):
     assert s["final"] == "MAE"
     at(e, deal(e)["term_until"])  # waived
     out = claim(e, 2, when=qtime(2) + 30)
-    assert out["ok"] is False and "termination right pass" in out["error"]
+    assert out["ok"] is False and "termination right after an MAE pass" in out["error"]
 
 
 def test_claim_window_closes(env):
@@ -372,16 +373,52 @@ def test_many_deals_are_independent(env):
     assert int(e.c.totals()["escrow"]) == PRICE
 
 
-def test_missing_results_waived_then_close_at_once(env):
+def test_missing_results_right_lapses_without_barring_later_claims(env):
     e = env
     open_deal(e)
     fund(e)
-    call(e, "report_missing", 0, 0, when=read_until(0))
+    out = call(e, "report_missing", 0, 0, when=read_until(0))
+    assert out["terminate_until"] == fmt(read_until(0) + WIN["termination"] * 60)
     at(e, deal(e)["term_until"])
-    with e.vm.expect_revert("already been given"):
-        call(e, "report_missing", 0, 1, when=read_until(1))
-    out = call(e, "close", 0)
-    assert out["how"] == "termination right waived" and credit(e, "seller") == PRICE
+    with e.vm.expect_revert("closes after the last claim window"):
+        call(e, "close", 0)  # a lapsed missing-results right waives only itself
+    read(e, 1, "44.0", "101.5", "-6.0")
+    read(e, 2, "40.0", "102.6", "-6.0")
+    assert claim(e, 2)["state"] == "OPEN"
+
+
+def test_peer_page_failure_alone_gives_no_termination_right(env):
+    e = env
+    open_deal(e)
+    fund(e)
+    e.vm.clear_mocks()
+    e.vm.mock_web(RES_RE, {"status": 200, "body": results_page(results_line("41.2", "96.0"))})
+    e.vm.mock_web(PEER_RE, {"status": 200, "body": "Generic Medicines Peer Index\nstatistics delayed\n"})
+    r = call(e, "read", 0, 0, when=qtime(0))
+    assert r["reason"] == "P_FORMAT"
+    assert deal(e)["readings"]["0"]["target_seen"] is True
+    with e.vm.expect_revert("only the peer index page failed"):
+        call(e, "report_missing", 0, 0, when=read_until(0))
+
+
+def test_missing_results_report_window_is_fixed(env):
+    e = env
+    open_deal(e)
+    fund(e)
+    with e.vm.expect_revert("could be reported missing until"):
+        call(e, "report_missing", 0, 0, when=read_until(0) + WIN["termination"] * 60)
+
+
+def test_close_waits_for_an_unread_quarters_report_window(env):
+    e = env
+    open_deal(e, terms(e.hex["buyer"], windows=dict(WIN, termination=40)))
+    fund(e)
+    read(e, 0, "80.0", "96.0", "-4.5")
+    read(e, 1, "90.0", "101.5", "-6.0")  # quarter 2 never read
+    with e.vm.expect_revert("can be reported missing until"):
+        call(e, "close", 0, when=claim_until(2))
+    out = call(e, "close", 0, when=read_until(2) + 40 * 60)
+    assert out["state"] == "CLOSED"
 
 
 def test_same_quarter_cannot_be_claimed_twice(env):
@@ -418,3 +455,13 @@ def test_terminate_window_closes(env):
     at(e, deal(e)["term_until"])
     with e.vm.expect_revert("no termination right is open"):
         call(e, "terminate", 0, who="buyer")
+
+
+def test_no_claim_while_a_termination_right_runs(env):
+    e = env
+    open_deal(e, terms(e.hex["buyer"], windows=dict(WIN, termination=90)))
+    fund(e)
+    call(e, "report_missing", 0, 0, when=read_until(0))
+    read(e, 1, "44.0", "101.5", "-6.0")
+    out = claim(e, 1)
+    assert out["ok"] is False and "termination window is running" in out["error"]

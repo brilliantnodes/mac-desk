@@ -115,7 +115,7 @@ def test_s5_calamity_disproportionate_then_waiver_closes_at_once(env):
         call(e, "close", 0)
     at(e, deal(e)["term_until"])
     out = claim(e, 2, when=qtime(2) + 60)
-    assert out["ok"] is False and "let its termination right pass" in out["error"]
+    assert out["ok"] is False and "termination right after an MAE pass" in out["error"]
     out = call(e, "close", 0)
     assert out["state"] == "CLOSED" and out["how"] == "termination right waived"
 

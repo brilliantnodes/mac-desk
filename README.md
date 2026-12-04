@@ -44,7 +44,9 @@ Until a court decides, the price sits idle and the threat of a claim is a bargai
    - UNCLEAR or no ruling: the bond back.
    - After the last claim window, `close` swaps price and shares.
    - A termination right left to run out is a waiver: the deal closes at once.
-   - Results never readable in the agreed form give the buyer a termination right (`report_missing`).
+   - A quarter's filing never readable in the agreed form gives the buyer a termination right (`report_missing`). A failure of the peer index alone does not.
+
+The design had an independent review before any code was written, and the code had one before the recorded runs; every finding is fixed and tested.
 
 The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get_rules()`. The deal's definition, written from its frozen terms, is returned by `get_definition(deal)`.
 
@@ -63,7 +65,7 @@ The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get
 
 ## Tests
 
-`tests/direct/` (GenVM direct mode, mocked web and model): 94 tests.
+`tests/direct/` (GenVM direct mode, mocked web and model): 100 tests.
 
 - **`test_terms.py`:** every field, the LEI check digits, the regulator-host rule, the funding window and the gap check, the definition text.
 - **`test_reading.py`:**
@@ -81,7 +83,7 @@ The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get
 - **`test_flow.py`:** each story end to end.
 - **`test_pages.py`:** every generated filing and peer page read by the contract's own rules, plus the run's terms.
 
-`tools/mutate.py` breaks the contract 57 ways, one at a time; the tests catch all 57 (`examples/mutation-result.txt`).
+`tools/mutate.py` breaks the contract 65 ways, one at a time; the tests catch all 65 (`examples/mutation-result.txt`).
 
 ```
 pip install -r requirements-dev.txt
