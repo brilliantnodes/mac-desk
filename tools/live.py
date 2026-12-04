@@ -133,14 +133,15 @@ class Deal:
         """Send, and send again while the network has not accepted it (no majority, a leader or validators
         timeout, cancelled). Such a transaction changed nothing yet, but on GenLayer it can still be appealed
         and accepted later; resending is safe here because the contract refuses a step that is no longer
-        allowed (a second reading, ruling, claim or settlement of the same thing). open_deal is never
-        resent: a late acceptance would open a second deal. A send that failed outright is not resent
-        (it may have gone out). Only an accepted result counts; every attempt is in the record."""
+        allowed (a second reading, ruling, claim or settlement of the same thing; a second funding or
+        bond is credited straight back). A send the gateway refused outright is resent on the same
+        grounds. open_deal is never resent: a late acceptance would open a second deal. Only an accepted
+        result counts; every attempt is in the record."""
         if fn == "open_deal":
             tries = 1
         for attempt in range(tries):
             out, r = self._step(role, fn, fargs, value, expect)
-            if r.get("status") not in NOT_TAKEN or attempt == tries - 1:
+            if r.get("status") not in NOT_TAKEN + ("SEND_FAILED",) or attempt == tries - 1:
                 return out, r
             log(f"[{self.slug}]   not taken ({r.get('status')}); sending again in 20 s")
             time.sleep(20)

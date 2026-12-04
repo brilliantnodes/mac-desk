@@ -2,7 +2,7 @@
 which came from DividendDeclared and CouponCover; genlayer-py 0.19).
 
 Throwaway Studio accounts are funded from Studio's faucet; their keys are kept
-in LIVE_KEY_DIR (default /home/claude/ic-keys-navdesk), never printed, never
+in LIVE_KEY_DIR (default /home/claude/ic-keys-macdesk), never printed, never
 committed. Only test GEN moves.
 
 Since late November 2026 Studio's consensus contract refuses a transaction

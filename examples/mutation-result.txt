@@ -43,26 +43,35 @@ caught   42 excluded outright treated as disproportionate
 caught   43 disproportion ignored
 caught   44 validator accepts any verdict
 caught   45 register page not required to hold the LEI
-caught   46 only the last quarter's announcement judged
-caught   47 announcements not required to hold the LEI
-caught   48 rule before the answer window
-caught   49 ruling posts no mark
-caught   50 winner may appeal
-caught   51 settle before the appeal window ends
-caught   52 settle without the ruling's mark
-caught   53 claim bond to the seller on UNCLEAR
-caught   54 appeal win measured the wrong way
-caught   55 lapsed appeal bond to the other side
-caught   56 MAE opens no termination window
-caught   57 anyone terminates
-caught   58 terminate after the window
-caught   59 close beside an open claim
-caught   60 close before the closing date
-caught   61 close during a termination right
-caught   62 closing pays the buyer
-caught   63 report missing for a read quarter
-caught   64 void a funded deal
-caught   65 fund with any amount
-caught   66 withdraw more than credited
-caught   67 anyone posts a finality mark
-67 of 67 mutants caught
+caught   46 page text reaches the prompt unfenced
+caught   47 fences carry no tag
+caught   48 look-alike '=' kept
+caught   49 evidence of a ruling uncapped
+caught   50 pages of any size
+caught   51 a ruling reads from quarter 0
+caught   52 the appeal reads only the last quarter
+caught   53 rule 6 loses 'read together'
+caught   54 a claim with no ruling uses up its quarter
+caught   55 only the last quarter's announcement judged
+caught   56 announcements not required to hold the LEI
+caught   57 rule before the answer window
+caught   58 ruling posts no mark
+caught   59 winner may appeal
+caught   60 settle before the appeal window ends
+caught   61 settle without the ruling's mark
+caught   62 claim bond to the seller on UNCLEAR
+caught   63 appeal win measured the wrong way
+caught   64 lapsed appeal bond to the other side
+caught   65 MAE opens no termination window
+caught   66 anyone terminates
+caught   67 terminate after the window
+caught   68 close beside an open claim
+caught   69 close before the closing date
+caught   70 close during a termination right
+caught   71 closing pays the buyer
+caught   72 report missing for a read quarter
+caught   73 void a funded deal
+caught   74 fund with any amount
+caught   75 withdraw more than credited
+caught   76 anyone posts a finality mark
+76 of 76 mutants caught

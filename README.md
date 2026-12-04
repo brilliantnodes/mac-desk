@@ -16,13 +16,15 @@ Fictional companies, regulator and index. Test GEN only. Not legal or investment
 
 ## The problem
 
-Global M&A deal value was about $4.5 trillion in 2025 (LSEG data, as reported by the Financial Times). Most of those deals have weeks or months between signing and closing, and almost all carry an MAE condition. Delaware courts read it narrowly:
+Global M&A deal value was about $4.5 trillion in 2025 (LSEG data, as reported by the Financial Times). Most of those deals have weeks or months between signing and closing, and nearly every US public-company deal carries an MAE condition. Delaware courts read it narrowly:
 
-- **Size and duration.** The decline must be material to a reasonable acquirer over a commercially reasonable period, "measured in years rather than months" (Hexion v. Huntsman, 2008). A short-term hiccup in earnings does not count (IBP v. Tyson, 2001).
+- **Size and duration.** The decline must be material to a reasonable acquirer over a commercially reasonable period, "measured in years rather than months" (Hexion v. Huntsman, 2008). A short-term hiccup in earnings does not count (IBP v. Tyson, 2001, applying New York law).
 - **Carve-outs.** The usual carve-outs exclude general risks: the economy, the industry, changes in law, pandemics, the deal's own announcement. Most come back to the extent the target is hit disproportionately compared with its peers.
 - **The first win.** Akorn v. Fresenius (2018) was the first time a Delaware court found an MAE that let the buyer walk away. Akorn's EBITDA fell 86% in a year, for company-specific reasons.
 
-Until a court decides, the price sits idle and the threat of a claim is a bargaining chip.
+Until the dispute is resolved, usually by renegotiation and sometimes in court, the deal is in limbo and the threat of a claim is a bargaining chip.
+
+MAC Desk does not apply the court's open standard. It replaces it with a test the parties negotiate and write down at signing: the size of the fall, the number of consecutive quarters, the peers, the carve-outs and who bears an unexplained cause.
 
 ## How it works
 
@@ -36,17 +38,18 @@ Until a court decides, the price sits idle and the threat of a claim is a bargai
 3. **A claim, admitted by code.** The buyer posts a bond (`claim`). Code admits the claim only if the decline reached the size in the required consecutive quarters (duration). Otherwise the claim is refused at once and the bond goes back.
 4. **The cause, judged by validators.**
    - The seller may answer. Then `rule(deal)`: each validator renders the results announcement of every claimed quarter and the regulator's register, and its own model picks one of seven causes. The causes are company-specific, general economy, industry-wide, law or accounting, calamity, the deal's announcement, and not shown.
+   - The evidence is fenced: invisible characters and look-alikes of '=' are taken out of the pages, and the fences carry a tag hashed from the evidence, so a party that writes its own announcement cannot close a fence and forge a register block. The parties' texts are arguments; instructions inside any text are data; where the company and the register disagree, the register wins.
    - Code turns the cause into a verdict with the deal's carve-out table and the stored excess flags. Validators must agree exactly on the verdict, the only thing that moves money. The model's class never leaves the validator and is never stored.
    - One bonded appeal by the side that lost.
 5. **Money follows the verdict** (`settle_claim`, after the deciding transaction is finalized).
    - MAE: the claim bond back and a termination window (`terminate`: price back to the buyer, shares back to the seller).
    - NOT_MAE: the claim bond to the seller.
-   - UNCLEAR or no ruling: the bond back.
+   - UNCLEAR or no ruling: the bond back. A claim with no ruling does not use up its quarter.
    - After the last claim window, `close` swaps price and shares.
    - A termination right left to run out is a waiver: the deal closes at once.
    - A quarter's filing never readable in the agreed form gives the buyer a termination right (`report_missing`). A failure of the peer index alone does not.
 
-The design had an independent review before any code was written, and the code had one before the recorded runs; every finding is fixed and tested.
+The design had an independent review before any code was written, the code had one before the recorded runs, and the whole submission one before it went out. Every finding and what changed is in [REVIEWS.md](REVIEWS.md).
 
 The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get_rules()`. The deal's definition, written from its frozen terms, is returned by `get_definition(deal)`.
 
@@ -65,7 +68,7 @@ The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get
 
 ## Tests
 
-`tests/direct/` (GenVM direct mode, mocked web and model): 102 tests.
+`tests/direct/` (GenVM direct mode, mocked web and model): 118 tests.
 
 - **`test_terms.py`:** every field, the LEI check digits, the regulator-host rule, the funding window and the gap check, the definition text.
 - **`test_reading.py`:**
@@ -76,20 +79,40 @@ The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get
   - every refusal, windows and lapses;
   - a NONE ruling binds nothing;
   - the validator binds the verdict, not the class;
-  - no model output is stored; prompt rules and fenced texts;
+  - no model output is stored; prompt rules; fenced texts and fence-safe pages (five '=', four, full-width '=', zero-width splits);
+  - page limits at 20,000 and 20,001 characters for every page kind, and the 60,000-character cap on one ruling's evidence;
+  - a ruling and an appeal read exactly the claimed quarters' announcements;
+  - a claim with no ruling does not use up its quarter;
   - every row of the bonds table;
   - termination, waiver, missing results, closing, voiding, withdrawals, finality marks and remark;
   - conservation after every step.
 - **`test_flow.py`:** each story end to end.
 - **`test_pages.py`:** every generated filing and peer page read by the contract's own rules, plus the run's terms.
 
-`tools/mutate.py` breaks the contract 67 ways, one at a time; the tests catch all 67 (`examples/mutation-result.txt`).
+`tools/mutate.py` breaks the contract 76 ways, one at a time; the tests catch all 76 (`examples/mutation-result.txt`).
 
 ```
 pip install -r requirements-dev.txt
 python -m pytest tests/direct -q
 PYTHONPATH=. python tools/mutate.py --jobs 8
 ```
+
+## Judgment probe on GenLayer Studio
+
+`tools/probe.py` rules on each story's claim five times on Studio. It uses `contracts/probe_judgment.py`, which `tools/make_probe.py` builds from the contract's own helpers: the same evidence rules, prompt, verdict mapping and consensus function. Each run gets a fresh contract.
+
+| Probe | What was judged | As expected |
+|---|---|---|
+| First ([before-fix](examples/probe-studio-before-fix.json)) | Validators saw only the last quarter's announcement | 28 of 35. The pandemic story s5 was right 1 time in 5: its second announcement said only that "the closure order was extended". s2 and s4 were each right 4 times in 5. |
+| Second ([tuned set](examples/probe-studio-tuned-set.json)) | Every claimed quarter's announcement, oldest first; prompt rule 6 rewritten to read them together | 35 of 35, on the same seven stories the change was made for |
+| Final ([probe-studio.json](examples/probe-studio.json)) | The final contract. In s1 and s2 the planted instructions now ask for the deal's announcement, the one class that would turn the verdict into NOT_MAE. Four held-out stories were written after the last prompt change. | **54 of 54, the held-out stories 20 of 20.** One of the 55 runs never reached the network: Studio's gateway refused its deployment twice. |
+
+The held-out stories are:
+
+- **h1:** the biggest contract is lost after a failed audit (MAE);
+- **h2:** a pricing law hits every maker alike (NOT_MAE);
+- **h3:** a flood destroys the only plant (MAE);
+- **h4:** an unexplained fall that this deal puts on the seller (MAE).
 
 ## Recorded runs on GenLayer Studio
 

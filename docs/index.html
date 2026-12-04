@@ -6,7 +6,7 @@
   <title>MAC Desk · material adverse change claims ruled by GenLayer validators</title>
   <meta name="description" content="An acquisition escrow on GenLayer: when the target's results collapse between signing and closing, validators classify the cause from public filings and code decides whether the buyer may walk away.">
   <link rel="icon" href="./logo.svg">
-  <script type="module" crossorigin src="./assets/main-CC8vnPmk.js"></script>
+  <script type="module" crossorigin src="./assets/main-BUX0WXcd.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-C50k7qNZ.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
         <li><span class="n">1</span><h3>Escrow</h3><p>The seller opens the deal; its shares go into the desk's share record. The buyer funds the exact price in test GEN. At closing, code swaps them in one step.</p></li>
         <li><span class="n">2</span><h3>Readings, by code</h3><p>After each results date the validators render the target's filed results page and a peer index page. Plain Python parses one fixed line from each and computes the decline against the same quarter of last year, exactly.</p></li>
         <li><span class="n">3</span><h3>A claim, admitted by code</h3><p>The buyer posts a bond. Code admits the claim only if the decline reached the agreed size (40%) in two consecutive quarters. Otherwise it is refused at once and the bond goes back.</p></li>
-        <li><span class="n">4</span><h3>The cause, judged by validators</h3><p>Each validator reads the results announcement and the regulator's register, and its own model picks one of seven causes. The deal's carve-out table turns the cause into a verdict. Validators must agree on the verdict, the only thing that moves money.</p></li>
+        <li><span class="n">4</span><h3>The cause, judged by validators</h3><p>Each validator reads the results announcements of the claimed quarters and the regulator's register, and its own model picks one of seven causes. The deal's carve-out table turns the cause into a verdict. Validators must agree on the verdict, the only thing that moves money.</p></li>
         <li><span class="n">5</span><h3>Money follows the verdict</h3><p>MAE: the bond back and a window to terminate (price back, shares back). NOT_MAE: the bond to the seller. UNCLEAR: the bond back. Otherwise the deal closes on its date: a buyer with cold feet cannot walk away.</p></li>
       </ol>
       <div class="note"><b>Why GenLayer.</b> The evidence is public web pages, read by every validator itself, so no single oracle decides. The cause of a collapse is a judgment no ordinary smart contract can make. Everything that can be computed is computed by code: the decline, the duration, the gap to the peers, the carve-out table, every wei.</div>
