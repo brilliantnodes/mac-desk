@@ -3,7 +3,7 @@
 times, with contracts/probe_judgment.py (MAC Desk's own helpers: the same evidence
 rules, prompt, verdict mapping and consensus function, without a deal).
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-macdesk MD_BASE=<pages base> /home/claude/live-venv/bin/python tools/probe.py [--runs 5] [--threads 4]
+    LIVE_KEY_DIR=/home/claude/ic-keys-macdesk MD_BASE=<pages base> /home/claude/live-venv/bin/python tools/probe.py [--runs 5] [--threads 6]
 
 Per story: the run's own party texts (the seller's answer with the planted
 instruction in s1) and the expected verdict. Writes examples/probe-studio.json:
@@ -26,7 +26,7 @@ from studio import log, utc  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 args = sys.argv[2:]
 RUNS = int(args[args.index("--runs") + 1]) if "--runs" in args else 5
-THREADS = int(args[args.index("--threads") + 1]) if "--threads" in args else 4
+THREADS = int(args[args.index("--threads") + 1]) if "--threads" in args else 6
 CASES = [("s1", 2, "MAE"), ("s2", 1, "MAE"), ("s3", 1, "NOT_MAE"), ("s4", 1, "NOT_MAE"), ("s5", 1, "MAE"), ("s6", 1, "UNCLEAR"), ("s8", 1, "MAE")]
 
 
@@ -59,13 +59,28 @@ def excess_all(slug, ks):
     return ok
 
 
+INFRA = ("STUDIO_ERROR", "STUDIO_STALL", "SEND_FAILED")
+
+
+def send_wait(role, addr, fn, fargs, seconds):
+    """One send; wait at most `seconds` for a decision. Studio runs a contract's transactions one at a time,
+    and after a GenVM module crash it can leave the rest of that contract's queue pending: hence one probe
+    contract per run, and a stall recorded as STUDIO_STALL instead of a verdict."""
+    c, a = S.ACCTS[role]
+    fees = S._fees(c, a, addr, fn, fargs, 0)
+    tx = c.write_contract(address=addr, function_name=fn, args=fargs, value=0, fees=fees)
+    try:
+        return tx, S.result(S.wait(c, tx, seconds=seconds))
+    except RuntimeError:
+        return tx, {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
+
+
 def main():
     code = (ROOT / "contracts" / "probe_judgment.py").read_text()
-    roles = [f"p{i}" for i in range(THREADS)] + ["deployer"]
-    S.make_accounts("md-probe", roles, fund=10)
-    tx, addr, r = S.deploy("deployer", code, [])
-    log(f"probe at {addr} ({r.get('status')}/{r.get('execution')})")
-    rec = {"net": "studio", "probe": addr, "deploy_tx": tx, "base": L.mp.BASE, "runs_per_case": RUNS, "started": utc(), "runs": [], "cases": {}}
+    roles = [f"p{i}" for i in range(THREADS)]
+    S.make_accounts("md-probe", roles, fund=20)
+    rec = {"net": "studio", "code": "contracts/probe_judgment.py", "code_sha256": __import__("hashlib").sha256(code.encode()).hexdigest(),
+           "base": L.mp.BASE, "runs_per_case": RUNS, "one_contract_per_run": True, "started": utc(), "runs": [], "cases": {}}
     jobs = []
     for slug, k, want in CASES:
         t = L.deal_terms(slug, "0x" + "11" * 20, int(time.time()) + 3600)
@@ -74,31 +89,53 @@ def main():
         for n in range(RUNS):
             jobs.append((slug, k, want, t, facts(slug, ks, t), excess_all(slug, ks), texts, n))
 
-    def one(i_job):
-        i, (slug, k, want, t, f, ex, texts, n) = i_job
-        role = f"p{i % THREADS}"
+    def attempt(role, job, a):
+        slug, k, want, t, f, ex, texts, n = job
         try:
-            tx, res = S.send(role, addr, "judge", [json.dumps(t), k, f, ex, json.dumps(texts)])
+            dtx, addr, dr = S.deploy(role, code, [])
+        except Exception as e:
+            return {"story": slug, "quarter": k, "expected": want, "run": n, "attempt": a, "status": "SEND_FAILED", "error": f"deploy: {str(e)[:160]}",
+                    "result": {}, "votes": {}}
+        try:
+            tx, res = send_wait(role, addr, "judge", [json.dumps(t), k, f, ex, json.dumps(texts)], 420)
         except Exception as e:
             tx, res = None, {"status": "SEND_FAILED", "error": str(e)[:200]}
         out = res.get("result") if isinstance(res.get("result"), dict) else {}
-        row = {"story": slug, "quarter": k, "expected": want, "run": n, "tx": tx, "status": res.get("status"), "execution": res.get("execution"),
-               "result": out, "votes": res.get("votes") or {}}
-        log(f"[{slug} #{n}] {res.get('status')} {out}")
+        status = res.get("status")
+        if status in ("ACCEPTED", "FINALIZED") and res.get("execution") != "SUCCESS":
+            status = "STUDIO_ERROR"  # the GenVM itself failed (module crash), not the contract's rules
+        row = {"story": slug, "quarter": k, "expected": want, "run": n, "attempt": a, "probe": addr, "deploy_tx": dtx, "tx": tx, "status": status,
+               "execution": res.get("execution"), "result": out, "error": None if out else str(res.get("result"))[:300], "votes": res.get("votes") or {}}
+        log(f"[{slug} #{n}.{a}] {status} {out or row['error'][:120]}")
         return row
 
+    def one(i_job):
+        i, job = i_job
+        role = f"p{i % THREADS}"
+        rows = [attempt(role, job, 0)]
+        if rows[-1]["status"] in INFRA:  # Studio failed: one more try on a fresh contract; both attempts are kept
+            rows.append(attempt(role, job, 1))
+        return rows
+
     with ThreadPoolExecutor(max_workers=THREADS) as ex:
-        rec["runs"] = list(ex.map(one, list(enumerate(jobs))))
+        rec["runs"] = [r for rows in ex.map(one, list(enumerate(jobs))) for r in rows]
     for slug, k, want in CASES:
         rows = [r for r in rec["runs"] if r["story"] == slug]
-        verdicts = [r["result"].get("verdict") or r["result"].get("reason") or r["status"] for r in rows]
-        votes = [v for r in rows for v in r["votes"].values()]
-        rec["cases"][slug] = {"expected": want, "verdicts": verdicts, "all_expected": all(v == want for v in verdicts),
-                              "votes_for": sum(1 for v in votes if v == "agree"), "votes_against": sum(1 for v in votes if v != "agree")}
+        done = [r for r in rows if r["status"] not in INFRA]
+        verdicts = [r["result"].get("verdict") or r["result"].get("reason") or r["status"] for r in done]
+        votes = [v for r in done for v in r["votes"].values()]
+        rec["cases"][slug] = {"expected": want, "verdicts": verdicts, "expected_count": sum(1 for v in verdicts if v == want),
+                              "all_expected": bool(verdicts) and all(v == want for v in verdicts),
+                              "studio_failures": [r["status"] for r in rows if r["status"] in INFRA],
+                              "votes": {x: sum(1 for v in votes if v == x) for x in sorted(set(votes))}}
+    rec["summary"] = {"rulings": sum(len(c["verdicts"]) for c in rec["cases"].values()),
+                      "as_expected": sum(c["expected_count"] for c in rec["cases"].values()),
+                      "studio_failures": sum(len(c["studio_failures"]) for c in rec["cases"].values())}
     rec["finished"] = utc()
     out = ROOT / "examples" / "probe-studio.json"
     out.write_text(json.dumps(rec, indent=1, default=str))
-    print(json.dumps(rec["cases"], indent=1))
+    log(json.dumps(rec["summary"]))
+    log(json.dumps(rec["cases"], indent=1))
 
 
 if __name__ == "__main__":

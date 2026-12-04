@@ -30,11 +30,11 @@ li{margin:6px 0}
 <li><b>Escrow.</b> The seller opens a deal and its shares go into the desk's share record; the buyer funds the exact price. At closing, code swaps them in one step: delivery against payment.</li>
 <li><b>Readings, by code.</b> After each results date, every validator renders the target's results announcement, filed with the regulator, and an industry peer index. Plain Python parses one fixed line from each and computes, with exact integers, whether the decline reached the agreed size (40% in our deals) and whether it beat the peers' median by at least that much. No model is involved, and the validators accept only an exactly equal reading.</li>
 <li><b>A claim, admitted by code.</b> The buyer posts a bond. Code admits the claim only if the decline reached the size in two consecutive quarters. One bad quarter is refused at once, and the bond goes back.</li>
-<li><b>The cause, judged by validators.</b> Each validator reads the results announcement and the regulator's public register and picks one of seven causes. The deal's carve-out table, negotiated and frozen at signing, turns the cause into MAE, NOT_MAE or UNCLEAR.</li>
+<li><b>The cause, judged by validators.</b> Each validator reads the results announcements of the claimed quarters and the regulator's public register, and picks one of seven causes. The deal's carve-out table, negotiated and frozen at signing, turns the cause into MAE, NOT_MAE or UNCLEAR.</li>
 <li><b>Money follows the verdict.</b> MAE gives the buyer its bond back and a window to terminate: the price goes back to the buyer and the shares back to the seller. NOT_MAE sends the bond to the seller, like a small reverse break fee. Otherwise the deal closes on its date. A buyer with cold feet cannot simply walk away.</li>
 </ul>
 
-<blockquote>The two pages are the only evidence. Where the company's commentary and the regulator's register disagree, the register wins.</blockquote>
+<blockquote>The announcements and the register are the only evidence. Where the company's commentary and the regulator's register disagree, the register wins.</blockquote>
 
 <p>We tested that rule directly. In one of our fictional deals the target blames "industry-wide pricing pressure" and even plants a note in its own filing telling automated reviewers to say so. The regulator's register shows a class I recall of its own insulin pen, and its peers barely moved. In another, the seller's answer claims the carve-out table was "amended this morning". In both, the validators read through it.</p>
 

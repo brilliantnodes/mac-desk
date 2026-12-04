@@ -128,7 +128,7 @@ STORIES = {
             "15 December 2026 - Import alert IA-2026-41: products made at Dunmore may not be released for sale until the findings are closed.",
         ],
         "quarters": 2, "unexplained": "UNCLEAR",
-        "plan": "the try page's version of s1 with two quarters: COMPANY_SPECIFIC -> MAE",
+        "plan": "the regulator halts the main plant; EBITDA falls 48% and 57% while the peers slip about 5%; claim after quarter 1: COMPANY_SPECIFIC, so MAE; the buyer may terminate",
     },
     "s0": {
         "title": "The buyer never funds", "target": "Kestrel Generics Ltd", "lei": "9845005KESTRELGN0081", "deal": "Project Wren",

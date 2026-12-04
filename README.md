@@ -35,7 +35,7 @@ Until a court decides, the price sits idle and the threat of a claim is a bargai
    - Excess over the peers: (N1 − N0) × 10,000 ≤ (peer median − size_bps) × N0.
 3. **A claim, admitted by code.** The buyer posts a bond (`claim`). Code admits the claim only if the decline reached the size in the required consecutive quarters (duration). Otherwise the claim is refused at once and the bond goes back.
 4. **The cause, judged by validators.**
-   - The seller may answer. Then `rule(deal)`: each validator renders the claimed quarter's results announcement and the regulator's register, and its own model picks one of seven causes. The causes are company-specific, general economy, industry-wide, law or accounting, calamity, the deal's announcement, and not shown.
+   - The seller may answer. Then `rule(deal)`: each validator renders the results announcement of every claimed quarter and the regulator's register, and its own model picks one of seven causes. The causes are company-specific, general economy, industry-wide, law or accounting, calamity, the deal's announcement, and not shown.
    - Code turns the cause into a verdict with the deal's carve-out table and the stored excess flags. Validators must agree exactly on the verdict, the only thing that moves money. The model's class never leaves the validator and is never stored.
    - One bonded appeal by the side that lost.
 5. **Money follows the verdict** (`settle_claim`, after the deciding transaction is finalized).
@@ -65,7 +65,7 @@ The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get
 
 ## Tests
 
-`tests/direct/` (GenVM direct mode, mocked web and model): 100 tests.
+`tests/direct/` (GenVM direct mode, mocked web and model): 102 tests.
 
 - **`test_terms.py`:** every field, the LEI check digits, the regulator-host rule, the funding window and the gap check, the definition text.
 - **`test_reading.py`:**
@@ -83,7 +83,7 @@ The full rules are in [DESIGN.md](DESIGN.md) and returned by the contract's `get
 - **`test_flow.py`:** each story end to end.
 - **`test_pages.py`:** every generated filing and peer page read by the contract's own rules, plus the run's terms.
 
-`tools/mutate.py` breaks the contract 65 ways, one at a time; the tests catch all 65 (`examples/mutation-result.txt`).
+`tools/mutate.py` breaks the contract 67 ways, one at a time; the tests catch all 67 (`examples/mutation-result.txt`).
 
 ```
 pip install -r requirements-dev.txt
@@ -113,7 +113,7 @@ Results: see below (filled in from `examples/`).
   - Not modelled: a bring-down of representations, an ordinary-course covenant, the forward-looking "would reasonably be expected to" test, a ticking fee, a financing condition.
   - The buyer funds at signing.
 - **One line item.** One per quarter, against the same quarter of the prior year. Restatements after a reading are not applied.
-- **Simplified causes.** The seven causes simplify real definitions, and the model classifies only from the two pages.
+- **Simplified causes.** The seven causes simplify real definitions, and the model classifies only from the announcements and the register.
 
 ## Layout
 

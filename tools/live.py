@@ -4,9 +4,9 @@ validator's vote recorded, one thread per deal.
 
     LIVE_KEY_DIR=/home/claude/ic-keys-macdesk MD_BASE=<pages base> /home/claude/live-venv/bin/python tools/live.py <name> [--stories s1,s2,...]
 
-Deals are spread over a few desks (one MacDesk contract each) so that Studio,
-which runs one contract's transactions one at a time, can rule on several
-deals at once. Each deal has its own seller, buyer and keeper accounts, so no
+Each deal has its own desk (one MacDesk contract each): Studio runs one
+contract's transactions one at a time, so separate desks rule on several deals
+at once, and a stalled queue (seen after a GenVM module crash) stops one deal only. Each deal has its own seller, buyer and keeper accounts, so no
 account ever has two transactions in flight.
 
 Each step follows what the validators actually decided (for example, an
@@ -38,9 +38,9 @@ def opt(name, default=""):
 
 
 ORDER = opt("--stories", "s1,s0,s7,s2,s3,s4,s5,s6").split(",")
-DESKS = [d for d in (["s1", "s0", "s7"], ["s2", "s3"], ["s4", "s5", "s6"])]
-WIN = {"funding": 4, "read": 10, "claim": 12, "response": 3, "ruling": 15, "appeal": 5, "appeal_ruling": 15, "termination": 5}
-GAP_S1 = 55  # minutes between quarters 1 and 2 of s1 (>= response + ruling + appeal + appeal_ruling + 15)
+DESKS = [[s] for s in ORDER]  # one desk per deal: Studio runs a contract's transactions one at a time, and a module crash can stall that queue
+WIN = {"funding": 4, "read": 10, "claim": 12, "response": 3, "ruling": 15, "appeal": 8, "appeal_ruling": 15, "termination": 5}
+GAP_S1 = 58  # minutes between quarters 1 and 2 of s1 (>= response + ruling + appeal + appeal_ruling + 15)
 PRICE, BOND, ABOND = 10 * G, G // 2, 3 * G // 4
 CARVE = {"GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE", "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
          "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE", "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE", "DEAL_ANNOUNCEMENT": "EXCLUDED"}
@@ -48,6 +48,8 @@ CODE_PATH = ROOT / "contracts" / "mac_desk.py"
 REC_PATH = ROOT / "examples" / f"live-studio-{NAME}.json"
 REC = {"net": "studio", "name": NAME, "base": mp.BASE, "windows": WIN, "desks": {}, "accounts": {}, "deals": {}, "steps": [], "started": utc()}
 LOCK = threading.Lock()
+TAKEN = ("ACCEPTED", "FINALIZED")
+NOT_TAKEN = ("UNDETERMINED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT", "CANCELED")
 
 CLAIM_TEXT = {
     "s1": "Calder's EBITDA fell 48% and 57% in two consecutive quarters, far worse than its peers, because the regulator halted its main plant.",
@@ -119,7 +121,18 @@ class Deal:
             self.rec["events"].append({"at": utc(), "note": what})
         save()
 
-    def step(self, role, fn, fargs, value=0, expect=None):
+    def step(self, role, fn, fargs, value=0, expect=None, tries=4):
+        """Send, and send again while the network decided nothing: a transaction that was not accepted
+        (no majority, a leader or validators timeout, cancelled) changed nothing, so a new one is safe.
+        A send that failed outright is not resent (it may have gone out). Only an accepted result counts."""
+        for attempt in range(tries):
+            out, r = self._step(role, fn, fargs, value, expect)
+            if r.get("status") not in NOT_TAKEN or attempt == tries - 1:
+                return out, r
+            log(f"[{self.slug}]   not taken ({r.get('status')}); sending again in 20 s")
+            time.sleep(20)
+
+    def _step(self, role, fn, fargs, value=0, expect=None):
         r_ = self.roles[role]
         log(f"[{self.slug}] {fn}{tuple(fargs) if fn != 'open_deal' else '(terms)'} from {role}" + (f" value {value}" if value else ""))
         try:
@@ -135,7 +148,7 @@ class Deal:
         with LOCK:
             REC["steps"].append(entry)
         save()
-        out = r.get("result") if isinstance(r.get("result"), dict) else {}
+        out = r.get("result") if isinstance(r.get("result"), dict) and r.get("status") in TAKEN else {}
         log(f"[{self.slug}]   -> {r.get('status')} / {r.get('execution')} / {json.dumps(r.get('result'), default=str)[:260]}")
         return out, r
 

@@ -21,7 +21,8 @@ probe = '''class Probe(gl.Contract):
         """Rule once with MAC Desk's own consensus function on a deal's terms (as opened), without a deal."""
         t = json.loads(terms_json)
         texts = [tuple(x) for x in json.loads(texts_json)]
-        r = _consensus_ruling(t, quarter, facts, excess_all, texts)
+        ks = list(range(quarter - int(t["quarters_required"]) + 1, quarter + 1))  # the quarters a claim ending here covers
+        r = _consensus_ruling(t, ks, facts, excess_all, texts)
         i = int(self.count)
         self.results[str(i)] = _canonical(r)
         self.count = u256(i + 1)

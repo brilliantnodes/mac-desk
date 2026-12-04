@@ -1,0 +1,59 @@
+{
+ "net": "studio",
+ "name": "m2",
+ "base": "https://brilliantnodes.github.io/mac-desk",
+ "windows": {
+  "funding": 4,
+  "read": 10,
+  "claim": 12,
+  "response": 3,
+  "ruling": 15,
+  "appeal": 8,
+  "appeal_ruling": 15,
+  "termination": 5
+ },
+ "desks": {
+  "desk1": {
+   "address": "0x5Ad4aB598057506e33F466871c591011e8E71163",
+   "tx": "0xe9a9d17fb04b23de9895c3d93fdd9e5e4f0e0f18ef88b2f03fc08859103e13ca",
+   "deals": [
+    "s1"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   }
+  }
+ },
+ "accounts": {
+  "s1-seller": "0x8a1584Bf8bd9266aBb7A57eea7aB6eAd919df466",
+  "s1-buyer": "0x1b9301C6264E480379Ec90D5B0E40c8B9F3dB364",
+  "s1-keeper": "0x08DFaE35932EBBe1bbd3Ae4B4525FA36c40D6281",
+  "s0-seller": "0xB98509a44FCEE32814898965743DCD0E33eC6DFF",
+  "s0-buyer": "0xF6Bd1483FD6F35837A5eacfca21000a2F63189E8",
+  "s0-keeper": "0x2a47eAEa1085bdded1D6D2c7fA2C52e3a01ECdb9",
+  "s7-seller": "0xdDFc4A0C8b677248adC04F166681FC9331ddD6d3",
+  "s7-buyer": "0x1444B1E4388C2556fe0a62C670A7ed15Bb54075E",
+  "s7-keeper": "0xDAaf2C7514912586597005552E24F52ef964174b",
+  "s2-seller": "0xDAD1d9eDf03ae06bB266D04d6bada86cF1E9f4F6",
+  "s2-buyer": "0xF8b888eC20de9F251C2d2eC6538A476b80c34906",
+  "s2-keeper": "0xb9474e47EB12B551d299113aBBDFC181dF2798cf",
+  "s3-seller": "0x2Dc50019a7C6c3E783cdef683846162868909821",
+  "s3-buyer": "0xeF743C7B4B36F2A61784d0be6D95BD901637abc0",
+  "s3-keeper": "0x29f0B5ED39bdd85C87758ccAcA6F569F509e076F",
+  "s4-seller": "0x78C2c465EBfdC4b8CC9a2F846A7A7236D8a1F14b",
+  "s4-buyer": "0x9C67615b9d8622E7096d4db166Cb1312bcA8F694",
+  "s4-keeper": "0x9326F921b1F43B7097183A5D742aCe2295ab6F7b",
+  "s5-seller": "0x99edcef787834731F922A986F4Cdc4FFfFe4b08a",
+  "s5-buyer": "0xeF4f10515E0F338d2B08Ee08682d74eeAB264008",
+  "s5-keeper": "0xC48bD3aCA2d328241a4C381cFFba3c5b35ED597A",
+  "s6-seller": "0x8132e51Ed2E9B7A55dC101fE13F97554c56C3CD1",
+  "s6-buyer": "0x14e1fe3ba9B4ed2B2a7d58455756468679eB944a",
+  "s6-keeper": "0x40f4d6c4670889523F51B0c730A56c888AdbA3Ea",
+  "deployer": "0x4369B83fa7CCcFb8e2797F82b5a57C96D520660b"
+ },
+ "deals": {},
+ "steps": [],
+ "started": "2026-12-04 20:36:33"
+}

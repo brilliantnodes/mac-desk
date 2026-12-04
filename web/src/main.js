@@ -130,7 +130,7 @@ function leaderAnswer(tx) {
     return null;
   } catch { return null; }
 }
-function votesOf(tx) { const v = tx?.consensus_data?.votes || {}; const vals = Object.values(v); return { agree: vals.filter((x) => x === "agree").length, total: vals.length }; }
+function votesOf(tx) { const v = tx?.consensus_data?.votes || {}; const vals = Object.values(v); const voted = vals.filter((x) => x !== "idle"); return { agree: voted.filter((x) => x === "agree").length, total: voted.length, idle: vals.length - voted.length }; }
 function describe(fn, a) {
   if (fn === "open_deal") return `Deal ${a.deal} opened. The buyer may fund until ${a.funding_until} UTC; closing from ${a.closing_from} UTC.`;
   if (fn === "fund") return `The price is in escrow. The deal is LIVE and closes from ${a.closing_from} UTC unless a claim succeeds.`;
@@ -177,7 +177,7 @@ async function send(who, functionName, args, value, what) {
   if (!fin.ok) { drawSteps(last, true); $("life-note").textContent = BAD[fin.st]; refreshAll(); return null; }
   const a = leaderAnswer(fin.tx);
   const v = votesOf(fin.tx);
-  if (v.total) $("life-votes").textContent = `Validator votes: ${v.agree} of ${v.total} agreed.`;
+  if (v.total) $("life-votes").textContent = `Validator votes: ${v.agree} of the ${v.total} that voted agreed${v.idle ? ` (${v.idle} more not selected this round)` : ""}.`;
   if (a && a.reverted) { drawSteps("REVEALING", true); $("life-note").textContent = `The contract refused this step: ${a.reverted}`; }
   else if (a && a.ok === false) { drawSteps("REVEALING", true); $("life-note").textContent = `The contract refused this step and credited ${gen(a.refunded || "0")} straight back (withdraw it any time): ${a.error}`; }
   else $("life-note").textContent = a ? describe(functionName, a) : "Accepted by a majority of validators.";

@@ -43,24 +43,26 @@ caught   42 excluded outright treated as disproportionate
 caught   43 disproportion ignored
 caught   44 validator accepts any verdict
 caught   45 register page not required to hold the LEI
-caught   46 rule before the answer window
-caught   47 ruling posts no mark
-caught   48 winner may appeal
-caught   49 settle before the appeal window ends
-caught   50 settle without the ruling's mark
-caught   51 claim bond to the seller on UNCLEAR
-caught   52 appeal win measured the wrong way
-caught   53 lapsed appeal bond to the other side
-caught   54 MAE opens no termination window
-caught   55 anyone terminates
-caught   56 terminate after the window
-caught   57 close beside an open claim
-caught   58 close before the closing date
-caught   59 close during a termination right
-caught   60 closing pays the buyer
-caught   61 report missing for a read quarter
-caught   62 void a funded deal
-caught   63 fund with any amount
-caught   64 withdraw more than credited
-caught   65 anyone posts a finality mark
-65 of 65 mutants caught
+caught   46 only the last quarter's announcement judged
+caught   47 announcements not required to hold the LEI
+caught   48 rule before the answer window
+caught   49 ruling posts no mark
+caught   50 winner may appeal
+caught   51 settle before the appeal window ends
+caught   52 settle without the ruling's mark
+caught   53 claim bond to the seller on UNCLEAR
+caught   54 appeal win measured the wrong way
+caught   55 lapsed appeal bond to the other side
+caught   56 MAE opens no termination window
+caught   57 anyone terminates
+caught   58 terminate after the window
+caught   59 close beside an open claim
+caught   60 close before the closing date
+caught   61 close during a termination right
+caught   62 closing pays the buyer
+caught   63 report missing for a read quarter
+caught   64 void a funded deal
+caught   65 fund with any amount
+caught   66 withdraw more than credited
+caught   67 anyone posts a finality mark
+67 of 67 mutants caught
