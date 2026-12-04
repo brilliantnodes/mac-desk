@@ -14,7 +14,7 @@ Between signing an acquisition and closing it there are usually weeks or months.
 
 Akorn v. Fresenius (Del. Ch. 2018, affirmed) was the first time a Delaware court found an MAE that let a buyer walk away. Akorn's EBITDA fell 86% in the year after signing, in a sudden, sustained and company-specific downturn. The causes were new competitors, the loss of a key customer contract and price erosion, and the decline was disproportionate to the industry. The regulator's data-integrity findings went to a separate condition: Akorn's representation of regulatory compliance had to be true at closing (the "bring-down"). AB Stable v. MAPS Hotels (2020) held that a pandemic fell within a "calamities" carve-out.
 
-While the lawyers fight, the money sits idle, the seller cannot sell to anyone else, and a buyer with cold feet can use the threat of a claim to renegotiate the price.
+Until the dispute is resolved, usually by renegotiation and sometimes in court, the deal is in limbo: the seller cannot sell to anyone else, and a buyer with cold feet can use the threat of a claim to renegotiate the price.
 
 ## 2. What MAC Desk does
 
@@ -117,7 +117,7 @@ The filing is refused without a record, and the bond credited back, while:
 
 - another claim is open;
 - a termination right is running or was waived;
-- a later or equal quarter has already been claimed;
+- a later or equal quarter has already been claimed (claims refused or settled with no ruling do not count);
 - quarters k − Q + 1 … k are not all read and finalized. File again once their marks arrive.
 
 Otherwise code admits the claim, or records it as REFUSED with the bond back at once:
@@ -211,7 +211,7 @@ After a final MAE the termination window opens.
 
 - **The pages are trusted.** Whoever controls the regulator's filing system and register, or the peer index, can influence the outcome. Code checks only that the register is on the same host as the filings; it cannot know whose host that is, so the buyer must check before funding that the host is the regulator's.
 - **Page size.** A page over 20,000 characters, or a ruling's evidence over 60,000, gives no reading or ruling. Real earnings releases can be longer, so in production the results line would come from a dedicated filing page.
-- **Validators' availability.** A reading or ruling that the network does not accept (no majority, timeouts) binds nothing and can be sent again within its window. A claim that settles with no ruling does not use up its quarter, but a quarter left unread past its window, or evidence pages taken down, work against the buyer.
+- **Validators' availability.** A reading or ruling that the network does not accept (no majority, timeouts) has no effect unless it is later accepted on appeal; sending it again within its window is safe because the contract refuses a second reading or ruling of the same thing. A claim that settles with no ruling does not use up its quarter, but a quarter left unread past its window, or evidence pages taken down, work against the buyer.
 - **Internal share record.** The share record is a ledger inside the desk. In production the shares would be a separate token contract.
 - **Only a general MAE condition.**
   - Not modelled: a bring-down of representations, an ordinary-course covenant (the basis of AB Stable), the forward-looking "would reasonably be expected to" test, partial remedies, a ticking fee, a financing condition.
@@ -240,7 +240,7 @@ After a final MAE the termination window opens.
 
 **Judgment probe** (`tools/probe.py`): every story's ruling five times on Studio with the contract's own helpers, plus four held-out stories; see the README for the results of each version.
 
-**Recorded Studio runs**: every story, each deal on its own desk, with its outcome verified against the chain by `tools/verify.py`; the README lists each run and its version.
+**Recorded Studio runs**: every story, each deal on its own desk from m2 on, with its outcome verified against the chain by `tools/verify.py`; the README lists each run and its version.
 
 | Deal | Story | Expected |
 |---|---|---|

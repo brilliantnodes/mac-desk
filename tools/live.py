@@ -267,7 +267,10 @@ class Deal:
             until(self.get()["funding_until"] + 5)
             self.step("keeper", "void", [self.i], expect="VOID")
             return
-        self.step("buyer", "fund", [self.i], value=PRICE, expect="LIVE")
+        out, r = self.step("buyer", "fund", [self.i], value=PRICE, expect="LIVE")
+        if out.get("state") != "LIVE":
+            self.note(f"funding not accepted ({r.get('status')}); the deal can only be voided, so this story stops here")
+            return
         n = len(t["quarters"])
         r0 = self.read(t, 0)
         if slug == "s7":

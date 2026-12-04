@@ -43,10 +43,14 @@ MAC Desk had three independent reviews, each by a reviewer that had not written 
 | 11 | Results placeholders and an unchecked run | Filled from the final run and its check against the chain. |
 | 12 | Stale docstrings; no requirements file for the Studio tools | Fixed; `requirements-live.txt`. |
 
+## 3b. Verification pass (after the fixes)
+
+A second reviewer checked every fix and every figure against the records. It confirmed the fixes, the tests, the mutation result, the probe and run figures and the deployed code hashes, and found these, all corrected in the documents: the first probe was 29 of 35, not 28; the vote count now separates validator timeouts from disagreement and leaves out the voided deal; two wordings left over in DESIGN.md; "each deal on its own desk" holds from m2 on; a story was called a price war when it is a joint tender; "keep the price with the seller" is now "take away the buyer's right to walk away"; the run script now stops a deal whose funding was not accepted, and the probe records a send failure's error. Two small gaps in the deployed contract are disclosed in the README rather than fixed, so that the recorded runs' code stays identical: party texts are not cleaned of look-alikes of '=', and the `get_rules()` text does not mention the no-ruling exception.
+
 ## 4. Findings from running on Studio
 
 | Run | Finding | Change |
 |---|---|---|
-| Judgment probe, first version | 28 of 35 rulings as expected; the pandemic story 1 of 5. Validators saw only the last quarter's announcement, which said only that "the closure order was extended". | Validators read the announcement of every claimed quarter, oldest first; prompt rule 6 says to read them together. Re-probed with held-out stories. |
+| Judgment probe, first version | 29 of 35 rulings as expected; the pandemic story 1 of 5. Validators saw only the last quarter's announcement, which said only that "the closure order was extended". | Validators read the announcement of every claimed quarter, oldest first; prompt rule 6 says to read them together. Re-probed with held-out stories. |
 | m1 (version 2fb6dac) | The run script took an UNDETERMINED ruling for a verdict, and did not retry a reading lost to a validators timeout. | The script resends only what the network did not accept and counts only accepted results. The two affected steps were finished by hand and are recorded with `by_hand` (`tools/hand_step.py`). |
 | Probe on Studio | After a GenVM module crash, Studio left the rest of that contract's queue pending. | One probe contract per run, and one desk per deal in the recorded runs, so a stalled queue stops one case only. |

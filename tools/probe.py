@@ -108,7 +108,7 @@ def main():
             # only a crash of the GenVM or its web/LLM modules is Studio's; any other error is the contract's and counts as a miss
             status = "STUDIO_ERROR" if ("GenVM crashed" in err or "module error" in err or "sending request to module" in err) else "CONTRACT_ERROR"
         row = {"story": slug, "quarter": k, "expected": want, "run": n, "attempt": a, "probe": addr, "deploy_tx": dtx, "tx": tx, "status": status,
-               "execution": res.get("execution"), "result": out, "error": None if out else str(res.get("result"))[:300], "votes": res.get("votes") or {}}
+               "execution": res.get("execution"), "result": out, "error": None if out else str(res.get("error") or res.get("result"))[:300], "votes": res.get("votes") or {}}
         log(f"[{slug} #{n}.{a}] {status} {out or row['error'][:120]}")
         return row
 
