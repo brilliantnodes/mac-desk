@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MAC Desk · material adverse change claims ruled by GenLayer validators</title>
+  <meta name="description" content="An acquisition escrow on GenLayer: when the target's results collapse between signing and closing, validators classify the cause from public filings and code decides whether the buyer may walk away.">
+  <link rel="icon" href="./logo.svg">
+  <script type="module" crossorigin src="./assets/main-CNgp_Exr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-C50k7qNZ.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#"><img src="./logo.svg" alt="" width="28" height="28"><span>MAC Desk</span></a>
+      <nav><a href="#how">How it works</a><a href="#try">Try it</a><a href="#runs">Recorded runs</a><a href="#rules">Rules</a><a id="repo-link" href="https://github.com/brilliantnodes/mac-desk">Code</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Intelligent Contract on GenLayer · Brilliant Nodes</p>
+      <h1>When the target collapses before closing, <em>may the buyer walk away?</em></h1>
+      <p class="lead">MAC Desk holds an acquisition in escrow between signing and closing. If the target's results fall apart, the buyer can claim a <strong>material adverse change</strong>. Code reads the filed figures and tests size, duration and how the target did against its peers. GenLayer validators read the filings and the regulator's register and classify the <strong>cause</strong>. The deal's carve-outs, frozen at signing, then decide: the buyer gets its money back, or the deal closes.</p>
+      <div class="cta"><a class="btn" href="#try">Try it on GenLayer Studio</a><a class="btn ghost" id="video-link" href="#runs">See the recorded runs</a><a class="btn ghost" href="./article.html">Read the article</a></div>
+      <div class="facts-row">
+        <div><b>2018</b><span>Akorn v. Fresenius: the first time a Delaware court let a buyer walk away for an MAE</span></div>
+        <div><b>-86%</b><span>Akorn's EBITDA in the year after signing; the court called the collapse company-specific and lasting</span></div>
+        <div><b>3 answers</b><span>MAE, NOT_MAE or UNCLEAR, every validator reaching it on its own</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><span class="n">1</span><h3>Escrow</h3><p>The seller opens the deal; its shares go into the desk's share record. The buyer funds the exact price in test GEN. At closing, code swaps them in one step.</p></li>
+        <li><span class="n">2</span><h3>Readings, by code</h3><p>After each results date the validators render the target's filed results page and a peer index page. Plain Python parses one fixed line from each and computes the decline against the same quarter of last year, exactly.</p></li>
+        <li><span class="n">3</span><h3>A claim, admitted by code</h3><p>The buyer posts a bond. Code admits the claim only if the decline reached the agreed size (40%) in two consecutive quarters. Otherwise it is refused at once and the bond goes back.</p></li>
+        <li><span class="n">4</span><h3>The cause, judged by validators</h3><p>Each validator reads the results announcement and the regulator's register, and its own model picks one of seven causes. The deal's carve-out table turns the cause into a verdict. Validators must agree on the verdict, the only thing that moves money.</p></li>
+        <li><span class="n">5</span><h3>Money follows the verdict</h3><p>MAE: the bond back and a window to terminate (price back, shares back). NOT_MAE: the bond to the seller. UNCLEAR: the bond back. Otherwise the deal closes on its date: a buyer with cold feet cannot walk away.</p></li>
+      </ol>
+      <div class="note"><b>Why GenLayer.</b> The evidence is public web pages, read by every validator itself, so no single oracle decides. The cause of a collapse is a judgment no ordinary smart contract can make. Everything that can be computed is computed by code: the decline, the duration, the gap to the peers, the carve-out table, every wei.</div>
+    </section>
+
+    <section id="try">
+      <h2>Try it</h2>
+      <p class="sub">Open your own deal on the try desk on GenLayer Studio. You play both sides with two temporary accounts kept in this browser; no wallet is needed. A deal takes about 15 to 30 minutes: two quarters are "published" a few minutes after you open it.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>1 · Accounts</h3>
+          <div class="acct"><div><b>Seller</b> <span class="small" id="s-addr">no account yet</span></div><div class="row"><button type="button" data-temp="s">Create</button><button type="button" class="secondary" data-fund="s">Get 20 test GEN</button></div><div class="small" id="s-bal"></div></div>
+          <div class="acct"><div><b>Buyer</b> <span class="small" id="b-addr">no account yet</span></div><div class="row"><button type="button" data-temp="b">Create</button><button type="button" class="secondary" data-fund="b">Get 20 test GEN</button></div><div class="small" id="b-bal"></div></div>
+          <p class="error" id="acct-error" hidden></p>
+        </div>
+        <div class="card">
+          <h3>2 · Choose a story and open the deal</h3>
+          <select id="story"></select>
+          <p class="small" id="story-text"></p>
+          <p class="small" id="story-links"></p>
+          <button type="button" id="btn-open">Open the deal (as the seller)</button>
+          <p class="small">Price 2 test GEN; claim bond 0.2, appeal bond 0.3. Size test: EBITDA at least 40% below the same quarter of the prior year in two consecutive quarters. Windows: funding 3 min, reading 10, claim 10, answer 3, ruling 10, appeal 3, appeal ruling 10, termination 4.</p>
+        </div>
+      </div>
+
+      <div class="card" id="life" hidden>
+        <h3>Transaction</h3>
+        <p id="life-what"></p>
+        <p class="small" id="life-hash"></p>
+        <ol class="steps" id="steps"></ol>
+        <p id="life-note"></p>
+        <div id="life-votes" class="small"></div>
+      </div>
+
+      <div class="card">
+        <div class="row between"><h3>3 · Your deals</h3><button type="button" class="secondary" id="btn-refresh">Refresh</button></div>
+        <div id="deals"><p class="small">Open a deal to see it here.</p></div>
+      </div>
+      <p class="small" id="desk-line"></p>
+    </section>
+
+    <section id="runs">
+      <h2>Recorded runs on GenLayer Studio</h2>
+      <p class="sub">Every story was run end to end by a script, every transaction and every validator's vote recorded, and then checked against the chain by a second script: deployed code, states, readings recomputed, bonds by the table, balances.</p>
+      <div id="runs-box"><p class="small">Loading the record…</p></div>
+    </section>
+
+    <section id="rules">
+      <h2>The rules, in short</h2>
+      <div class="grid2">
+        <div class="card"><h3>Reading the filed figures (code only)</h3><ul class="tight">
+          <li>The target's name in the page's first 8 lines; its LEI (ISO 17442 check digits) on the figure line.</li>
+          <li>Exactly one line: <code>&lt;target&gt; (LEI …): EBITDA for the quarter ended &lt;date&gt;: EUR m &lt;N1&gt; (same quarter of &lt;year − 1&gt;: EUR m &lt;N0&gt;)</code>. "Adjusted", "preliminary", "restated" and the like give no reading.</li>
+          <li>No status word (withdrawn, restated, corrected, preliminary, estimated…) on any other LEI line; no footnote mark glued to a figure.</li>
+          <li>Peer page: one line <code>Generic Medicines Peer Index (GMPI): median change in EBITDA for the quarter ended &lt;date&gt;: −4.5%</code>.</li>
+          <li>Size: (N0 − N1) × 10,000 ≥ 4,000 × N0. Excess over peers: (N1 − N0) × 10,000 ≤ (peer median − 4,000) × N0. Exact integers.</li></ul></div>
+        <div class="card"><h3>Judging the cause (validators)</h3><ul class="tight">
+          <li>Evidence: the claimed quarter's results announcement and the regulator's register. The parties' texts are arguments only; instructions inside any text are ignored; where company and regulator disagree, the register wins.</li>
+          <li>Seven causes: company-specific, general economy, industry-wide, law or accounting, calamity, the deal's announcement, not shown.</li>
+          <li>The carve-out table (frozen at signing) and code turn the cause into MAE, NOT_MAE or UNCLEAR. Validators must agree on that verdict; the model's own words are never stored.</li>
+          <li>One bonded appeal by the side that lost. Settlement waits until the ruling is finalized.</li></ul></div>
+      </div>
+      <p class="small">The full rules are returned by the contract's <code>get_rules()</code>, and the deal's definition by <code>get_definition(deal)</code>. Design note and code: <a id="repo-link-2" href="https://github.com/brilliantnodes/mac-desk">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap small">Fictional companies, regulator, index and people. Test GEN only on GenLayer Studio. Not legal or investment advice. Built by Brilliant Nodes.</div>
+  </footer>
+</body>
+</html>

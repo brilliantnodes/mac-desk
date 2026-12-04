@@ -1,0 +1,58 @@
+caught    1 LEI check digits not checked
+caught    2 buyer may be the seller
+caught    3 results may be off the regulator's host
+caught    4 one quarter enough
+caught    5 funding may run past the first results
+caught    6 no gap check
+caught    7 unexplained cause unchecked
+caught    8 bond above the price allowed
+caught    9 no publisher anchor
+caught   10 period end not checked
+caught   11 prior year read as the same year
+caught   12 duplicate results lines allowed
+caught   13 status words ignored
+caught   14 footnote marks ignored
+caught   15 zero base allowed
+caught   16 peer page not anchored
+caught   17 peer duplicates allowed
+caught   18 percent decimals not checked
+caught   19 size off by one
+caught   20 excess compares with the margin only
+caught   21 excess off by one
+caught   22 validator accepts any reading
+caught   23 reading posts no finality mark
+caught   24 anyone may claim
+caught   25 any bond accepted
+caught   26 unfinalized readings admitted
+caught   27 duration not checked
+caught   28 claimed quarter size not checked
+caught   29 earlier quarters may be claimed again
+caught   30 claims during a termination right
+caught   31 excess of one quarter enough
+caught   32 company-specific is not MAE
+caught   33 unexplained cause ignores the term
+caught   34 excluded outright treated as disproportionate
+caught   35 disproportion ignored
+caught   36 validator accepts any verdict
+caught   37 register page not required to hold the LEI
+caught   38 rule before the answer window
+caught   39 ruling posts no mark
+caught   40 winner may appeal
+caught   41 settle before the appeal window ends
+caught   42 settle without the ruling's mark
+caught   43 claim bond to the seller on UNCLEAR
+caught   44 appeal win measured the wrong way
+caught   45 lapsed appeal bond to the other side
+caught   46 MAE opens no termination window
+caught   47 anyone terminates
+caught   48 terminate after the window
+caught   49 close beside an open claim
+caught   50 close before the closing date
+caught   51 close during a termination right
+caught   52 closing pays the buyer
+caught   53 report missing for a read quarter
+caught   54 void a funded deal
+caught   55 fund with any amount
+caught   56 withdraw more than credited
+caught   57 anyone posts a finality mark
+57 of 57 mutants caught
