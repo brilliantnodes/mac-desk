@@ -147,7 +147,7 @@ TERMS_KEYS = ("deal_name", "target_name", "buyer_name", "target_lei", "buyer", "
               "size_bps", "quarters_required", "unexplained_cause", "carve_outs", "windows", "claim_bond_wei", "appeal_bond_wei")
 FORMAT_KEYS = ("decimal_separator", "thousands_separator", "decimals")
 WINDOW_KEYS = ("funding", "read", "claim", "response", "ruling", "appeal", "appeal_ruling", "termination")
-METRICS = ("EBITDA", "operating income")
+METRICS = ("EBITDA", "operating income", "net earnings")  # version 2 adds net earnings (the measure the court weighed in IBP v. Tyson)
 
 CAUSES = ("COMPANY_SPECIFIC", "GENERAL_ECONOMY", "INDUSTRY_WIDE", "LAW_OR_ACCOUNTING", "CALAMITY", "DEAL_ANNOUNCEMENT", "NOT_SHOWN")
 GENERAL = ("GENERAL_ECONOMY", "INDUSTRY_WIDE", "LAW_OR_ACCOUNTING", "CALAMITY", "DEAL_ANNOUNCEMENT")

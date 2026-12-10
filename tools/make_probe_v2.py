@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Build contracts/probe_v2.py from contracts/mac_desk_v2.py: every helper of the contract, unchanged (the same
+terms check, evidence rules, prompts, verdict mapping and consensus function), and a small Probe contract that rules
+on given terms without a deal. Used by tools/backtest.py for the real-case back-test. Throwaway; test only."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+src = (ROOT / "contracts" / "mac_desk_v2.py").read_text()
+head = src[: src.index("class MacDesk(gl.Contract):")]
+head = head.replace('"""\n', '"""\nPROBE built by tools/make_probe_v2.py from contracts/mac_desk_v2.py (helpers unchanged).\n', 1)
+probe = '''class Probe(gl.Contract):
+    results: TreeMap[str, str]
+    count: u256
+    clock: u256
+
+    def __init__(self):
+        self.count = u256(0)
+        self.clock = u256(0)
+
+    def _terms(self, terms_json: str) -> dict:
+        now = _to_micros(gl.message_raw["datetime"]) // 10**6
+        problem, t = _terms_problem(terms_json, now, gl.message.sender_address.as_hex.lower())
+        if problem:
+            raise gl.vm.UserError(problem)
+        return t
+
+    def _keep(self, r: dict) -> dict:
+        i = int(self.count)
+        self.results[str(i)] = _canonical(r)
+        self.count = u256(i + 1)
+        return r
+
+    @gl.public.write
+    def judge_condition(self, terms_json: str, kind: str, info_json: str, urls_json: str, texts_json: str, consents_json: str,
+                        excess: bool) -> dict:
+        """A REPRESENTATION or COVENANT ruling with MAC Desk v2's own consensus function, on terms checked as open_deal checks them."""
+        t = self._terms(terms_json)
+        if kind not in CONDITION_KINDS:
+            raise gl.vm.UserError("kind")
+        info = json.loads(info_json)
+        urls = json.loads(urls_json)
+        texts = [tuple(x) for x in json.loads(texts_json)]
+        consents = json.loads(consents_json)
+        return self._keep(_consensus_of(lambda: _rule_condition(t, kind, info, urls, texts, consents, excess)))
+
+    @gl.public.write
+    def judge_expected(self, terms_json: str, ks_json: str, readings_json: str, texts_json: str, urls_json: str, expected: bool) -> dict:
+        """An expected-harm (or MAE-with-filings) ruling: facts and the excess flag computed by the contract's own helpers from the figures."""
+        t = self._terms(terms_json)
+        ks = json.loads(ks_json)
+        rd = json.loads(readings_json)
+        facts = _facts(t, ks, rd)
+        ex = all(_excess(t, rd[str(k)]["n1"], rd[str(k)]["n0"], rd[str(k)]["pm"]) for k in ks)
+        texts = [tuple(x) for x in json.loads(texts_json)]
+        urls = json.loads(urls_json)
+        return self._keep(_consensus_of(lambda: _rule_mae_v2(t, ks, facts, ex, texts, urls, expected)))
+
+    @gl.public.view
+    def get_result(self, i: int) -> dict:
+        return json.loads(self.results[str(i)])
+'''
+(ROOT / "contracts" / "probe_v2.py").write_text(head + probe)
+print("contracts/probe_v2.py")

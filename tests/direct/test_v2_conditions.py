@@ -610,3 +610,37 @@ def test_cov_verdict_helper(mod):
     assert mod._cov_verdict(t, cov_json("ORDINARY_COURSE")) == "BREACH"
     assert mod._cov_verdict(t, cov_json("NO_CLOSURES")) == "NO_BREACH"
     assert mod._cov_verdict(t, "{}") == ""
+
+
+# ------------------------------------------------------------------ added after the mutation check
+
+
+def test_the_register_must_hold_the_targets_lei(env):
+    e = env
+    opened(e)
+    bring_down(e)
+    e.vm.clear_mocks()
+    e.vm.mock_web(REG_RE, {"status": 200, "body": f"Medicines Inspectorate\nPublic register of inspection findings\nOther plc (LEI {LEI_OTHER})\nNo findings.\n"})
+    e.vm.mock_web(FIL_RE, {"status": 200, "body": filing_page("A current report.")})
+    e.vm.mock_llm(REP_RE, rep_json(("NO_ENFORCEMENT", "UNTRUE", "LASTING", "COMPANY_SPECIFIC")))
+    r = call(e, "rule", 0)
+    assert r.get("kind") == "NONE" and r.get("reason") == "R_WRONG_PAGE", r
+
+
+def test_promises_outside_the_deal_do_not_count(env):
+    e = env
+    opened(e)
+    bring_down(e)
+    r = rule_c(e, rep_json(("KEY_CONTRACTS", "UNTRUE", "LASTING", "COMPANY_SPECIFIC"), ("NO_ENFORCEMENT", "TRUE", "NOT_SHOWN", "NOT_SHOWN")))
+    assert r["verdict"] == "NO_BREACH", r
+
+
+def test_no_condition_claim_while_a_termination_right_runs(env):
+    e = env
+    opened(e)
+    bring_down(e)
+    rule_c(e, rep_json(("NO_ENFORCEMENT", "UNTRUE", "LASTING", "COMPANY_SPECIFIC")))
+    s = settle(e)
+    assert s["final"] == "BREACH" and deal(e)["term_until"] < CLOSE
+    out = claim_c(e, "COVENANT")
+    assert out["ok"] is False and "termination window is running" in out["error"] and credit(e, "buyer") >= BOND, out
