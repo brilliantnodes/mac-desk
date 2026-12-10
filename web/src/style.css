@@ -40,6 +40,8 @@ h3 { font-size: 17px; margin: 0 0 10px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0; }
 .grid2 .card { margin: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+.grid3 .card { margin: 0; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
 .row.between { justify-content: space-between; }
 .acct { border-bottom: 1px dashed var(--line); padding: 10px 0; }
@@ -75,7 +77,7 @@ th { color: var(--muted); font-weight: 600; }
 .run { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .run h4 { margin: 0 0 4px; }
 @media (max-width: 860px) {
-  .flow, .grid2, .runs-grid, .facts-row { grid-template-columns: 1fr; }
+  .flow, .grid2, .grid3, .runs-grid, .facts-row { grid-template-columns: 1fr; }
   .hero h1 { font-size: 32px; }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .top nav a { margin-left: 12px; }

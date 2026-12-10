@@ -1,0 +1,7 @@
+{
+ "address": "0xD2AA8A323056d306509B076652274B7f7de78984",
+ "tx": "0x70664a094fe811bf005a85e65185cc661cdb3557749bbc6db2c794a71d5e7b6f",
+ "deployed": "2026-12-10 19:48:45",
+ "code": "contracts/mac_desk_v2.py",
+ "code_sha256": "a548b4118e02f2eefce6946c73f6d0dea6b50f0dd7d832b97981841db0451524"
+}
