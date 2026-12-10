@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Write docs/v2.html, MAC Desk v2's results page, from the records (so no number on it is typed by hand):
+examples/backtest-studio.json (+ -check.json), eval/cases.py, examples/live-studio-<name>.json (+ -check.json).
+
+    python3 tools/make_v2_page.py [--live v2-m1]
+"""
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "eval"))
+sys.path.insert(0, str(ROOT / "tools"))
+import cases as C  # noqa: E402
+
+EXPLORER = "https://explorer-studio.genlayer.com"
+REPO = "https://github.com/brilliantnodes/mac-desk"
+BRANCH = "v2-closing-conditions"
+TAKEN = ("ACCEPTED", "FINALIZED")
+e = html.escape
+TITLE = {"akorn": ("Akorn v. Fresenius", "Del. Ch. 2018, aff'd"), "channel": ("Channel Medsystems v. Boston Scientific", "Del. Ch. 2019"),
+         "abstable": ("AB Stable v. MAPS Hotels", "Del. Ch. 2020, aff'd"), "snowphipps": ("Snow Phipps v. KCAKE", "Del. Ch. 2021"),
+         "ibp": ("IBP v. Tyson Foods", "Del. Ch. 2001")}
+WHAT = {"REPRESENTATION": "Bring-down", "COVENANT": "Business as usual", "EXPECTED": "Expected harm"}
+FLIP = {"akorn-rep": "one mislabelled record, fixed; the regulator closes its inspection",
+        "akorn-cov": "the audit cycle and data-integrity programme run as before",
+        "channel-rep": "falsification reaches the clinical study; the regulator refuses the application",
+        "abstable-cov": "the buyer granted the seller's request on the escrow",
+        "snowphipps-cov": "the company shuts its main plant and lays off 70% of staff",
+        "ibp-exp": "the largest plant loses its licence for good; key customers leave"}
+CSS = """
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}th,td{border-bottom:1px solid #dfe5ea;padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6b78}.ok{color:#17703a;font-weight:600}.bad{color:#a12a2a;font-weight:600}
+.tx a{font-family:ui-monospace,monospace;font-size:12px;margin-right:4px}.small{font-size:13px;color:#5b6b78}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.three .card h3{margin-top:0}
+"""
+
+
+def runs():
+    rec = json.loads((ROOT / "examples" / "backtest-studio.json").read_text())
+    chk = json.loads((ROOT / "examples" / "backtest-studio-check.json").read_text())
+    by_tx = {x["tx"]: x for x in chk["rows"] if x.get("tx")}
+    out = {}
+    for r in rec["runs"]:
+        ch = by_tx.get(r.get("tx"))
+        st, res = (ch["status"], ch["result"]) if ch else (r["status"], r["result"])
+        out[(r["id"], r["version"], r["run"])] = {"tx": r.get("tx"), "status": st, "result": res if isinstance(res, dict) else {}}
+    return rec, chk, out
+
+
+def backtest_rows(rs):
+    rows, tot_ok, tot_acc = [], 0, 0
+    for c in C.CASES:
+        cells = []
+        for v in ("REAL", "RENAMED", "FLIPPED"):
+            want = c["flipped_expected"] if v == "FLIPPED" else c["expected"]
+            mine = [x for (i, vv, _n), x in sorted(rs.items()) if i == c["id"] and vv == v]
+            acc = [x for x in mine if x["status"] in TAKEN and x["result"].get("kind") == "RULING"]
+            ok = [x for x in acc if x["result"]["verdict"] == want]
+            tot_ok += len(ok)
+            tot_acc += len(acc)
+            links = "".join(f"<a href=\"{EXPLORER}/tx/{x['tx']}\" title=\"{e(x['result']['verdict'])}\">{i + 1}</a>" for i, x in enumerate(acc))
+            cls = "ok" if acc and len(ok) == len(acc) else "bad"
+            cells.append(f"<td><span class=\"{cls}\">{len(ok)}/{len(acc)}</span> {e(want)}<div class=\"tx\">{links}</div></td>")
+        name, court = TITLE[c["case"]]
+        rows.append(f"<tr><td><b>{e(name)}</b><div class=\"small\">{e(court)}</div></td><td>{WHAT[c['kind']]}</td><td>{e(c['court'])}</td>"
+                    + "".join(cells) + f"<td class=\"small\">{e(FLIP[c['id']])}</td></tr>")
+    return rows, tot_ok, tot_acc
+
+
+def live_rows(name):
+    p = ROOT / "examples" / f"live-studio-{name}.json"
+    if not p.exists():
+        return [], None
+    rec = json.loads(p.read_text())
+    chk_p = p.with_name(p.stem + "-check.json")
+    chk = json.loads(chk_p.read_text()) if chk_p.exists() else None
+    from stories_v2 import STORIES
+    rows = []
+    for slug, s in STORIES.items():
+        d = rec["deals"].get(slug)
+        if not d:
+            continue
+        steps = [x for x in rec["steps"] if x["story"] == slug and x.get("tx") and x.get("status") in TAKEN]
+        key = [x for x in steps if x["fn"] in ("claim", "claim_condition", "rule", "settle_claim", "terminate", "close", "grant_waiver", "refuse_waiver")]
+        links = "".join(f"<a href=\"{EXPLORER}/tx/{x['tx']}\">{e(x['fn'])}</a>" for x in key)
+        fd = d.get("final_deal") or {}
+        final = next((c.get("final") for c in reversed(fd.get("claims", [])) if c.get("final")), "")
+        ok = (chk or {}).get("deals", {}).get(slug, {}).get("all_ok")
+        mark = "" if ok is None else (" <span class=\"ok\">checked</span>" if ok else " <span class=\"bad\">check failed</span>")
+        rows.append(f"<tr><td><b>{e(s['title'])}</b><div class=\"small\">{e(s['target'])} (fictional)</div></td><td>{e(s['expect'])}</td>"
+                    f"<td>{e(final)} · {e(fd.get('state', ''))}{mark}</td><td class=\"tx\">{links}</td></tr>")
+    return rows, chk
+
+
+def main():
+    live = sys.argv[sys.argv.index("--live") + 1] if "--live" in sys.argv else "v2-m1"
+    rec, chk, rs = runs()
+    brows, ok, acc = backtest_rows(rs)
+    lrows, lchk = live_rows(live)
+    late = sum(1 for r in rec["runs"] if r["status"] not in TAKEN and rs[(r["id"], r["version"], r["run"])]["status"] in TAKEN)
+    nd = sum(1 for (i, v, n), x in rs.items() if x["status"] not in TAKEN)
+    votes = {}
+    for x in chk["rows"]:
+        for v in (x.get("votes") or {}).values():
+            votes[v] = votes.get(v, 0) + 1
+    mut = (ROOT / "examples" / "mutation-result-v2.txt").read_text().strip().splitlines()[-1]
+    body = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAC Desk v2 · every closing condition, tested on real Delaware cases</title>
+<meta name="description" content="MAC Desk v2 on GenLayer: bring-down of representations, business-as-usual covenants with on-chain consent, and forward-looking MAE claims, back-tested on five real Delaware cases on Studio's validators.">
+<link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./assets/main-C50k7qNZ.css"><style>{CSS}</style></head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="./index.html"><img src="./logo.svg" alt="" width="28" height="28"><span>MAC Desk v2</span></a>
+<nav><a href="#new">What is new</a><a href="#cases">Real cases</a><a href="#live">Live deals</a><a href="./try-v2.html">Try it</a><a href="#check">Check it</a><a href="{REPO}/tree/{BRANCH}">Code</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<p class="kicker">MAC Desk v2 · Intelligent Contract on GenLayer · Brilliant Nodes</p>
+<h1>Every closing condition, <em>not just the MAE</em></h1>
+<p class="lead">Buyers rarely walk away on a material adverse effect alone. In AB Stable the court found no MAE, yet the buyer could walk because the seller had stopped running its hotels as usual. In Akorn the seller's promises about regulatory compliance had become untrue by closing. MAC Desk v2 lets the escrow rule on those conditions too, and we tested it on the facts of five real Delaware cases.</p>
+<div class="cta"><a class="btn" href="./try-v2.html">Try v2 on GenLayer Studio</a><a class="btn ghost" href="#cases">See the real cases</a></div>
+<div class="facts-row">
+<div><b>{ok} of {acc}</b><span>accepted rulings on Studio matched the court, or the flipped facts, across five real cases</span></div>
+<div><b>3 versions</b><span>each case run with real names, with invented names, and with its decisive facts reversed</span></div>
+<div><b>{e(mut.split(' mutants')[0])}</b><span>deliberate breaks of the contract caught by its 232 tests</span></div>
+</div></div></section>
+<main class="wrap">
+<section id="new"><h2>What is new in v2</h2><div class="three">
+<div class="card"><h3>Bring-down of representations</h3><p>The seller's promises about the company (regulatory compliance, accurate submissions, no enforcement, key contracts, no material litigation) must still be true at closing. In the bring-down window the buyer can claim one is not. Validators read the regulator's register and the filings both parties name, and answer per promise: untrue or not, lasting or remediable, and what caused it. Code applies the standard frozen at signing: under the usual MAE qualifier an untrue promise counts only if its effect is lasting and not carved out. Matters on the disclosure schedule never count.</p></div>
+<div class="card"><h3>Business as usual, with consent on chain</h3><p>Between signing and closing the seller must run the company as it always has: no closures, no mass lay-offs, no unusual debt, unless the buyer agrees. The seller asks on the escrow; the buyer grants or refuses; silence past the window counts as consent. When the buyer claims a breach, validators see the consents and refusals next to the evidence, and judge against the company's own past practice.</p></div>
+<div class="card"><h3>Expected harm</h3><p>v1 needed the collapse to last two quarters. Contracts usually also cover an effect that "would reasonably be expected" to be material. With this term on, one quarter at size is enough to claim, but the validators must find in the evidence that the harm is lasting: a ban with no end date, a customer lost for good. A recovery or an end date gives NOT_MAE, and management's own forecasts are not evidence either way.</p></div>
+</div>
+<div class="note"><b>Still split between code and judgment.</b> Code checks windows, terms, figures, bonds and every refusal; the validators only classify what the evidence shows, each with its own model, and must agree on the verdict that moves the money. No model output is stored. v1's contract is unchanged; every v1 test passes on v2.</div>
+</section>
+<section id="cases"><h2>Tested on real cases</h2>
+<p class="sub">Each claim was run five times on GenLayer Studio's validators with v2's own code (a probe built from the contract), in three versions. <b>Real</b>: real names and the facts the court found up to the termination notice. <b>Renamed</b>: the same facts with invented names, so the answer cannot come from remembering the case. <b>Flipped</b>: invented names and the decisive facts reversed, so the right answer flips. Terms, pages and expected answers were committed before the first run. Each number below links to the transactions.</p>
+<table><thead><tr><th>Case</th><th>Condition</th><th>The court</th><th>Real</th><th>Renamed</th><th>Flipped</th><th>What the flip changes</th></tr></thead><tbody>
+{''.join(brows)}
+</tbody></table>
+<p class="small">Re-read from the chain: every probe byte for byte <code>contracts/probe_v2.py</code>; every ruling as recorded. {late} rulings timed out while the run waited and were accepted by the network later, counted with the outcome the chain shows; {nd} runs were cancelled by the network and are not counted. Validator votes: {", ".join(f"{k} {v}" for k, v in sorted(votes.items()))}. Hexion v. Huntsman (a decline of about 3%) is refused by code for size, before any validator is asked. Not run: the expected-harm claims of AB Stable, Snow Phipps and Bardy v. Hill-Rom, because the record has no quarterly figure for the company's own results.</p>
+<div class="note"><b>What this shows, and what it does not.</b> Given the facts a court relied on, v2's code and Studio's validators reached the court's answer on the condition tested, and changed it when the facts changed. Some of those facts surfaced only in litigation, so this does not show what a buyer could have proved on chain at the time. And it does not show the contract could replace a court, which weighs far more evidence. Sources and pages: <a href="{REPO}/blob/{BRANCH}/eval/cases.py">eval/cases.py</a>, <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</div>
+</section>
+<section id="live"><h2>Six live deals on Studio</h2>
+<p class="sub">Separately, six fictional deals ran end to end on the v2 contract on Studio: open, fund, quarterly readings, consent requests, the claim, the seller's answer, the validators' ruling, settlement, then termination or closing, and withdrawals. These stories were written apart from the real cases and never used to tune the prompts.</p>
+<table><thead><tr><th>Story</th><th>Expected</th><th>On chain</th><th>Transactions</th></tr></thead><tbody>
+{''.join(lrows) or '<tr><td colspan="4">Running.</td></tr>'}
+</tbody></table>
+</section>
+<section id="check"><h2>Check it yourself</h2>
+<pre><code>git clone {REPO} && cd mac-desk && git checkout {BRANCH}
+pip install -r requirements-dev.txt
+MD_CONTRACT=contracts/mac_desk_v2.py pytest tests/direct        # 232 tests: v1's 118 and v2's 114
+PYTHONPATH=. python tools/mutate_v2.py                           # the mutation check
+pip install -r requirements-live.txt
+python tools/verify_v2.py examples/backtest-studio.json          # re-reads every back-test ruling from Studio</code></pre>
+<p class="small">Design: <a href="{REPO}/blob/{BRANCH}/DESIGN-v2.md">DESIGN-v2.md</a>. Contract: <a href="{REPO}/blob/{BRANCH}/contracts/mac_desk_v2.py">contracts/mac_desk_v2.py</a>. Test GEN only. Not legal or investment advice.</p>
+</section></main></body></html>
+"""
+    (ROOT / "docs" / "v2.html").write_text(body)
+    print(f"docs/v2.html: {ok}/{acc} back-test, {len(lrows)} live rows")
+
+
+if __name__ == "__main__":
+    main()

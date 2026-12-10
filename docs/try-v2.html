@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MAC Desk v2 · try every closing condition on GenLayer Studio</title>
+  <meta name="description" content="Try MAC Desk v2 on GenLayer Studio: bring-down of representations, business-as-usual covenants with on-chain consents, and expected-harm claims, ruled by GenLayer validators.">
+  <link rel="icon" href="./logo.svg">
+  <script type="module" crossorigin src="./assets/tryv2-CSAczIad.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/tryv2-w3c7go6o.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="./v2.html"><img src="./logo.svg" alt="" width="28" height="28"><span>MAC Desk v2</span></a>
+      <nav><a href="./v2.html">What is new</a><a href="./v2.html#cases">Real cases</a><a href="#try">Try it</a><a href="./index.html">Version 1</a><a href="https://github.com/brilliantnodes/mac-desk">Code</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding-bottom:30px">
+    <div class="wrap">
+      <p class="kicker">MAC Desk v2 · try desk on GenLayer Studio</p>
+      <h1>Every closing condition, <em>not just the MAE</em></h1>
+      <p class="lead">Open a fictional deal on the version 2 try desk and play both sides. Claim that the seller's promises are untrue at closing, that it did not run the business as usual, or that one bad quarter would reasonably be expected to do lasting harm. GenLayer validators read the evidence pages; code applies the deal's terms and moves the money.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="kinds">
+      <h2>Three new claims</h2>
+      <div class="grid3">
+        <div class="card"><h3>Bring-down</h3><p class="small">In a window before closing, the buyer claims a promise about the company is untrue. Each validator reads the regulator's register and the filings and says, for each promise, whether it is untrue, whether the harm is lasting or remediable, and what caused it. Code applies the standard frozen at signing; a matter on the disclosure schedule never counts.</p></div>
+        <div class="card"><h3>Business as usual</h3><p class="small">The seller asks the buyer's consent on the escrow before doing something the covenants forbid. The buyer grants or refuses; silence counts as consent. On a claim, the validators see every consent and refusal next to the evidence and judge the company against its own past practice.</p></div>
+        <div class="card"><h3>Expected harm</h3><p class="small">With the forward-looking term on, one quarter at the agreed size is enough to file. The validators must find in the evidence that the harm is lasting: a licence revoked with no date for its return. A recovery, an end date, or no evidence either way gives NOT_MAE.</p></div>
+      </div>
+    </section>
+
+    <section id="try">
+      <h2>Try it</h2>
+      <p class="sub">You play both sides with two temporary accounts kept in this browser; no wallet is needed. A deal takes about 15 to 35 minutes. Every company, regulator and person is fictional; test GEN only.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>1 · Accounts</h3>
+          <div class="acct"><div><b>Seller</b> <span class="small" id="s-addr">no account yet</span></div><div class="row"><button type="button" data-temp="s">Create</button><button type="button" class="secondary" data-fund="s">Get 20 test GEN</button></div><div class="small" id="s-bal"></div></div>
+          <div class="acct"><div><b>Buyer</b> <span class="small" id="b-addr">no account yet</span></div><div class="row"><button type="button" data-temp="b">Create</button><button type="button" class="secondary" data-fund="b">Get 20 test GEN</button></div><div class="small" id="b-bal"></div></div>
+          <p class="error" id="acct-error" hidden></p>
+        </div>
+        <div class="card">
+          <h3>2 · Choose a story and open the deal</h3>
+          <select id="story"></select>
+          <p class="small" id="story-text"></p>
+          <p class="small" id="story-links"></p>
+          <button type="button" id="btn-open">Open the deal (as the seller)</button>
+          <p class="small">Price 2 test GEN; claim bond 0.2, appeal bond 0.3. Windows: funding 3 min, reading 10, claim 10, answer 3, ruling 8, appeal 3, appeal ruling 8, termination 4; consent answers 3. Bring-down: the last 37 minutes before closing, open right after funding. Expected harm: the two quarters are 37 minutes apart, so a deal that closes takes about an hour.</p>
+        </div>
+      </div>
+
+      <div class="card" id="life" hidden>
+        <h3>Transaction</h3>
+        <p id="life-what"></p>
+        <p class="small" id="life-hash"></p>
+        <ol class="steps" id="steps"></ol>
+        <p id="life-note"></p>
+        <div id="life-votes" class="small"></div>
+      </div>
+
+      <div class="card">
+        <div class="row between"><h3>3 · Your deals</h3><button type="button" class="secondary" id="btn-refresh">Refresh</button></div>
+        <div id="deals"><p class="small">Open a deal to see it here.</p></div>
+      </div>
+      <p class="small" id="desk-line"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap small">Fictional companies, regulator, index and people. Test GEN only on GenLayer Studio. Not legal or investment advice. Built by Brilliant Nodes.</div>
+  </footer>
+</body>
+</html>
