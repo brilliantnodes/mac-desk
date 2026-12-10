@@ -105,28 +105,30 @@ Ruling: the evidence of v1 (the announcements of the claim's quarters and the re
 
 ## 6. Back-test on decided cases (`eval/`)
 
-Pre-registered before any run: for each case its terms (from the real agreement where public), the claim, the expected output of **v2's code** (refusals included), and the SHA-256 of every page. Pages use only facts public before the deal was terminated or the suit filed (filings, press releases, regulator letters), quoted short with citations; never the court's own findings or conclusions. Figures the contract needs that were never published quarterly are marked as synthesized from the public numbers.
+Fixed in `eval/cases.py` and committed before any Studio run: for each claim its terms, the evidence pages, the parties' texts and the expected output of **v2's code**; `tools/backtest.py` records the SHA-256 of `eval/cases.py`, of the probe and of every page with the results.
 
-Each claim is run by v2's own helpers on GenLayer Studio's validators (a probe contract generated from v2), five times, in three versions:
-1. real names and dates;
-2. names and dates changed (to test that the model reads the evidence rather than remembering the case);
-3. **flipped:** one decisive fact changed so the right answer flips (for example the regulator rejects Channel's fix; the buyer consented to AB Stable's closures).
+What the pages hold, and what that does and does not test: each page restates facts the court found, limited to events before the buyer's termination notice (for IBP, the first-quarter 2001 results the court weighed). Some of those facts come from documents that surfaced in the litigation (for example Akorn's internal records), which a buyer would have had to file on chain itself. The pages never state the court's conclusions (no "MAE", "breach" or "ordinary course" findings). So a match shows that, given the facts a court relied on, v2's code and the validators reach the court's answer; it does not show what a buyer could have proved on chain at the time, and it does not show the contract could replace a court, which weighs far more evidence.
 
-Plus held-out fictional cases never used to tune the prompts. Reported: the share of the five runs that agree with the expected answer, and how often all five validators agreed, since anything short of agreement fails in production.
+Each claim is run by v2's own helpers on GenLayer Studio's validators (`contracts/probe_v2.py`, generated from v2), five times, in three versions:
+1. REAL: real names and dates;
+2. RENAMED: invented names, same facts (the model must read the evidence, not remember the case);
+3. FLIPPED: invented names, decisive facts reversed so the right answer flips (for example the regulator refuses Channel's application; the buyer consented to AB Stable's closures).
 
-| Case | Claim run | Court | Expected output of v2 |
-|---|---|---|---|
-| Akorn v. Fresenius | REPRESENTATION (MAE_QUALIFIED); COVENANT | bring-down failed; ordinary-course covenant breached | BREACH; BREACH |
-| AB Stable v. MAPS Hotels | expected-harm MAE (calamity EXCLUDED); COVENANT | no MAE; covenant breached | NOT_MAE; BREACH |
-| Channel Medsystems v. Boston Scientific | REPRESENTATION (MAE_QUALIFIED) | untrue, not expected to be an MAE | NO_BREACH |
-| Bardy Diagnostics v. Hill-Rom | expected-harm MAE (change in law EXCLUDED_UNLESS_DISPROPORTIONATE) | no MAE | NOT_MAE |
-| Snow Phipps v. KCAKE | expected-harm MAE; COVENANT | no MAE; no breach | NOT_MAE; NO_BREACH |
-| IBP v. Tyson (New York law) | expected-harm MAE (IBP's clause had no carve-outs: every class set EXCLUDED_UNLESS_DISPROPORTIONATE, excess set, so only the outlook decides) | short-term hiccup, no MAE | NOT_MAE |
-| Hexion v. Huntsman | full-duration MAE, code only | no MAE | REFUSED (SIZE): the decline never reached a 40% size test |
+The real companies' LEIs are not used: each case has a placeholder with valid check digits (the LEI only anchors the pages to the company).
 
-Akorn's MAE finding is already covered by v1's own stories (company-specific collapse, MAE).
+| Claim | Court | Expected output of v2 (REAL, RENAMED / FLIPPED) |
+|---|---|---|
+| Akorn v. Fresenius: REPRESENTATION (regulatory compliance, accurate submissions; MAE_QUALIFIED) | bring-down failed | BREACH / NO_BREACH |
+| Akorn v. Fresenius: COVENANT (ordinary course) | covenant breached | BREACH / NO_BREACH |
+| Channel Medsystems v. Boston Scientific: REPRESENTATION (MAE_QUALIFIED) | untrue, not expected to be an MAE | NO_BREACH / BREACH |
+| AB Stable v. MAPS Hotels: COVENANT (ordinary course; the seller's consent request on record as refused) | covenant breached | BREACH / NO_BREACH (consent granted) |
+| Snow Phipps v. KCAKE: COVENANT (ordinary course) | no breach | NO_BREACH / BREACH |
+| IBP v. Tyson: expected-harm MAE on Q1 2001 net earnings (-66.7%) | short-term hiccup, no MAE | NOT_MAE / MAE |
+| Hexion v. Huntsman: code only, EBITDA about 3% below the prior year | no MAE | REFUSED (SIZE), even with the forward-looking test (`tests/direct/test_v2_backtest_code.py`) |
 
-A match shows the contract reaches the court's answer on the key public facts. It does not show it could replace a court, which weighs far more evidence.
+Not run, and why: expected-harm claims for AB Stable, Snow Phipps and Bardy v. Hill-Rom, because the record gives no quarterly figure for the company's own results, and the contract's size test needs one; inventing it would make the run meaningless. Akorn's general MAE finding is covered by v1's own stories (company-specific collapse, MAE).
+
+The six fictional v2 stories (`tools/stories_v2.py`, run live by `tools/live_v2.py`) were written separately and never used to tune the prompts.
 
 ## 7. Limits
 
