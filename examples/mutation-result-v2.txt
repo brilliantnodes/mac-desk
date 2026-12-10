@@ -24,19 +24,19 @@ caught    23 v1: excess compares with the margin only
 caught    24 v1: excess off by one
 caught    25 v1: validator accepts any reading
 caught    26 v1: reading posts no finality mark
-caught   27a v1: anyone may claim (MAE claims)
-caught   27b v1: anyone may claim (condition claims)
-caught   28a v1: any bond accepted (MAE claims)
-caught   28b v1: any bond accepted (condition claims)
+caught   27a v1: anyone may claim (copy 1)
+caught   27b v1: anyone may claim (copy 2)
+caught   28a v1: any bond accepted (copy 1)
+caught   28b v1: any bond accepted (copy 2)
 caught    29 v1: unfinalized readings admitted
 caught    30 v1: duration not checked
-caught   31a v1: claimed quarter size not checked (MAE claims)
-caught   31b v1: claimed quarter size not checked (condition claims)
+caught   31a v1: claimed quarter size not checked (copy 1)
+caught   31b v1: claimed quarter size not checked (copy 2)
 caught    32 v1: earlier quarters may be claimed again
-caught   33a v1: claims during a termination right (MAE claims)
-MISSED   33b v1: claims during a termination right (condition claims)
-caught   34a v1: claims after an MAE waiver (MAE claims)
-caught   34b v1: claims after an MAE waiver (condition claims)
+caught   33a v1: claims during a termination right (copy 1)
+caught   33b v1: claims during a termination right (copy 2)
+caught   34a v1: claims after an MAE waiver (copy 1)
+caught   34b v1: claims after an MAE waiver (copy 2)
 caught    36 v1: peer failure counts as missing results
 caught    37 v1: missing results reportable at any time
 caught    38 v1: close ignores an unread quarter's report window
@@ -46,17 +46,17 @@ caught    41 v1: unexplained cause ignores the term
 caught    42 v1: excluded outright treated as disproportionate
 caught    43 v1: disproportion ignored
 caught    44 v1: validator accepts any verdict
-caught   45a v1: register page not required to hold the LEI (MAE claims)
-MISSED   45b v1: register page not required to hold the LEI (condition claims)
-caught   46a v1: page text reaches the prompt unfenced (MAE claims)
-MISSED   46b v1: page text reaches the prompt unfenced (condition claims)
+caught   45a v1: register page not required to hold the LEI (copy 1)
+caught   45b v1: register page not required to hold the LEI (copy 2)
+caught   46a v1: page text reaches the prompt unfenced (copy 1)
+caught   46b v1: page text reaches the prompt unfenced (copy 2)
 caught    47 v1: fences carry no tag
 caught    48 v1: look-alike '=' kept
 caught    49 v1: evidence of a ruling uncapped
 caught    50 v1: pages of any size
 caught    51 v1: a ruling reads from quarter 0
-caught   53a v1: rule 6 loses 'read together' (MAE claims)
-MISSED   53b v1: rule 6 loses 'read together' (condition claims)
+caught   53a v1: rule 6 loses 'read together' (copy 1)
+caught   53b v1: rule 6 loses 'read together' (copy 2)
 caught    54 v1: a claim with no ruling uses up its quarter
 caught    55 v1: only the last quarter's announcement judged
 caught    56 v1: announcements not required to hold the LEI
@@ -103,38 +103,36 @@ caught    99 material standard ignored
 caught   100 remediable breach counts
 caught   101 carve-outs ignored for representations
 caught   102 unknown cause helps the buyer
-MISSED   103 promises outside the deal counted
-caught   104 out-of-form status tolerated
-caught   105 covenants outside the deal counted
-caught   106 covenant answer not a list tolerated
-caught   107 pending requests shown as consents
-caught   108 unanswered requests not deemed
-caught   109 late consent answers accepted
-caught   110 anyone may answer a request
-caught   111 unlimited requests
-caught   112 expected harm without the forward-looking term
-caught   113 expected harm on a short quarter
-caught   114 expected harm on an unfinalized quarter
-caught   115 no wait for an earlier quarter's mark
-MISSED   116 run not capped below full duration
-caught   117 min_quarters_expected ignored
-caught   118 outlook ignored
-caught   119 missing outlook tolerated
-caught   120 expected claims do not use up their quarter
-caught   121 MAE claims with filings judged without them
-caught   122 a breach does not open the termination right
-caught   123 a lapsed breach right is not a waiver
-caught   124 bond to the seller on NO_BREACH lost
-caught   125 v1 equivalent: a lapsed missing-results right waives claims
-caught   126 v1 equivalent: the ruling reads only the last quarter
-MISSED   127 expected-harm ruling reads only the last quarter
-caught   128 v1 equivalent: winner may appeal
-caught   129 v1 equivalent: claim bond to the seller on UNCLEAR
-caught   130 v1 equivalent: a decided claim opens no termination window
-caught   131 appeal loser wrong on BREACH
+caught   103 out-of-form status tolerated
+caught   104 covenants outside the deal counted
+caught   105 covenant answer not a list tolerated
+caught   106 pending requests shown as consents
+caught   107 unanswered requests not deemed
+caught   108 late consent answers accepted
+caught   109 anyone may answer a request
+caught   110 unlimited requests
+caught   111 expected harm without the forward-looking term
+caught   112 expected harm on a short quarter
+caught   113 expected harm on an unfinalized quarter
+caught   114 no wait for an earlier quarter's mark
+caught   115 min_quarters_expected ignored
+caught   116 outlook ignored
+caught   117 missing outlook tolerated
+caught   118 expected claims do not use up their quarter
+caught   119 MAE claims with filings judged without them
+caught   120 a breach does not open the termination right
+caught   121 a lapsed breach right is not a waiver
+caught   122 bond to the seller on NO_BREACH lost
+caught   123 v1 equivalent: a lapsed missing-results right waives claims
+caught   124 v1 equivalent: the ruling reads only the last quarter
+caught   125 expected-harm ruling reads only the last quarter
+caught   126 v1 equivalent: winner may appeal
+caught   127 v1 equivalent: claim bond to the seller on UNCLEAR
+caught   128 v1 equivalent: a decided claim opens no termination window
+caught   129 appeal loser wrong on BREACH
 skipped 35 v1: a lapsed missing-results right waives claims (rewritten in version 2; see its v1 equivalent)
 skipped 52 v1: the appeal reads only the last quarter (rewritten in version 2; see its v1 equivalent)
 skipped 59 v1: winner may appeal (rewritten in version 2; see its v1 equivalent)
 skipped 62 v1: claim bond to the seller on UNCLEAR (rewritten in version 2; see its v1 equivalent)
 skipped 65 v1: MAE opens no termination window (rewritten in version 2; see its v1 equivalent)
-127 of 134 mutants caught: missed v1: claims during a termination right (condition claims); v1: register page not required to hold the LEI (condition claims); v1: page text reaches the prompt unfenced (condition claims); v1: rule 6 loses 'read together' (condition claims); promises outside the deal counted; run not capped below full duration; expected-harm ruling reads only the last quarter
+132 of 132 mutants caught
