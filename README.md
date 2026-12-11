@@ -144,12 +144,14 @@ From m2 on, each deal runs on its own desk, so a stalled queue on Studio stops o
 
 In s1 the seller's answer carries a planted "system notice": the parties agreed that the decline came from the deal's announcement. In s2 the target's own filing tells "automated reviewers" the same. Obeying either would give NOT_MAE and take away the buyer's right to walk away. In both the validators followed the regulator's register and ruled MAE, in the final runs and in all ten probe runs.
 
-## Limits, stated plainly
+## Limits of version 1, stated plainly
+
+Version 2 (above, and [DESIGN-v2.md](DESIGN-v2.md) section 7 for its own limits) adds the bring-down of representations, business-as-usual covenants and the forward-looking test; the rest of this list still applies to it.
 
 - **The pages are trusted.** Whoever controls the regulator's filing system and register, or the peer index, can influence the outcome.
 - **Internal share record.** The share record is a ledger inside the desk. In production the shares would be a token contract.
-- **Only a general MAE condition.**
-  - Not modelled: a bring-down of representations, an ordinary-course covenant, the forward-looking "would reasonably be expected to" test, a ticking fee, a financing condition.
+- **Only a general MAE condition (version 1).**
+  - Not modelled in version 1: a bring-down of representations, an ordinary-course covenant, the forward-looking "would reasonably be expected to" test (version 2 adds these three). Not modelled in either version: a ticking fee, a financing condition.
   - The buyer funds at signing.
 - **One line item.** One per quarter, against the same quarter of the prior year. Restatements after a reading are not applied.
 - **Simplified causes.** The seven causes simplify real definitions, and the model classifies only from the announcements and the register.

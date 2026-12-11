@@ -156,7 +156,7 @@ function describe(fn, a) {
   if (fn === "read") return a.kind === "RESULTS" ? `The validators read quarter ${a.quarter}: EBITDA ${fig(a.n1)} against ${fig(a.n0)} (${a.change}); peers ${pct(a.peer_bps)}. Size reached: ${a.size ? "yes" : "no"}; worse than the peers by the size: ${a.excess ? "yes" : "no"}.` : `No reading (${a.reason}). Read again while the window is open.`;
   if (fn === "claim_condition") return a.state === "OPEN" ? `${a.kind === "REPRESENTATION" ? "Bring-down" : "Business-as-usual"} claim admitted. The seller may answer until ${a.answer_until} UTC; rule until ${a.rule_until} UTC.` : "Claim recorded.";
   if (fn === "request_waiver") return `Consent request ${a.request} recorded. The buyer may answer until ${a.answer_until} UTC; ${a.note}.`;
-  if (fn === "grant_waiver" || fn === "refuse_waiver") return `Request ${a.request}: ${a.state}. The validators will see this answer next to the evidence if the buyer claims a breach.`;
+  if (fn === "grant_waiver" || fn === "refuse_waiver") return `Request ${a.request}: ${a.state}. If the buyer claims a breach after this, the validators will see this answer next to the evidence.`;
   if (fn === "claim") return a.state === "REFUSED" ? `Refused by code (${a.refusal}): ${a.why}. The bond is credited back.` : `Claim admitted on ${quartersText(a.quarters)}. The seller may answer until ${a.answer_until} UTC; rule until ${a.rule_until} UTC.`;
   if (fn === "rule" || fn === "rule_appeal") return a.verdict ? `The validators ruled ${a.verdict}. ${basisText(a.basis)}${a.appeal_until ? ` One appeal is possible until ${a.appeal_until} UTC.` : ""}` : `No ruling (${a.reason}): nothing is bound. Rule again while the window is open.`;
   if (fn === "appeal") return `Appeal filed. Rule on it until ${a.rule_until} UTC.`;
@@ -311,7 +311,7 @@ function drawDeal(d, terms) {
       else acts.append(el("span", "small", `The bring-down window opens ${rel(from)}. `));
     }
     if (kind === "COVENANT" && s && d.state === "LIVE" && now < closeAt) {
-      if (!waivers.length && s.waiver) doit("Ask the buyer's consent (seller)", "secondary", S, "request_waiver", [d.id, s.waiver.text], 0n, `The seller asks consent to ${s.waiver.text}`);
+      if (!waivers.length && s.waiver && !d.claims.some((c) => c.kind === "COVENANT")) doit("Ask the buyer's consent (seller)", "secondary", S, "request_waiver", [d.id, s.waiver.text], 0n, `The seller asks consent to ${s.waiver.text}`);
       for (const w of waivers) if (w.state === "PENDING" && now < w.until) {
         doit(`Grant request ${w.i} (buyer)`, "go", B, "grant_waiver", [d.id, w.i], 0n, `The buyer grants request ${w.i}`);
         doit(`Refuse request ${w.i} (buyer)`, "warn", B, "refuse_waiver", [d.id, w.i], 0n, `The buyer refuses request ${w.i}`);
@@ -323,9 +323,10 @@ function drawDeal(d, terms) {
     }
     if (kind === "EXPECTED" && s && free) {
       const r0 = d.readings["0"]; const cu0 = parseUTC(d.schedule[0].claim_until);
-      if (r0 && r0.kind === "RESULTS" && now < cu0 && !d.claims.some((c) => c.state !== "REFUSED")) {
+      const blocks = (c) => c.state !== "REFUSED" && !(c.state === "SETTLED" && c.final === "NO_RULING");  // a claim settled with no ruling can be filed again
+      if (r0 && r0.kind === "RESULTS" && now < cu0 && !d.claims.some(blocks)) {
         if (r0.marked) doit("Claim expected harm on quarter 0 (buyer, bond 0.2)", "warn", B, "claim", [d.id, 0, s.claim], BOND, "The buyer claims one quarter's fall would reasonably be expected to be a lasting MAE");
-        else acts.append(el("span", "small", "Waiting for quarter 0's reading to be finalized before a claim. "));
+        else { acts.append(el("span", "small", "Waiting for quarter 0's reading to be finalized before a claim. ")); if (now - r0.at > 240) doit("Re-post the finality mark", "secondary", anyone, "remark", [d.id], 0n, "Re-post lost finality marks"); }
       }
     }
     if (open) {
@@ -347,7 +348,10 @@ function drawDeal(d, terms) {
         const a = c.appeal;
         if (!a.at && now < a.until) doit("Ask the validators to rule on the appeal", "go", anyone, "rule_appeal", [d.id], 0n, "The validators rule on the appeal");
         if ((a.at && a.marked) || (!a.at && now >= a.until && c.ruling.marked)) doit("Settle the claim", "go", anyone, "settle_claim", [d.id], 0n, "Settle the claim");
-        else if (a.at) acts.append(el("span", "small", "Waiting for the appeal ruling to be finalized. "));
+        else if (a.at || now >= a.until) {
+          acts.append(el("span", "small", a.at ? "Waiting for the appeal ruling to be finalized. " : "Waiting for the first ruling to be finalized. "));
+          if (now - (a.at || a.until) > 240) doit("Re-post the finality mark", "secondary", anyone, "remark", [d.id], 0n, "Re-post lost finality marks");
+        }
       }
     }
     if (running) { doit(`Terminate (buyer) · ${d.term_reason}`, "warn", B, "terminate", [d.id], 0n, "The buyer terminates"); acts.append(el("span", "small", `Termination right until ${rel(d.term_until)}; letting it pass is a waiver and the deal can close at once. `)); }

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Write eval/RESULTS.md from the back-test records: run 2 (examples/backtest-studio-run2.json, eval/cases2.py) and run 1
-(examples/backtest-studio.json, eval/cases.py), each with its -check.json if present.
+"""Write eval/RESULTS.md from the back-test records: run 3 (examples/backtest-studio-run3.json: run 2's case files on the final
+contract), run 2 (examples/backtest-studio-run2.json, eval/cases2.py) and run 1 (examples/backtest-studio.json, eval/cases.py),
+each with its -check.json if present.
 
 Only a ruling the network accepted counts: the chain's latest consensus decision is ACCEPTED (result MAJORITY_AGREE).
 FINALIZED alone is not enough, since a validator timeout ends there too. A run that timed out or never reached a decision
@@ -35,7 +36,7 @@ def table(rec, chk, C) -> tuple:
     """(markdown lines, totals) for one run, with each run's status and result as re-read from the chain where a check exists."""
     out = ["| Case | Condition | Court | Version | Expected | Accepted rulings | As expected | Dissent | Not decided |",
            "|---|---|---|---|---|---|---|---|---|"]
-    tot = {"acc": 0, "ok": 0, "nd": 0, "votes": {}, "nd_kinds": {}, "dissent_rulings": 0}
+    tot = {"acc": 0, "ok": 0, "nd": 0, "votes": {}, "nd_kinds": {}, "dissent_rulings": 0, "close": 0}
     for c in C.CASES:
         for v in ("REAL", "RENAMED", "FLIPPED"):
             final = {}
@@ -54,6 +55,7 @@ def table(rec, chk, C) -> tuple:
             tot["ok"] += len(ok)
             tot["nd"] += len(nd)
             tot["dissent_rulings"] += dissent
+            tot["close"] += sum(1 for r in acc if list((r.get("votes") or {}).values()).count("disagree") >= 2)
             for r in acc:
                 for x in (r.get("votes") or {}).values():
                     tot["votes"][x] = tot["votes"].get(x, 0) + 1
@@ -77,6 +79,8 @@ def total_line(tot, rec) -> str:
     else:
         line += f"Every one of the {n} runs was decided by the network.**"
     retried = [r for r in rec["runs"] if r.get("attempt", 0) > 0]
+    if not retried and rec.get("retry_rule"):
+        line += " No run had to be sent again."
     if retried:
         first = [r for r in rec["runs"] if r.get("attempt", 0) == 0 and any(x["id"] == r["id"] and x["version"] == r["version"] and x["run"] == r["run"]
                                                                               and x.get("attempt", 0) > 0 for x in retried)]
@@ -88,21 +92,27 @@ def total_line(tot, rec) -> str:
 
 def votes_line(tot) -> str:
     return ("Validator votes on the accepted rulings, as the chain records them: " + ", ".join(f"{k} {v}" for k, v in sorted(tot["votes"].items()))
-            + f" (idle: stopped once a majority was reached). {tot['dissent_rulings']} of {tot['acc']} accepted rulings had at least one "
-            "validator disagree or time out (the Dissent column).")
+            + f" (idle: stopped once a majority was reached). Studio stops counting once three of the five validators agree, so each accepted "
+            f"ruling shows three agree votes. {tot['dissent_rulings']} of {tot['acc']} accepted rulings had at least one validator disagree or "
+            f"time out (the Dissent column); {tot['close']} {'was' if tot['close'] == 1 else 'were'} 3 to 2.")
 
 
 def head(rec, chk, cases_file) -> list:
     out = [f"Studio run {rec['started']} to {rec.get('finished', '?')} UTC. Probe code sha256 `{rec['code_sha256'][:16]}`, "
            f"cases file sha256 `{rec['cases_sha256'][:16]}` ([{cases_file}]({cases_file})), contract sha256 `{rec['contract_sha256'][:16]}`.", ""]
     if chk:
-        out += [f"Chain check: {chk['transactions']} transactions re-read from Studio; every probe's code byte for byte contracts/probe_v2.py: "
+        out += [f"Chain check: {chk['transactions']} transactions re-read from Studio; every probe's code byte for byte the probe above: "
                 f"{'yes' if chk['probes_code_match'] else 'NO'}; every accepted ruling on chain as recorded: "
                 f"{'yes' if chk['all_match'] else 'NO (see the check file)'}.", ""]
     return out
 
 
+# Run 3's registration: the commit that holds the final contract and probe, and when it reached GitHub (filled in after the push).
+REG3 = {"commit": "", "pushed": ""}
+
+
 def main():
+    r3, k3 = load("backtest-studio-run3.json")
     r2, k2 = load("backtest-studio-run2.json")
     r1, k1 = load("backtest-studio.json")
     out = ["# MAC Desk v2: real-case back-test results", "",
@@ -110,29 +120,49 @@ def main():
            "RENAMED (the same facts under invented names) and FLIPPED (the decisive facts reversed, so the right answer flips). Each version "
            "ran five times on GenLayer Studio's validators, through a probe contract built from MAC Desk v2's own code. Run 1 (10 December) "
            "used the first case files; an independent audit found clues to the real cases in its renamed version, so run 2 (11 December) "
-           "used tightened case files and the contract as fixed after the same audit. Both runs are reported as they ran.", ""]
+           "used tightened case files and the contract as fixed after that audit. A second independent audit then found a few more contract "
+           "fixes, so run 3 (11 December) ran run 2's registered case files, unchanged, on the final contract. All three runs are reported "
+           "as they ran.", ""]
+    if r3:
+        assert REG3["commit"], "fill in REG3 after pushing the final contract"
+        t3, s3 = table(r3, k3, C2)
+        out += ["## Run 3 (11 December 2026): run 2's case files on the final contract", ""] + head(r3, k3, "cases2.py") + [
+            "The case files and pages are run 2's, byte for byte (same sha256). What changed is the contract, after the second independent "
+            "audit: the consent record a covenant ruling sees is now the record as it stood when the claim was filed; the seller's consent "
+            "request texts have a fence of their own, apart from the evidence; an untrue promise's effect or cause that is not exactly one of "
+            "the listed words is out of form rather than read as not shown; and \"none\" counts as no covenant broken. A run is sent again only "
+            "if nothing reached the validators.", ""] + t3 + [
+            "", total_line(s3, r3), "", votes_line(s3), "",
+            f"Pre-registration: the final contract and its probe were pushed to the v2-closing-conditions branch at {REG3['pushed']} UTC on 11 "
+            f"December 2026 (commit {REG3['commit']}), before the run's first Studio transaction (the run started {r3['started']} UTC). The case "
+            "files and pages were registered for run 2 (below).", ""]
     if r2:
         t2, s2 = table(r2, k2, C2)
-        out += ["## Run 2 (11 December 2026): tightened case files, fixed contract", ""] + head(r2, k2, "cases2.py") + [
+        out += ["## Run 2 (11 December 2026): tightened case files, contract fixed after the first audit", ""] + head(r2, k2, "cases2.py") + [
             "What changed from run 1 (details in [eval/cases2.py](cases2.py)):",
-            "- Neutral placeholder LEIs (no case code) and neutral page folders; the RENAMED and FLIPPED versions shift every date, perturb every "
-            "figure and paraphrase distinctive phrases, so nothing in them but the facts' shape points to the real case.",
+            "- Neutral placeholder LEIs (no case code) and neutral page folders. The RENAMED and FLIPPED versions shift every date, change the "
+            "figures, and replace every name, product, place, regulator and consultant. Some phrases from the record are kept (for example "
+            "\"closed but open\", \"verification audits\"), and each case keeps its shape and rough size, so a model that knows a case well may "
+            "still recognise it; the flipped version is the test of reading.",
             "- No evaluative words on the pages (run 1 had \"as it has always done\" and \"no precedent\"); where past practice matters, a page "
             "states only the record's facts.",
             "- Facts after the termination notice dropped (Akorn's March 2018 quarter, AB Stable's April 2020 marketing figure); Akorn's 2016 "
             "data-access finding attributed to its own source; AB Stable's report is neutral, and its consent record carries the request's timing.",
             "- The disclaimer is shown to people by each page's style sheet and is not in the text the validators read.",
-            "- The contract is the one fixed after the audit: filings named by either party can no longer void a ruling, consents count only if "
-            "requested before the claim, and an answer naming anything outside the deal's own promises is out of form.", ""] + t2 + [
+            "- The contract is the one fixed after the first audit: filings named by either party can no longer void a ruling, consents count only "
+            "if requested before the claim, and an answer naming anything outside the deal's own promises is out of form.", ""] + t2 + [
             "", total_line(s2, r2), "", votes_line(s2), "",
             "Page folders (docs/eval2/), so that no path names a case: "
             + "; ".join(f"{k} `{v}`" for k, v in r2["page_codes"].items()) + ".", "",
             "Pre-registration: eval/cases2.py, tools/backtest2.py, the probe and the fixed contract were pushed to the v2-closing-conditions "
             "branch at 15:38:11 UTC on 11 December 2026 (commit fa2a700), and the pages to main at 15:38:18 UTC (49644d5), before the run's "
-            f"first Studio transaction (the run started {r2['started']} UTC). The branch was not rebased.", ""]
+            f"first Studio transaction (the run started {r2['started']} UTC). The branch was not rebased. Re-checking run 2 on chain needs "
+            "`tools/verify_v2.py examples/backtest-studio-run2.json --code-rev fa2a700`, since contracts/probe_v2.py now holds run 3's probe.", ""]
     if r1:
         t1, s1 = table(r1, k1, C1)
         out += ["## Run 1 (10 December 2026): first case files", ""] + head(r1, k1, "cases.py") + t1 + ["", total_line(s1, r1), "", votes_line(s1), "",
+                "The two CANCELED runs carry the result NO_MAJORITY with no votes recorded. Re-checking run 1 on chain needs "
+                "`--code-rev f8dd2de` (its probe, sha256 30d16d9a…).", "",
                 "Pre-registration: eval/cases.py and the probe were pushed to GitHub at 19:17:36 UTC on 10 December 2026 (commit e7a0471) and the "
                 "evidence pages to main at 19:17:16 UTC (3c095dd). The first Studio transaction of the run was at 19:21:05 UTC. The branch was "
                 "rebased at 19:26 UTC, so the same files appear in commit ebaaf6b with a later commit date; their SHA-256 values, recorded above, "
@@ -152,9 +182,9 @@ def main():
             "- It is a check that v2 reproduces these decisions, not an independent prediction. v2's rules were written with these cases in mind "
             "(DESIGN-v2.md lists them): for example, the covenant rule to judge ordinary course against the company's own past practice is AB "
             "Stable's holding. The pages never use the words MAE or breach.",
-            "- Run 2's renamed and flipped versions keep the shape of each case (a data-integrity scandal, a contained fraud, hotel closures), so a "
-            "model that knows the cases well might still recognise one. Run 2 removes the names, dates, figures and other details that pointed to "
-            "it; the flipped version remains the test of reading.",
+            "- The renamed and flipped versions of runs 2 and 3 keep the shape of each case (a data-integrity scandal, a contained fraud, hotel "
+            "closures) and some of the record's phrases, so a model that knows the cases well might still recognise one. They remove the names, "
+            "dates, figures and other details that pointed to it; the flipped version remains the test of reading.",
             "- IBP's page is its first-quarter 2001 results, published after Tyson's termination notice; the claim is about those results, and the "
             "court weighed them.",
             "- AB Stable's flip changes only the consent record and its timing, not what the seller did.",

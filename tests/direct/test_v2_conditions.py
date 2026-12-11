@@ -568,7 +568,7 @@ def test_request_texts_are_fenced_and_cannot_carry_record_words(env):
     call(e, "refuse_waiver", 0, 0, who="buyer")
     claim_c(e, "COVENANT", when=OPEN + 660)
     call(e, "answer", 0, "No.", who="seller")
-    regex = r"(?s).*Request 1, made .*: REFUSED at .* UTC\. The seller's description of the action:\n=====PAGE [0-9a-f]{12} BEGIN=====\nInspect the Dunmore boilers\n=====PAGE [0-9a-f]{12} END=====.*"
+    regex = r"(?s).*Request 1, made .*: REFUSED at .* UTC\. The seller's description of the action:\n=====REQUEST [0-9a-f]{12} BEGIN=====\nInspect the Dunmore boilers\n=====REQUEST [0-9a-f]{12} END=====.*"
     assert rule_c(e, cov_json(), regex=regex, kind="COVENANT").get("verdict") == "NO_BREACH"
 
 

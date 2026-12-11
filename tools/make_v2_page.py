@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write docs/v2.html, MAC Desk v2's results page, from the records (so no number on it is typed by hand but the test count):
-examples/backtest-studio-run2.json and backtest-studio.json (+ -check.json), eval/cases2.py and cases.py,
+examples/backtest-studio-run3.json (if present), backtest-studio-run2.json and backtest-studio.json (+ -check.json),
+eval/cases2.py and cases.py,
 examples/live-studio-<name>.json (+ -check.json), examples/mutation-result-v2.txt.
 
     python3 tools/make_v2_page.py --tests 296 [--live v2-m2]
@@ -30,7 +31,7 @@ FLIP = {"akorn-rep": "one mislabelled record, fixed; the regulator closes its in
         "channel-rep": "falsification reaches the clinical study; the regulator refuses the application",
         "abstable-cov": "the seller asked before acting, and the buyer consented before the changes",
         "snowphipps-cov": "the company shuts its main plant and lays off 70% of staff",
-        "ibp-exp": "the largest plant loses its licence for good; key customers leave"}
+        "ibp-exp": "the largest plant loses its licence, with no date for its return; key customers leave"}
 CSS = """
 table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}th,td{border-bottom:1px solid #dfe5ea;padding:8px 6px;text-align:left;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6b78}.ok{color:#17703a;font-weight:600}.bad{color:#a12a2a;font-weight:600}
@@ -123,10 +124,23 @@ def main():
     tests = int(sys.argv[sys.argv.index("--tests") + 1])
     rec2, chk2, rs2 = runs("backtest-studio-run2.json")
     rec1, chk1, rs1 = runs("backtest-studio.json")
-    brows, ok, acc = backtest_rows(rs2, chk2, C2)
+    three = (ROOT / "examples" / "backtest-studio-run3.json").exists()
+    rec3, chk3, rs3 = runs("backtest-studio-run3.json") if three else (rec2, chk2, rs2)
+    brows, ok, acc = backtest_rows(rs3, chk3, C2)
+    _r2, ok2, acc2 = backtest_rows(rs2, chk2, C2)
     _r1, ok1, acc1 = backtest_rows(rs1, chk1, C1)
-    s2, s1 = summary(rs2, chk2), summary(rs1, chk1)
-    nd, nd_text = s2["nd"], s2["nd_text"]
+    s3, s2, s1 = summary(rs3, chk3), summary(rs2, chk2), summary(rs1, chk1)
+    nd, nd_text = s3["nd"], s3["nd_text"]
+    head_run = "run 3, final contract" if three else "run 2, tightened case files"
+    run_name = "Run 3" if three else "Run 2"
+    rec_head = rec3
+    older = ""
+    if three:
+        older += (f"<p class=\"small\"><b>Run 2</b> ({e(rec2['started'][:10])}, the same case files, contract fixed after the first audit): {ok2} of "
+                  f"{acc2} accepted rulings as expected; " + (f"{s2['nd']} of {acc2 + s2['nd']} runs not decided ({s2['nd_text']})" if s2["nd"]
+                  else f"every one of the {acc2} runs decided") + ". A second independent audit then found a few more contract fixes (the consent "
+                  "record is now frozen when the claim is filed, the seller's request texts are fenced apart from the evidence, and a garbled "
+                  "answer field is out of form); run 3 ran the same registered case files on the final contract.</p>")
     nd_hero = f"{nd} of {acc + nd} runs were not decided ({nd_text})" if nd else f"every one of the {acc} runs was decided by the network"
     nd_small = (f"{nd} of {acc + nd} runs were not decided ({nd_text}) and are not counted, even where the leader's answer was the expected one"
                 if nd else f"every one of the {acc} runs reached a majority decision")
@@ -146,7 +160,7 @@ def main():
 <p class="lead">Buyers rarely walk away on a material adverse effect alone. In AB Stable the court found no MAE, yet the buyer could walk because the seller had stopped running its hotels as usual. In Akorn the seller's promises about regulatory compliance had become untrue by closing. MAC Desk v2 lets the escrow rule on those conditions too: the bring-down of five listed representations, six listed business-as-usual covenants, and expected harm. We tested it on the facts of five cases decided by the Delaware Court of Chancery.</p>
 <div class="cta"><a class="btn" href="./try-v2.html">Try v2 on GenLayer Studio</a><a class="btn ghost" href="#cases">See the real cases</a></div>
 <div class="facts-row">
-<div><b>{ok} of {acc}</b><span>accepted rulings on Studio matched the court, or the flipped facts (run 2, tightened case files); {nd_hero}</span></div>
+<div><b>{ok} of {acc}</b><span>accepted rulings on Studio matched the court, or the flipped facts ({head_run}); {nd_hero}</span></div>
 <div><b>3 versions</b><span>each case run with the record's names and dates, under invented names, dates and figures, and with its decisive facts reversed</span></div>
 <div><b>{e(mut.split(' mutants')[0])}</b><span>deliberate breaks of the contract caught by its {tests} tests</span></div>
 </div></div></section>
@@ -159,16 +173,17 @@ def main():
 <div class="note"><b>Still split between code and judgment.</b> Code checks windows, terms, figures, bonds and every refusal; the validators only classify what the evidence shows, each with its own model, and must agree on the verdict that moves the money. No model output is stored. v1's contract is unchanged, and every v1 test passes on v2. Other closing conditions, such as financing, regulatory approvals or title, stay outside v2.</div>
 </section>
 <section id="cases"><h2>Tested on real cases</h2>
-<p class="sub">Each claim was run five times on GenLayer Studio's validators with v2's own code (a probe built from the contract), in three versions. <b>Real</b>: the record's names, dates and figures, as the court found them. <b>Renamed</b>: the same facts under invented names, with dates shifted and figures changed, and neutral IDs. <b>Flipped</b>: renamed, with the decisive facts reversed, so the right answer flips: the real test of reading. Case files, pages and expected answers were pushed to GitHub before the first run. Each number below links to the transactions.</p>
+<p class="sub">Each claim was run five times on GenLayer Studio's validators with v2's own code (a probe built from the contract), in three versions. <b>Real</b>: the record's names, dates and figures. <b>Renamed</b>: the same facts under invented names, with dates shifted and figures changed, and neutral IDs (some phrases from the record are kept). <b>Flipped</b>: renamed, with the decisive facts reversed, so the right answer flips: the real test of reading. Case files, pages and expected answers were pushed to GitHub before the first run. Each number below links to the transactions.</p>
 <table><thead><tr><th>Case</th><th>Condition</th><th>The court</th><th>Real</th><th>Renamed</th><th>Flipped</th><th>What the flip changes</th></tr></thead><tbody>
 {''.join(brows)}
 </tbody></table>
-<p class="small">Run 2, {e(rec2['started'][:10])}. Re-read from the chain: every probe byte for byte <code>contracts/probe_v2.py</code>; every accepted ruling as recorded. Only rulings the validators accepted by majority count; {nd_small}. Validator votes on the accepted rulings: {s2['votes']} (idle: stopped once a majority was reached). Hexion v. Huntsman: EBITDA about 3% below the prior year is refused by code for size, before any validator is asked; the court likewise found no MAE. Not run: the expected-harm claims of AB Stable, Snow Phipps and Bardy v. Hill-Rom, because the record has no quarterly figure for the company's own results.</p>
-<p class="small"><b>Run 1</b> ({e(rec1['started'][:10])}, first case files, contract before the audit fixes): {ok1} of {acc1} accepted rulings as expected; {s1['nd']} of {acc1 + s1['nd']} runs not decided ({s1['nd_text']}). An independent audit then found that its renamed version kept the real dates and figures and case-coded IDs, and that some pages used evaluative words for the point at issue; run 2 fixed both. Both runs, with every transaction: <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</p>
-<div class="note"><b>What this shows, and what it does not.</b> Given the facts a court relied on, v2's code and Studio's validators reached the court's answer on the condition tested, and the reversed answer when the decisive facts were reversed. It is a check that v2 reproduces these decisions, not an independent prediction: v2's rules were written with these cases in mind (the covenant rule to judge against the company's own past practice is AB Stable's holding). The renamed and flipped versions keep the shape of each case, so a model that knows the cases well might still recognise one. Some of the facts surfaced only in litigation, so this does not show what a buyer could have proved on chain at the time. And it does not show the contract could replace a court, which weighs far more evidence. Sources and pages: <a href="{REPO}/blob/{BRANCH}/eval/cases2.py">eval/cases2.py</a>, <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</div>
+<p class="small">{run_name}, {e(rec_head['started'][:10])}. Re-read from the chain: every probe byte for byte <code>contracts/probe_v2.py</code>; every accepted ruling as recorded. Only rulings the validators accepted by majority count; {nd_small}. Validator votes on the accepted rulings: {s3['votes']} (idle: Studio stops once three of five agree). Hexion v. Huntsman: EBITDA about 3% below the prior year is refused by code for size, before any validator is asked; the court likewise found no MAE. Not run: the expected-harm claims of AB Stable, Snow Phipps and Bardy v. Hill-Rom, because the record has no quarterly figure for the company's own results.</p>
+<p class="small"><b>Run 1</b> ({e(rec1['started'][:10])}, first case files, contract before the audit fixes): {ok1} of {acc1} accepted rulings as expected; {s1['nd']} of {acc1 + s1['nd']} runs not decided ({s1['nd_text']}). An independent audit then found that its renamed version kept the real dates and figures and case-coded IDs, and that some pages used evaluative words for the point at issue; run 2 fixed both. Every run, with every transaction: <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</p>
+{older}
+<div class="note"><b>What this shows, and what it does not.</b> Given the facts a court relied on, v2's code and Studio's validators reached the court's answer on the condition tested, and the reversed answer when the decisive facts were reversed. It is a check that v2 reproduces these decisions, not an independent prediction: v2's rules were written with these cases in mind (the covenant rule to judge against the company's own past practice is AB Stable's holding). The renamed and flipped versions keep the shape of each case and some of the record's phrases, so a model that knows the cases well might still recognise one. Some of the facts surfaced only in litigation, so this does not show what a buyer could have proved on chain at the time. And it does not show the contract could replace a court, which weighs far more evidence. Sources and pages: <a href="{REPO}/blob/{BRANCH}/eval/cases2.py">eval/cases2.py</a>, <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</div>
 </section>
 <section id="live"><h2>Six live deals on Studio</h2>
-<p class="sub">Separately, six fictional deals ran end to end on the v2 contract on Studio: open, fund, the claim, the seller's answer, the validators' ruling, settlement, then termination or closing, and withdrawals. Four also had quarterly readings, and the two covenant deals had a consent request. The stories were written after the contract was frozen and were not used to tune the prompts.</p>
+<p class="sub">Separately, six fictional deals ran end to end on the v2 contract on Studio: open, fund, the claim, the seller's answer, the validators' ruling, settlement, then termination or closing, and withdrawals. Four also had quarterly readings, and the two covenant deals had a consent request. The stories were written on 10 December, after the first version of the contract was frozen, and were not used to tune the prompts; the contract was changed on 11 December for the independent audits' findings, and the six deals were run again on it.</p>
 <table><thead><tr><th>Story</th><th>Expected</th><th>On chain</th><th>Transactions</th></tr></thead><tbody>
 {''.join(lrows) or '<tr><td colspan="4">Running.</td></tr>'}
 </tbody></table>
@@ -179,12 +194,13 @@ python3 -m venv .venv-dev && .venv-dev/bin/pip install -r requirements-dev.txt
 MD_CONTRACT=contracts/mac_desk_v2.py .venv-dev/bin/pytest tests/direct     # {tests} tests: v1's and v2's
 PYTHONPATH=. .venv-dev/bin/python tools/mutate_v2.py                        # the mutation check
 python3 -m venv .venv-live && .venv-live/bin/pip install -r requirements-live.txt
-.venv-live/bin/python tools/verify_v2.py examples/backtest-studio-run2.json  # re-reads every run 2 ruling from Studio</code></pre>
+.venv-live/bin/python tools/verify_v2.py examples/backtest-studio-run3.json  # re-reads every run 3 ruling from Studio
+.venv-live/bin/python tools/verify_v2.py examples/backtest-studio-run2.json --code-rev fa2a700  # run 2, with its own probe</code></pre>
 <p class="small">Design: <a href="{REPO}/blob/{BRANCH}/DESIGN-v2.md">DESIGN-v2.md</a>. Contract: <a href="{REPO}/blob/{BRANCH}/contracts/mac_desk_v2.py">contracts/mac_desk_v2.py</a>. Test GEN only. Not legal or investment advice.</p>
 </section></main></body></html>
 """
     (ROOT / "docs" / "v2.html").write_text(body)
-    print(f"docs/v2.html: run 2 {ok}/{acc}, run 1 {ok1}/{acc1}, {len(lrows)} live rows")
+    print(f"docs/v2.html: headline {head_run} {ok}/{acc}, run 2 {ok2}/{acc2}, run 1 {ok1}/{acc1}, {len(lrows)} live rows")
 
 
 if __name__ == "__main__":
