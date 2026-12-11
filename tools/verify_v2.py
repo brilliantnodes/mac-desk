@@ -79,6 +79,16 @@ def bonds_ok(d, c):
     return c.get("moves") == want, want
 
 
+def decision(t):
+    """The consensus outcome. FINALIZED is only the end of a transaction's life: a validator timeout ends there too."""
+    return ((t.get("consensus_history") or {}).get("latestDecision") or {}).get("status")
+
+
+def accepted(t):
+    """Validators reached a majority and the result was applied: the latest decision is ACCEPTED, or the result is MAJORITY_AGREE."""
+    return t.get("status") in ("ACCEPTED", "FINALIZED") and (decision(t) == "ACCEPTED" or t.get("result_name") == "MAJORITY_AGREE")
+
+
 def receipt(rpc, tx):
     t = rpc("eth_getTransactionByHash", [tx])
     cd = t.get("consensus_data") or {}
@@ -101,14 +111,14 @@ def backtest(path, rec, c, rpc):
         if r["probe"] not in codes:
             codes[r["probe"]] = base64.b64decode(rpc("gen_getContractCode", [r["probe"]])) == local
         res = plain(decoded(lr))
-        taken = ("ACCEPTED", "FINALIZED")
-        if r["status"] in taken:  # accepted when recorded: it must still be accepted, with the recorded result
-            m = t.get("status") in taken and res == r["result"]
-        else:  # not decided when recorded (a timeout can still be decided later by the network): the chain's own outcome stands
+        acc = accepted(t)
+        if r["status"] in ("ACCEPTED", "FINALIZED"):  # accepted when recorded: the chain must show a majority decision and the recorded result
+            m = acc and res == r["result"]
+        else:  # not decided when recorded: a timeout can still be decided later by the network; the chain's own outcome stands
             m = True
         m = m and codes[r["probe"]]
         rows.append({"id": r["id"], "version": r["version"], "run": r["run"], "tx": r["tx"], "recorded_status": r["status"],
-                     "status": t.get("status"), "result": res,
+                     "status": t.get("status"), "result_name": t.get("result_name"), "decision": decision(t), "accepted": acc, "result": res,
                      "code_matches": codes[r["probe"]], "votes": cd.get("votes") or {}, "match": m})
         ok &= m
     out = {"record": path.name, "transactions": sum(1 for x in rows if x.get("tx")), "all_match": ok, "code_compared_with": rev or "working tree",
@@ -135,8 +145,8 @@ def main():
         lr = cd.get("leader_receipt") or [{}]
         lr = lr[0] if isinstance(lr, list) and lr else (lr or {})
         chain_exec = lr.get("execution_result")
-        match = chain_exec == s.get("execution") and t.get("status") in ("ACCEPTED", "FINALIZED")
-        row = {"story": s["story"], "fn": s["fn"], "tx": s["tx"], "status": t.get("status"), "execution": chain_exec, "votes": cd.get("votes") or {}}
+        match = chain_exec == s.get("execution") and (accepted(t) if s.get("status") in ("ACCEPTED", "FINALIZED") else True)
+        row = {"story": s["story"], "fn": s["fn"], "tx": s["tx"], "status": t.get("status"), "decision": decision(t), "accepted": accepted(t), "execution": chain_exec, "votes": cd.get("votes") or {}}
         if s["fn"] in DECODED and isinstance(s.get("result"), dict):
             row["result_matches"] = plain(decoded(lr)) == s["result"]
             match &= row["result_matches"]

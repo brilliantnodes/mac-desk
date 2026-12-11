@@ -44,25 +44,34 @@ def runs():
     out = {}
     for r in rec["runs"]:
         ch = by_tx.get(r.get("tx"))
-        st, res = (ch["status"], ch["result"]) if ch else (r["status"], r["result"])
-        out[(r["id"], r["version"], r["run"])] = {"tx": r.get("tx"), "status": st, "result": res if isinstance(res, dict) else {}}
+        st, res = ((ch.get("decision") or ch["status"]), ch["result"]) if ch else (r["status"], r["result"])
+        acc = bool(ch.get("accepted")) if ch else r["status"] == "ACCEPTED"  # a majority decision on chain, not FINALIZED alone
+        out[(r["id"], r["version"], r["run"])] = {"tx": r.get("tx"), "status": st, "accepted": acc, "result": res if isinstance(res, dict) else {}}
     return rec, chk, out
 
 
-def backtest_rows(rs):
+def backtest_rows(rs, chk):
+    by_tx_votes = {x["tx"]: x.get("votes") for x in chk["rows"] if x.get("tx")}
     rows, tot_ok, tot_acc = [], 0, 0
     for c in C.CASES:
         cells = []
         for v in ("REAL", "RENAMED", "FLIPPED"):
             want = c["flipped_expected"] if v == "FLIPPED" else c["expected"]
             mine = [x for (i, vv, _n), x in sorted(rs.items()) if i == c["id"] and vv == v]
-            acc = [x for x in mine if x["status"] in TAKEN and x["result"].get("kind") == "RULING"]
+            acc = [x for x in mine if x["accepted"] and x["result"].get("kind") == "RULING"]
+            nd = [x for x in mine if not (x["accepted"] and x["result"].get("kind") == "RULING")]
+            dis = sum(1 for x in acc if "disagree" in (by_tx_votes.get(x["tx"]) or {}).values())
             ok = [x for x in acc if x["result"]["verdict"] == want]
             tot_ok += len(ok)
             tot_acc += len(acc)
             links = "".join(f"<a href=\"{EXPLORER}/tx/{x['tx']}\" title=\"{e(x['result']['verdict'])}\">{i + 1}</a>" for i, x in enumerate(acc))
             cls = "ok" if acc and len(ok) == len(acc) else "bad"
-            cells.append(f"<td><span class=\"{cls}\">{len(ok)}/{len(acc)}</span> {e(want)}<div class=\"tx\">{links}</div></td>")
+            extra = ""
+            if nd:
+                extra += f"<div class=\"small\">{len(nd)} not decided: " + ", ".join(sorted(e(x["status"].replace("_", " ").lower()) for x in nd)) + "</div>"
+            if dis:
+                extra += f"<div class=\"small\">{dis} with a dissenting validator</div>"
+            cells.append(f"<td><span class=\"{cls}\">{len(ok)}/{len(acc)}</span> {e(want)}<div class=\"tx\">{links}</div>{extra}</td>")
         name, court = TITLE[c["case"]]
         rows.append(f"<tr><td><b>{e(name)}</b><div class=\"small\">{e(court)}</div></td><td>{WHAT[c['kind']]}</td><td>{e(c['court'])}</td>"
                     + "".join(cells) + f"<td class=\"small\">{e(FLIP[c['id']])}</td></tr>")
@@ -97,18 +106,25 @@ def live_rows(name):
 def main():
     live = sys.argv[sys.argv.index("--live") + 1] if "--live" in sys.argv else "v2-m1"
     rec, chk, rs = runs()
-    brows, ok, acc = backtest_rows(rs)
+    brows, ok, acc = backtest_rows(rs, chk)
     lrows, lchk = live_rows(live)
-    late = sum(1 for r in rec["runs"] if r["status"] not in TAKEN and rs[(r["id"], r["version"], r["run"])]["status"] in TAKEN)
-    nd = sum(1 for (i, v, n), x in rs.items() if x["status"] not in TAKEN)
+    late = sum(1 for r in rec["runs"] if r["status"] not in TAKEN and rs[(r["id"], r["version"], r["run"])]["accepted"])
+    nd_kinds = {}
+    for x in rs.values():
+        if not x["accepted"]:
+            nd_kinds[x["status"]] = nd_kinds.get(x["status"], 0) + 1
+    nd = sum(nd_kinds.values())
+    nd_text = ", ".join(f"{v} {k.replace('_', ' ').lower()}" for k, v in sorted(nd_kinds.items()))
     votes = {}
     for x in chk["rows"]:
+        if not x.get("accepted"):
+            continue
         for v in (x.get("votes") or {}).values():
             votes[v] = votes.get(v, 0) + 1
     mut = (ROOT / "examples" / "mutation-result-v2.txt").read_text().strip().splitlines()[-1]
     body = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAC Desk v2 · every closing condition, tested on real Delaware cases</title>
+<title>MAC Desk v2 · more than the MAE, back-tested on real Delaware cases</title>
 <meta name="description" content="MAC Desk v2 on GenLayer: bring-down of representations, business-as-usual covenants with on-chain consent, and forward-looking MAE claims, back-tested on five real Delaware cases on Studio's validators.">
 <link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./assets/main-C50k7qNZ.css"><style>{CSS}</style></head>
 <body>
@@ -116,11 +132,11 @@ def main():
 <nav><a href="#new">What is new</a><a href="#cases">Real cases</a><a href="#live">Live deals</a><a href="./try-v2.html">Try it</a><a href="#check">Check it</a><a href="{REPO}/tree/{BRANCH}">Code</a></nav></div></header>
 <section class="hero"><div class="wrap">
 <p class="kicker">MAC Desk v2 · Intelligent Contract on GenLayer · Brilliant Nodes</p>
-<h1>Every closing condition, <em>not just the MAE</em></h1>
+<h1>More than the MAE: <em>broken promises, business as usual, expected harm</em></h1>
 <p class="lead">Buyers rarely walk away on a material adverse effect alone. In AB Stable the court found no MAE, yet the buyer could walk because the seller had stopped running its hotels as usual. In Akorn the seller's promises about regulatory compliance had become untrue by closing. MAC Desk v2 lets the escrow rule on those conditions too, and we tested it on the facts of five real Delaware cases.</p>
 <div class="cta"><a class="btn" href="./try-v2.html">Try v2 on GenLayer Studio</a><a class="btn ghost" href="#cases">See the real cases</a></div>
 <div class="facts-row">
-<div><b>{ok} of {acc}</b><span>accepted rulings on Studio matched the court, or the flipped facts, across five real cases</span></div>
+<div><b>{ok} of {acc}</b><span>accepted rulings on Studio matched the court, or the flipped facts, across five real cases; {nd} of {acc + nd} runs were not decided ({nd_text})</span></div>
 <div><b>3 versions</b><span>each case run with real names, with invented names, and with its decisive facts reversed</span></div>
 <div><b>{e(mut.split(' mutants')[0])}</b><span>deliberate breaks of the contract caught by its 232 tests</span></div>
 </div></div></section>
@@ -133,15 +149,15 @@ def main():
 <div class="note"><b>Still split between code and judgment.</b> Code checks windows, terms, figures, bonds and every refusal; the validators only classify what the evidence shows, each with its own model, and must agree on the verdict that moves the money. No model output is stored. v1's contract is unchanged; every v1 test passes on v2.</div>
 </section>
 <section id="cases"><h2>Tested on real cases</h2>
-<p class="sub">Each claim was run five times on GenLayer Studio's validators with v2's own code (a probe built from the contract), in three versions. <b>Real</b>: real names and the facts the court found up to the termination notice. <b>Renamed</b>: the same facts with invented names, so the answer cannot come from remembering the case. <b>Flipped</b>: invented names and the decisive facts reversed, so the right answer flips. Terms, pages and expected answers were committed before the first run. Each number below links to the transactions.</p>
+<p class="sub">Each claim was run five times on GenLayer Studio's validators with v2's own code (a probe built from the contract), in three versions. <b>Real</b>: real names and facts the court found, mostly up to the termination notice. <b>Renamed</b>: the same facts with invented names (dates and figures kept, so the case may still be recognisable). <b>Flipped</b>: invented names and the decisive facts reversed, so the right answer flips: the real test of reading. Terms, pages and expected answers were pushed to GitHub before the first run. Each number below links to the transactions.</p>
 <table><thead><tr><th>Case</th><th>Condition</th><th>The court</th><th>Real</th><th>Renamed</th><th>Flipped</th><th>What the flip changes</th></tr></thead><tbody>
 {''.join(brows)}
 </tbody></table>
-<p class="small">Re-read from the chain: every probe byte for byte <code>contracts/probe_v2.py</code>; every ruling as recorded. {late} rulings timed out while the run waited and were accepted by the network later, counted with the outcome the chain shows; {nd} runs were cancelled by the network and are not counted. Validator votes: {", ".join(f"{k} {v}" for k, v in sorted(votes.items()))}. Hexion v. Huntsman (a decline of about 3%) is refused by code for size, before any validator is asked. Not run: the expected-harm claims of AB Stable, Snow Phipps and Bardy v. Hill-Rom, because the record has no quarterly figure for the company's own results.</p>
-<div class="note"><b>What this shows, and what it does not.</b> Given the facts a court relied on, v2's code and Studio's validators reached the court's answer on the condition tested, and changed it when the facts changed. Some of those facts surfaced only in litigation, so this does not show what a buyer could have proved on chain at the time. And it does not show the contract could replace a court, which weighs far more evidence. Sources and pages: <a href="{REPO}/blob/{BRANCH}/eval/cases.py">eval/cases.py</a>, <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</div>
+<p class="small">Re-read from the chain: every probe byte for byte <code>contracts/probe_v2.py</code>; every ruling as recorded. Only rulings the validators accepted by majority count; {nd} of {acc + nd} runs were not decided ({nd_text}) and are not counted, even where the leader's answer was the expected one. Validator votes on the accepted rulings: {", ".join(f"{k} {v}" for k, v in sorted(votes.items()))} (idle: stopped once a majority was reached). Hexion v. Huntsman: EBITDA about 3% below the prior year is refused by code for size, before any validator is asked; the court likewise found no MAE. Not run: the expected-harm claims of AB Stable, Snow Phipps and Bardy v. Hill-Rom, because the record has no quarterly figure for the company's own results.</p>
+<div class="note"><b>What this shows, and what it does not.</b> Given the facts a court relied on, v2's code and Studio's validators reached the court's answer on the condition tested, and the reversed answer when the decisive facts were reversed under invented names. It is a check that v2 reproduces these decisions, not an independent prediction: v2's rules were written with these cases in mind, and some pages restate the court's findings on the question itself, for example that a cost cut matched past practice. Some of those facts surfaced only in litigation, so this does not show what a buyer could have proved on chain at the time. And it does not show the contract could replace a court, which weighs far more evidence. Sources and pages: <a href="{REPO}/blob/{BRANCH}/eval/cases.py">eval/cases.py</a>, <a href="{REPO}/blob/{BRANCH}/eval/RESULTS.md">eval/RESULTS.md</a>.</div>
 </section>
 <section id="live"><h2>Six live deals on Studio</h2>
-<p class="sub">Separately, six fictional deals ran end to end on the v2 contract on Studio: open, fund, quarterly readings, consent requests, the claim, the seller's answer, the validators' ruling, settlement, then termination or closing, and withdrawals. These stories were written apart from the real cases and never used to tune the prompts.</p>
+<p class="sub">Separately, six fictional deals ran end to end on the v2 contract on Studio: open, fund, the claim, the seller's answer, the validators' ruling, settlement, then termination or closing, and withdrawals. Four also had quarterly readings, and the two covenant deals had a consent request. The stories were written after the contract was frozen and were not used to tune the prompts.</p>
 <table><thead><tr><th>Story</th><th>Expected</th><th>On chain</th><th>Transactions</th></tr></thead><tbody>
 {''.join(lrows) or '<tr><td colspan="4">Running.</td></tr>'}
 </tbody></table>
