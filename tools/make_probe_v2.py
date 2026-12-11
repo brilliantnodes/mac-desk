@@ -8,7 +8,18 @@ ROOT = Path(__file__).resolve().parents[1]
 src = (ROOT / "contracts" / "mac_desk_v2.py").read_text()
 head = src[: src.index("class MacDesk(gl.Contract):")]
 head = head.replace('"""\n', '"""\nPROBE built by tools/make_probe_v2.py from contracts/mac_desk_v2.py (helpers unchanged).\n', 1)
-probe = '''class Probe(gl.Contract):
+probe = '''def _named(urls_json: str) -> list:
+    """Filings as [(party, url)]: a pair [party, url], or a bare url named by the buyer."""
+    out = []
+    for x in json.loads(urls_json):
+        party, u = (x[0], x[1]) if isinstance(x, list) else ("buyer", x)
+        if party not in ("buyer", "seller") or not isinstance(u, str):
+            raise gl.vm.UserError("filings")
+        out.append((party, u))
+    return out
+
+
+class Probe(gl.Contract):
     results: TreeMap[str, str]
     count: u256
     clock: u256
@@ -38,10 +49,10 @@ probe = '''class Probe(gl.Contract):
         if kind not in CONDITION_KINDS:
             raise gl.vm.UserError("kind")
         info = json.loads(info_json)
-        urls = json.loads(urls_json)
+        urls = _named(urls_json)
         texts = [tuple(x) for x in json.loads(texts_json)]
         consents = json.loads(consents_json)
-        return self._keep(_consensus_of(lambda: _rule_condition(t, kind, info, urls, texts, consents, excess)))
+        return self._keep(_consensus_of(lambda: _rule_condition(t, kind, info, urls, texts, consents, excess), kind))
 
     @gl.public.write
     def judge_expected(self, terms_json: str, ks_json: str, readings_json: str, texts_json: str, urls_json: str, expected: bool) -> dict:
@@ -52,8 +63,8 @@ probe = '''class Probe(gl.Contract):
         facts = _facts(t, ks, rd)
         ex = all(_excess(t, rd[str(k)]["n1"], rd[str(k)]["n0"], rd[str(k)]["pm"]) for k in ks)
         texts = [tuple(x) for x in json.loads(texts_json)]
-        urls = json.loads(urls_json)
-        return self._keep(_consensus_of(lambda: _rule_mae_v2(t, ks, facts, ex, texts, urls, expected)))
+        urls = _named(urls_json)
+        return self._keep(_consensus_of(lambda: _rule_mae_v2(t, ks, facts, ex, texts, urls, expected), "EXPECTED" if expected else "MAE"))
 
     @gl.public.view
     def get_result(self, i: int) -> dict:

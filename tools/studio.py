@@ -147,7 +147,9 @@ def result(r):
             payload = json.loads(payload["readable"])
         except Exception:
             payload = payload["readable"]
-    return {"status": r.get("status_name") or r.get("status"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {}}
+    dec = ((r.get("consensus_history") or {}).get("latestDecision") or {}).get("status") if isinstance(r.get("consensus_history"), dict) else None
+    return {"status": r.get("status_name") or r.get("status"), "execution": lr.get("execution_result"), "result": payload, "votes": cd.get("votes") or {},
+            "result_name": r.get("result_name"), "decision": dec}
 
 
 def deploy(role, code: str, cargs):
