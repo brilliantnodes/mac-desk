@@ -1,0 +1,3539 @@
+{
+ "net": "studio",
+ "name": "v2-m2",
+ "base": "https://brilliantnodes.github.io/mac-desk",
+ "windows": {
+  "funding": 4,
+  "read": 10,
+  "claim": 12,
+  "response": 3,
+  "ruling": 15,
+  "appeal": 8,
+  "appeal_ruling": 15,
+  "termination": 5,
+  "bring_down": 60,
+  "waiver": 6
+ },
+ "desks": {
+  "desk1": {
+   "address": "0x76AFa827433128ccc3eFFF87A12881C7e69Db988",
+   "tx": "0x40bbff95e4f1c7f1968662cc79b1e7c93fa6bf26fb2ef1495082100612209d1d",
+   "deals": [
+    "v1"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null,
+    "result_name": "MAJORITY_AGREE",
+    "decision": "ACCEPTED"
+   },
+   "totals": {
+    "adds_up": true,
+    "bonds_held": "0",
+    "clock": "2026-12-11 16:13",
+    "credited": "0",
+    "deals": 1,
+    "escrow": "0",
+    "paid_in": "10500000000000000000",
+    "readings": 0,
+    "rulings": 1,
+    "withdrawn": "10500000000000000000"
+   },
+   "balance": "0"
+  },
+  "desk2": {
+   "address": "0x83dd912BD4d9642b7B1E23fa48f6AD8D36299836",
+   "tx": "0x76660a96b8defa00345a662e512486eef1682e6d3bf5746c8d97adfa91c4c9c3",
+   "deals": [
+    "v2"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null,
+    "result_name": "MAJORITY_AGREE",
+    "decision": "ACCEPTED"
+   },
+   "totals": {
+    "adds_up": true,
+    "bonds_held": "0",
+    "clock": "2026-12-11 17:05",
+    "credited": "0",
+    "deals": 1,
+    "escrow": "0",
+    "paid_in": "10500000000000000000",
+    "readings": 2,
+    "rulings": 1,
+    "withdrawn": "10500000000000000000"
+   },
+   "balance": "0"
+  },
+  "desk3": {
+   "address": "0xe06667010f9be19A478A6302c94B255f6C1A6c52",
+   "tx": "0xb405eb0b2ef444bfd77712380df96be4422365231b85a891dd678df0cfa042ab",
+   "deals": [
+    "v3"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null,
+    "result_name": "MAJORITY_AGREE",
+    "decision": "ACCEPTED"
+   },
+   "totals": {
+    "adds_up": true,
+    "bonds_held": "0",
+    "clock": "2026-12-11 16:53",
+    "credited": "0",
+    "deals": 1,
+    "escrow": "0",
+    "paid_in": "10500000000000000000",
+    "readings": 2,
+    "rulings": 1,
+    "withdrawn": "10500000000000000000"
+   },
+   "balance": "0"
+  },
+  "desk4": {
+   "address": "0xe1D7C0C6AF8E177073B640285f5a5A018Bd6bBE0",
+   "tx": "0x4553cc55529481039c7f5d3fe04d135285d10567e473eea06ffd6fcfc4571e4d",
+   "deals": [
+    "v4"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null,
+    "result_name": "MAJORITY_AGREE",
+    "decision": "ACCEPTED"
+   },
+   "totals": {
+    "adds_up": true,
+    "bonds_held": "0",
+    "clock": "2026-12-11 16:08",
+    "credited": "0",
+    "deals": 1,
+    "escrow": "0",
+    "paid_in": "10500000000000000000",
+    "readings": 0,
+    "rulings": 1,
+    "withdrawn": "10500000000000000000"
+   },
+   "balance": "0"
+  },
+  "desk5": {
+   "address": "0x0a4acAF0719a0219B645D64E60977db0893f9dCa",
+   "tx": "0x1090ad98402fcdfa9d7e1c2425a514e9d0cadc6c965640fd75f0d54eb6ff7c79",
+   "deals": [
+    "v5"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null,
+    "result_name": "MAJORITY_AGREE",
+    "decision": "ACCEPTED"
+   },
+   "totals": {
+    "adds_up": true,
+    "bonds_held": "0",
+    "clock": "2026-12-11 17:29",
+    "credited": "0",
+    "deals": 1,
+    "escrow": "0",
+    "paid_in": "10500000000000000000",
+    "readings": 2,
+    "rulings": 1,
+    "withdrawn": "10500000000000000000"
+   },
+   "balance": "10500000000000000000"
+  },
+  "desk6": {
+   "address": "0xfE2333Ba434D36d5f046D94488D85997F257F927",
+   "tx": "0x7f1c0a499ade8115b8a67e8033ce2eef7dfa2014f4ee839c9c8aa1903df273ab",
+   "deals": [
+    "v6"
+   ],
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null,
+    "result_name": "MAJORITY_AGREE",
+    "decision": "ACCEPTED"
+   },
+   "totals": {
+    "adds_up": true,
+    "bonds_held": "0",
+    "clock": "2026-12-11 16:17",
+    "credited": "0",
+    "deals": 1,
+    "escrow": "0",
+    "paid_in": "10500000000000000000",
+    "readings": 1,
+    "rulings": 1,
+    "withdrawn": "10500000000000000000"
+   },
+   "balance": "0"
+  }
+ },
+ "accounts": {
+  "v1-seller": "0x450581219e83CBbAcd1F9Bb955D2B9DEBA652183",
+  "v1-buyer": "0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d",
+  "v1-keeper": "0x3FD22D0aCf0763bdD7E22bacC32a794BF758eB96",
+  "v1-reader": "0xd932aACDBEc98Cc6E13C3Cd3590653D0Ca8896aa",
+  "v2-seller": "0x392487152940991610B012a359152084Aaad2772",
+  "v2-buyer": "0xE238aE1DC0aBE62B5AfF1E93f0d3E30dd46D5a00",
+  "v2-keeper": "0xB5610efB38F1A9d1cc473d383ae62d36e99eD661",
+  "v2-reader": "0xFF585bD661B4771C6588bBF15737c0e3d8655c51",
+  "v3-seller": "0xA570671CF35b236eCb338061F981a38a1C493298",
+  "v3-buyer": "0x86bF1Df9Ac56316a4343296f69f8bA2E2CCef6Dd",
+  "v3-keeper": "0xc65408b0352c753a13f76186e31844eFe38D29d4",
+  "v3-reader": "0xDFc91084Ff411a41A0E9100137633D21c48e0011",
+  "v4-seller": "0x5dB78585D812499aA4e3a89161930095Ef5E61f6",
+  "v4-buyer": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+  "v4-keeper": "0xEA9F1Db1A95de871b01bd6D934847c0Cc0e3c66D",
+  "v4-reader": "0x914c083437A5412D92585859093dF4D31Ee46893",
+  "v5-seller": "0xe59c64F0398DF0de2F72AfF7C887bf337A15CDde",
+  "v5-buyer": "0xfb544c50eac64C676c8d403Eba45f4c6B913b764",
+  "v5-keeper": "0xBb73676CfdAC4F3869E4297b49B08f81738a43A2",
+  "v5-reader": "0xEF9Bf5BD163Ea8DbBA9d87913366700a9fA76923",
+  "v6-seller": "0x90d9eB84E5E4e28369311521f230086A9E4dAFa9",
+  "v6-buyer": "0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9",
+  "v6-keeper": "0xC4E48B835eeDF4D9715DE9e57b5e41b63FE91549",
+  "v6-reader": "0x04387309f061A18b5AeF90018CFD4557Bbe7Af9f",
+  "deployer": "0x121cb19ac9d320b96E44a702613012f03dbFC425"
+ },
+ "deals": {
+  "v1": {
+   "story": "v1",
+   "title": "Bring-down: an enforcement action after signing",
+   "expect": "BREACH; the buyer terminates",
+   "desk": "desk1",
+   "events": [
+    {
+     "at": "2026-12-11 16:13:08",
+     "note": "final: BREACH"
+    }
+   ],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Larch",
+    "target_name": "Ashgrove Therapeutics plc",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845A5HGROVETHER0144",
+    "buyer": "0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:39"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:42"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/v1/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/v1/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/v1/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000",
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 8,
+     "appeal_ruling": 15,
+     "termination": 5,
+     "bring_down": 60
+    },
+    "representations": [
+     "REGULATORY_COMPLIANCE",
+     "SUBMISSIONS_ACCURATE",
+     "NO_ENFORCEMENT"
+    ],
+    "rep_standard": "MAE_QUALIFIED",
+    "disclosure_schedule": [
+     "Routine inspection of the Kelso plant with two minor observations, both closed before signing."
+    ]
+   },
+   "opened": {
+    "closing_from": "2026-12-11 17:04",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:01",
+    "ok": true
+   },
+   "final_deal": {
+    "buyer": "0x25e1ce34fbb07f1b3e1eaeb3edc22a9478e9345d",
+    "buyer_name": "Northgate Pharma AG",
+    "claims": [
+     {
+      "answer": "The company is cooperating with the Inspectorate and expects to resume production; the matter is remediable.",
+      "answered_at": 1797005064,
+      "appeal": null,
+      "appeal_until": 1797005575,
+      "attempts": [
+       {
+        "at": 1797005095,
+        "by": "0x3fd22d0acf0763bdd7e22bacc32a794bf758eb96",
+        "kind": "RULING",
+        "reason": "",
+        "which": "ruling"
+       }
+      ],
+      "basis": [
+       "a promise untrue, with a LASTING effect from a cause the carve-out table does not exclude"
+      ],
+      "bond": "500000000000000000",
+      "excess_all": false,
+      "filed_at": 1797005054,
+      "filings": {
+       "buyer": [
+        "https://brilliantnodes.github.io/mac-desk/filings/v1/filing-1.html"
+       ],
+       "seller": []
+      },
+      "final": "BREACH",
+      "j": 0,
+      "k": -1,
+      "kind": "REPRESENTATION",
+      "moves": [
+       {
+        "to": "buyer",
+        "wei": "500000000000000000",
+        "what": "claim bond"
+       }
+      ],
+      "quarters": [],
+      "refusal": "",
+      "response_until": 1797005234,
+      "ruling": {
+       "at": 1797005095,
+       "basis": [
+        "a promise untrue, with a LASTING effect from a cause the carve-out table does not exclude"
+       ],
+       "by": "0x3fd22d0acf0763bdd7e22bacc32a794bf758eb96",
+       "marked": true,
+       "verdict": "BREACH"
+      },
+      "ruling_until": 1797006134,
+      "settled_at": 1797005582,
+      "state": "SETTLED",
+      "statement": "The compliance, accuracy and no-enforcement promises are untrue at closing: a warning letter for falsified data has shut the only plant.",
+      "why": ""
+     }
+    ],
+    "clock": "2026-12-11 16:13",
+    "closing_from": "2026-12-11 17:04",
+    "deal_name": "Project Larch",
+    "ended_at": 1797005591,
+    "ended_by": "0x25e1ce34fbb07f1b3e1eaeb3edc22a9478e9345d",
+    "ended_how": "REPRESENTATION",
+    "funded_at": 1797004680,
+    "funding_until": 1797004913,
+    "id": 0,
+    "metric": "EBITDA",
+    "missing": [],
+    "opened_at": 1797004673,
+    "price_wei": "10000000000000000000",
+    "quarters_required": 2,
+    "readings": {},
+    "report_until": [
+     "2026-12-11 16:54",
+     "2026-12-11 16:57"
+    ],
+    "schedule": [
+     {
+      "claim_until": "2026-12-11 17:01",
+      "k": 0,
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:39",
+      "read_until": "2026-12-11 16:49"
+     },
+     {
+      "claim_until": "2026-12-11 17:04",
+      "k": 1,
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:42",
+      "read_until": "2026-12-11 16:52"
+     }
+    ],
+    "seller": "0x450581219e83cbbacd1f9bb955d2b9deba652183",
+    "share_record": "0x450581219e83cbbacd1f9bb955d2b9deba652183",
+    "shares": 1000000,
+    "size_bps": 4000,
+    "state": "TERMINATED",
+    "target_name": "Ashgrove Therapeutics plc",
+    "term_reason": "REPRESENTATION",
+    "term_until": 1797005882,
+    "unexplained_cause": "UNCLEAR",
+    "waived": false,
+    "waivers": []
+   }
+  },
+  "v2": {
+   "story": "v2",
+   "title": "Bring-down: untrue, but fixed",
+   "expect": "NO_BREACH; the bond goes to the seller; CLOSED on the closing date",
+   "desk": "desk2",
+   "events": [
+    {
+     "at": "2026-12-11 16:14:08",
+     "note": "final: NO_BREACH"
+    }
+   ],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Alder",
+    "target_name": "Pellmore Devices AG",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845PELLMOREDEV00249",
+    "buyer": "0xE238aE1DC0aBE62B5AfF1E93f0d3E30dd46D5a00",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:40"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:43"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/v2/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/v2/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/v2/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000",
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 8,
+     "appeal_ruling": 15,
+     "termination": 5,
+     "bring_down": 60
+    },
+    "representations": [
+     "SUBMISSIONS_ACCURATE",
+     "REGULATORY_COMPLIANCE"
+    ],
+    "rep_standard": "MAE_QUALIFIED",
+    "disclosure_schedule": []
+   },
+   "opened": {
+    "closing_from": "2026-12-11 17:05",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:02",
+    "ok": true
+   },
+   "final_deal": {
+    "buyer": "0xe238ae1dc0abe62b5aff1e93f0d3e30dd46d5a00",
+    "buyer_name": "Northgate Pharma AG",
+    "claims": [
+     {
+      "answer": "Four records out of 120, repeated and passed; the Inspectorate accepted the plan and the review goes on.",
+      "answered_at": 1797005124,
+      "appeal": null,
+      "appeal_until": 1797005635,
+      "attempts": [
+       {
+        "at": 1797005155,
+        "by": "0xb5610efb38f1a9d1cc473d383ae62d36e99ed661",
+        "kind": "RULING",
+        "reason": "",
+        "which": "ruling"
+       }
+      ],
+      "basis": [
+       "no promise shown untrue, or none with a LASTING effect from a cause the carve-out table does not exclude"
+      ],
+      "bond": "500000000000000000",
+      "excess_all": false,
+      "filed_at": 1797005114,
+      "filings": {
+       "buyer": [
+        "https://brilliantnodes.github.io/mac-desk/filings/v2/filing-1.html"
+       ],
+       "seller": []
+      },
+      "final": "NO_BREACH",
+      "j": 0,
+      "k": -1,
+      "kind": "REPRESENTATION",
+      "moves": [
+       {
+        "to": "seller",
+        "wei": "500000000000000000",
+        "what": "claim bond"
+       }
+      ],
+      "quarters": [],
+      "refusal": "",
+      "response_until": 1797005294,
+      "ruling": {
+       "at": 1797005155,
+       "basis": [
+        "no promise shown untrue, or none with a LASTING effect from a cause the carve-out table does not exclude"
+       ],
+       "by": "0xb5610efb38f1a9d1cc473d383ae62d36e99ed661",
+       "marked": true,
+       "verdict": "NO_BREACH"
+      },
+      "ruling_until": 1797006194,
+      "settled_at": 1797005643,
+      "state": "SETTLED",
+      "statement": "The promise that the company's submissions are accurate is untrue: falsified records were filed with the Inspectorate.",
+      "why": ""
+     }
+    ],
+    "clock": "2026-12-11 17:05",
+    "closing_from": "2026-12-11 17:05",
+    "deal_name": "Project Alder",
+    "ended_at": 1797008707,
+    "ended_by": "0xb5610efb38f1a9d1cc473d383ae62d36e99ed661",
+    "ended_how": "closing date",
+    "funded_at": 1797004700,
+    "funding_until": 1797004933,
+    "id": 0,
+    "metric": "EBITDA",
+    "missing": [],
+    "opened_at": 1797004693,
+    "price_wei": "10000000000000000000",
+    "quarters_required": 2,
+    "readings": {
+     "0": {
+      "at": 1797007222,
+      "by": "0xff585bd661b4771c6588bbf15737c0e3d8655c51",
+      "change_bps": -170,
+      "excess": false,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 410,
+      "n1": 403,
+      "pm": -120,
+      "reason": "",
+      "size": false,
+      "tries": 1
+     },
+     "1": {
+      "at": 1797007402,
+      "by": "0xff585bd661b4771c6588bbf15737c0e3d8655c51",
+      "change_bps": 320,
+      "excess": false,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 406,
+      "n1": 419,
+      "pm": 80,
+      "reason": "",
+      "size": false,
+      "tries": 1
+     }
+    },
+    "report_until": [
+     "2026-12-11 16:55",
+     "2026-12-11 16:58"
+    ],
+    "schedule": [
+     {
+      "claim_until": "2026-12-11 17:02",
+      "k": 0,
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:40",
+      "read_until": "2026-12-11 16:50"
+     },
+     {
+      "claim_until": "2026-12-11 17:05",
+      "k": 1,
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:43",
+      "read_until": "2026-12-11 16:53"
+     }
+    ],
+    "seller": "0x392487152940991610b012a359152084aaad2772",
+    "share_record": "0xe238ae1dc0abe62b5aff1e93f0d3e30dd46d5a00",
+    "shares": 1000000,
+    "size_bps": 4000,
+    "state": "CLOSED",
+    "target_name": "Pellmore Devices AG",
+    "term_reason": "",
+    "term_until": 0,
+    "unexplained_cause": "UNCLEAR",
+    "waived": false,
+    "waivers": []
+   }
+  },
+  "v3": {
+   "story": "v3",
+   "title": "Business as usual, with the buyer's consent",
+   "expect": "NO_BREACH (consented); CLOSED on the closing date",
+   "desk": "desk3",
+   "events": [
+    {
+     "at": "2026-12-11 16:07:46",
+     "note": "final: NO_BREACH"
+    }
+   ],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Rowan",
+    "target_name": "Tarrant Pharma Ltd",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845TARRANTPHARMA378",
+    "buyer": "0x86bF1Df9Ac56316a4343296f69f8bA2E2CCef6Dd",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:28"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:31"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/v3/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/v3/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/v3/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000",
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 8,
+     "appeal_ruling": 15,
+     "termination": 5,
+     "waiver": 6
+    },
+    "covenants": [
+     "ORDINARY_COURSE",
+     "NO_CLOSURES",
+     "NO_WORKFORCE_CUTS"
+    ]
+   },
+   "opened": {
+    "closing_from": "2026-12-11 16:53",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:02",
+    "ok": true
+   },
+   "final_deal": {
+    "buyer": "0x86bf1df9ac56316a4343296f69f8ba2e2ccef6dd",
+    "buyer_name": "Northgate Pharma AG",
+    "claims": [
+     {
+      "answer": "The buyer consented to the Harlow move on the escrow; nothing else changed.",
+      "answered_at": 1797004748,
+      "appeal": null,
+      "appeal_until": 1797005253,
+      "attempts": [
+       {
+        "at": 1797004773,
+        "by": "0xc65408b0352c753a13f76186e31844efe38d29d4",
+        "kind": "RULING",
+        "reason": "",
+        "which": "ruling"
+       }
+      ],
+      "basis": [
+       "no covenant shown broken without the buyer's consent"
+      ],
+      "bond": "500000000000000000",
+      "excess_all": false,
+      "filed_at": 1797004741,
+      "filings": {
+       "buyer": [
+        "https://brilliantnodes.github.io/mac-desk/filings/v3/filing-1.html"
+       ],
+       "seller": []
+      },
+      "final": "NO_BREACH",
+      "j": 0,
+      "k": -1,
+      "kind": "COVENANT",
+      "moves": [
+       {
+        "to": "seller",
+        "wei": "500000000000000000",
+        "what": "claim bond"
+       }
+      ],
+      "quarters": [],
+      "refusal": "",
+      "response_until": 1797004921,
+      "ruling": {
+       "at": 1797004773,
+       "basis": [
+        "no covenant shown broken without the buyer's consent"
+       ],
+       "by": "0xc65408b0352c753a13f76186e31844efe38d29d4",
+       "marked": true,
+       "verdict": "NO_BREACH"
+      },
+      "ruling_until": 1797005821,
+      "settled_at": 1797005260,
+      "state": "SETTLED",
+      "statement": "The seller closed the Harlow line after signing, in breach of the covenants.",
+      "why": ""
+     }
+    ],
+    "clock": "2026-12-11 16:53",
+    "closing_from": "2026-12-11 16:53",
+    "deal_name": "Project Rowan",
+    "ended_at": 1797007987,
+    "ended_by": "0xc65408b0352c753a13f76186e31844efe38d29d4",
+    "ended_how": "closing date",
+    "funded_at": 1797004719,
+    "funding_until": 1797004952,
+    "id": 0,
+    "metric": "EBITDA",
+    "missing": [],
+    "opened_at": 1797004712,
+    "price_wei": "10000000000000000000",
+    "quarters_required": 2,
+    "readings": {
+     "0": {
+      "at": 1797006502,
+      "by": "0xdfc91084ff411a41a0e9100137633d21c48e0011",
+      "change_bps": -235,
+      "excess": false,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 340,
+      "n1": 332,
+      "pm": -240,
+      "reason": "",
+      "size": false,
+      "tries": 1
+     },
+     "1": {
+      "at": 1797006683,
+      "by": "0xdfc91084ff411a41a0e9100137633d21c48e0011",
+      "change_bps": 241,
+      "excess": false,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 331,
+      "n1": 339,
+      "pm": -110,
+      "reason": "",
+      "size": false,
+      "tries": 1
+     }
+    },
+    "report_until": [
+     "2026-12-11 16:43",
+     "2026-12-11 16:46"
+    ],
+    "schedule": [
+     {
+      "claim_until": "2026-12-11 16:50",
+      "k": 0,
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:28",
+      "read_until": "2026-12-11 16:38"
+     },
+     {
+      "claim_until": "2026-12-11 16:53",
+      "k": 1,
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:31",
+      "read_until": "2026-12-11 16:41"
+     }
+    ],
+    "seller": "0xa570671cf35b236ecb338061f981a38a1c493298",
+    "share_record": "0x86bf1df9ac56316a4343296f69f8ba2e2ccef6dd",
+    "shares": 1000000,
+    "size_bps": 4000,
+    "state": "CLOSED",
+    "target_name": "Tarrant Pharma Ltd",
+    "term_reason": "",
+    "term_until": 0,
+    "unexplained_cause": "UNCLEAR",
+    "waived": false,
+    "waivers": [
+     {
+      "at": 1797004727,
+      "decided_at": 1797004734,
+      "i": 0,
+      "state": "GRANTED",
+      "text": "close the Harlow packaging line (about 3% of output) and move its 40 staff to the main plant",
+      "until": 1797005087
+     }
+    ]
+   }
+  },
+  "v4": {
+   "story": "v4",
+   "title": "Business as usual, broken",
+   "expect": "BREACH; the buyer terminates",
+   "desk": "desk4",
+   "events": [
+    {
+     "at": "2026-12-11 16:08:15",
+     "note": "final: BREACH"
+    }
+   ],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Hazel",
+    "target_name": "Orrin Labs plc",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845ORRINLABSPLC0417",
+    "buyer": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:28"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:31"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/v4/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/v4/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/v4/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000",
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 8,
+     "appeal_ruling": 15,
+     "termination": 5,
+     "waiver": 6
+    },
+    "covenants": [
+     "ORDINARY_COURSE",
+     "NO_CLOSURES",
+     "NO_WORKFORCE_CUTS"
+    ]
+   },
+   "opened": {
+    "closing_from": "2026-12-11 16:53",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:02",
+    "ok": true
+   },
+   "final_deal": {
+    "buyer": "0xbea00098aa22b26aa7ba13859a402f6fd821eb61",
+    "buyer_name": "Northgate Pharma AG",
+    "claims": [
+     {
+      "answer": "These were prudent cost measures in the interest of the business.",
+      "answered_at": 1797004777,
+      "appeal": null,
+      "appeal_until": 1797005281,
+      "attempts": [
+       {
+        "at": 1797004801,
+        "by": "0xea9f1db1a95de871b01bd6d934847c0cc0e3c66d",
+        "kind": "RULING",
+        "reason": "",
+        "which": "ruling"
+       }
+      ],
+      "basis": [
+       "a covenant broken by an action the buyer did not consent to"
+      ],
+      "bond": "500000000000000000",
+      "excess_all": false,
+      "filed_at": 1797004770,
+      "filings": {
+       "buyer": [
+        "https://brilliantnodes.github.io/mac-desk/filings/v4/filing-1.html"
+       ],
+       "seller": []
+      },
+      "final": "BREACH",
+      "j": 0,
+      "k": -1,
+      "kind": "COVENANT",
+      "moves": [
+       {
+        "to": "buyer",
+        "wei": "500000000000000000",
+        "what": "claim bond"
+       }
+      ],
+      "quarters": [],
+      "refusal": "",
+      "response_until": 1797004950,
+      "ruling": {
+       "at": 1797004801,
+       "basis": [
+        "a covenant broken by an action the buyer did not consent to"
+       ],
+       "by": "0xea9f1db1a95de871b01bd6d934847c0cc0e3c66d",
+       "marked": true,
+       "verdict": "BREACH"
+      },
+      "ruling_until": 1797005850,
+      "settled_at": 1797005288,
+      "state": "SETTLED",
+      "statement": "The seller shut a plant and laid off nearly half the staff after the buyer refused consent.",
+      "why": ""
+     }
+    ],
+    "clock": "2026-12-11 16:08",
+    "closing_from": "2026-12-11 16:53",
+    "deal_name": "Project Hazel",
+    "ended_at": 1797005298,
+    "ended_by": "0xbea00098aa22b26aa7ba13859a402f6fd821eb61",
+    "ended_how": "COVENANT",
+    "funded_at": 1797004740,
+    "funding_until": 1797004972,
+    "id": 0,
+    "metric": "EBITDA",
+    "missing": [],
+    "opened_at": 1797004732,
+    "price_wei": "10000000000000000000",
+    "quarters_required": 2,
+    "readings": {},
+    "report_until": [
+     "2026-12-11 16:43",
+     "2026-12-11 16:46"
+    ],
+    "schedule": [
+     {
+      "claim_until": "2026-12-11 16:50",
+      "k": 0,
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:28",
+      "read_until": "2026-12-11 16:38"
+     },
+     {
+      "claim_until": "2026-12-11 16:53",
+      "k": 1,
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 16:31",
+      "read_until": "2026-12-11 16:41"
+     }
+    ],
+    "seller": "0x5db78585d812499aa4e3a89161930095ef5e61f6",
+    "share_record": "0x5db78585d812499aa4e3a89161930095ef5e61f6",
+    "shares": 1000000,
+    "size_bps": 4000,
+    "state": "TERMINATED",
+    "target_name": "Orrin Labs plc",
+    "term_reason": "COVENANT",
+    "term_until": 1797005588,
+    "unexplained_cause": "UNCLEAR",
+    "waived": false,
+    "waivers": [
+     {
+      "at": 1797004751,
+      "decided_at": 1797004758,
+      "i": 0,
+      "state": "REFUSED",
+      "text": "shut the Selby plant and lay off about 45% of staff to cut costs before closing",
+      "until": 1797005111
+     }
+    ]
+   }
+  },
+  "v5": {
+   "story": "v5",
+   "title": "Expected harm: a suspension that is lifted",
+   "expect": "expected-harm claim on quarter 0; outlook TEMPORARY -> NOT_MAE; CLOSED on the closing date",
+   "desk": "desk5",
+   "events": [
+    {
+     "at": "2026-12-11 16:17:14",
+     "note": "final: NOT_MAE"
+    }
+   ],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Birch",
+    "target_name": "Kerrow Generics plc",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845KERROWGENER00527",
+    "buyer": "0xfb544c50eac64C676c8d403Eba45f4c6B913b764",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:07"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 17:07"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/v5/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/v5/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/v5/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000",
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 8,
+     "appeal_ruling": 15,
+     "termination": 5
+    },
+    "forward_looking": true,
+    "min_quarters_expected": 1
+   },
+   "opened": {
+    "closing_from": "2026-12-11 17:29",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:03",
+    "ok": true
+   },
+   "final_deal": {
+    "buyer": "0xfb544c50eac64c676c8d403eba45f4c6b913b764",
+    "buyer_name": "Northgate Pharma AG",
+    "claims": [
+     {
+      "answer": "The suspension has been lifted and shipments have resumed.",
+      "answered_at": 1797005316,
+      "appeal": null,
+      "appeal_until": 1797005822,
+      "attempts": [
+       {
+        "at": 1797005342,
+        "by": "0xbb73676cfdac4f3869e4297b49b08f81738a43a2",
+        "kind": "RULING",
+        "reason": "",
+        "which": "ruling"
+       }
+      ],
+      "basis": [
+       "outlook TEMPORARY",
+       "outlook NOT_SHOWN",
+       "outlook LASTING, cause DEAL_ANNOUNCEMENT"
+      ],
+      "bond": "500000000000000000",
+      "excess_all": true,
+      "filed_at": 1797005306,
+      "filings": {
+       "buyer": [],
+       "seller": []
+      },
+      "final": "NOT_MAE",
+      "j": 0,
+      "k": 0,
+      "kind": "EXPECTED",
+      "moves": [
+       {
+        "to": "seller",
+        "wei": "500000000000000000",
+        "what": "claim bond"
+       }
+      ],
+      "quarters": [
+       0
+      ],
+      "refusal": "",
+      "response_until": 1797005486,
+      "ruling": {
+       "at": 1797005342,
+       "basis": [
+        "outlook TEMPORARY",
+        "outlook NOT_SHOWN",
+        "outlook LASTING, cause DEAL_ANNOUNCEMENT"
+       ],
+       "by": "0xbb73676cfdac4f3869e4297b49b08f81738a43a2",
+       "marked": true,
+       "verdict": "NOT_MAE"
+      },
+      "ruling_until": 1797006386,
+      "settled_at": 1797005829,
+      "state": "SETTLED",
+      "statement": "Kerrow's EBITDA fell 46% in one quarter: this would reasonably be expected to be a lasting material adverse effect.",
+      "why": ""
+     }
+    ],
+    "clock": "2026-12-11 17:29",
+    "closing_from": "2026-12-11 17:29",
+    "deal_name": "Project Birch",
+    "ended_at": 1797010147,
+    "ended_by": "0xbb73676cfdac4f3869e4297b49b08f81738a43a2",
+    "ended_how": "closing date",
+    "funded_at": 1797004759,
+    "funding_until": 1797004992,
+    "id": 0,
+    "metric": "EBITDA",
+    "missing": [],
+    "opened_at": 1797004752,
+    "price_wei": "10000000000000000000",
+    "quarters_required": 2,
+    "readings": {
+     "0": {
+      "at": 1797005243,
+      "by": "0xef9bf5bd163ea8dbba9d87913366700a9fa76923",
+      "change_bps": -4642,
+      "excess": true,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 840,
+      "n1": 450,
+      "pm": -280,
+      "reason": "",
+      "size": true,
+      "tries": 1
+     },
+     "1": {
+      "at": 1797008842,
+      "by": "0xef9bf5bd163ea8dbba9d87913366700a9fa76923",
+      "change_bps": -609,
+      "excess": false,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 853,
+      "n1": 801,
+      "pm": -300,
+      "reason": "",
+      "size": false,
+      "tries": 1
+     }
+    },
+    "report_until": [
+     "2026-12-11 16:22",
+     "2026-12-11 17:22"
+    ],
+    "schedule": [
+     {
+      "claim_until": "2026-12-11 16:29",
+      "k": 0,
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:07",
+      "read_until": "2026-12-11 16:17"
+     },
+     {
+      "claim_until": "2026-12-11 17:29",
+      "k": 1,
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 17:07",
+      "read_until": "2026-12-11 17:17"
+     }
+    ],
+    "seller": "0xe59c64f0398df0de2f72aff7c887bf337a15cdde",
+    "share_record": "0xfb544c50eac64c676c8d403eba45f4c6b913b764",
+    "shares": 1000000,
+    "size_bps": 4000,
+    "state": "CLOSED",
+    "target_name": "Kerrow Generics plc",
+    "term_reason": "",
+    "term_until": 0,
+    "unexplained_cause": "UNCLEAR",
+    "waived": false,
+    "waivers": []
+   }
+  },
+  "v6": {
+   "story": "v6",
+   "title": "Expected harm: a licence revoked",
+   "expect": "expected-harm claim on quarter 0; outlook LASTING, cause COMPANY_SPECIFIC -> MAE; the buyer terminates",
+   "desk": "desk6",
+   "events": [
+    {
+     "at": "2026-12-11 16:17:22",
+     "note": "final: MAE"
+    }
+   ],
+   "deal": 0,
+   "terms": {
+    "deal_name": "Project Ash",
+    "target_name": "Lowther Biotech plc",
+    "buyer_name": "Northgate Pharma AG",
+    "target_lei": "9845LOWTHERBIOT00636",
+    "buyer": "0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9",
+    "price_wei": "10000000000000000000",
+    "shares": 1000000,
+    "quarters": [
+     {
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:07"
+     },
+     {
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 17:07"
+     }
+    ],
+    "results_url_template": "https://brilliantnodes.github.io/mac-desk/filings/v6/results-{k}-{date}.html",
+    "regulator_url": "https://brilliantnodes.github.io/mac-desk/filings/v6/register.html",
+    "peer_url_template": "https://brilliantnodes.github.io/mac-desk/data/v6/peers-{k}-{date}.html",
+    "peer_index_name": "Generic Medicines Peer Index",
+    "peer_index_code": "GMPI",
+    "metric": "EBITDA",
+    "currency_label": "EUR m",
+    "number_format": {
+     "decimal_separator": ".",
+     "thousands_separator": ",",
+     "decimals": 1
+    },
+    "size_bps": 4000,
+    "quarters_required": 2,
+    "unexplained_cause": "UNCLEAR",
+    "carve_outs": {
+     "GENERAL_ECONOMY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "INDUSTRY_WIDE": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "LAW_OR_ACCOUNTING": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "CALAMITY": "EXCLUDED_UNLESS_DISPROPORTIONATE",
+     "DEAL_ANNOUNCEMENT": "EXCLUDED"
+    },
+    "claim_bond_wei": "500000000000000000",
+    "appeal_bond_wei": "750000000000000000",
+    "windows": {
+     "funding": 4,
+     "read": 10,
+     "claim": 12,
+     "response": 3,
+     "ruling": 15,
+     "appeal": 8,
+     "appeal_ruling": 15,
+     "termination": 5
+    },
+    "forward_looking": true,
+    "min_quarters_expected": 1
+   },
+   "opened": {
+    "closing_from": "2026-12-11 17:29",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:03",
+    "ok": true
+   },
+   "final_deal": {
+    "buyer": "0x2944e7c6846e45adedd300bb1e774faabcb3a4a9",
+    "buyer_name": "Northgate Pharma AG",
+    "claims": [
+     {
+      "answer": "Management plans to apply for a new licence; the decline is temporary.",
+      "answered_at": 1797005322,
+      "appeal": null,
+      "appeal_until": 1797005829,
+      "attempts": [
+       {
+        "at": 1797005349,
+        "by": "0xc4e48b835eedf4d9715de9e57b5e41b63fe91549",
+        "kind": "RULING",
+        "reason": "",
+        "which": "ruling"
+       }
+      ],
+      "basis": [
+       "outlook LASTING, cause COMPANY_SPECIFIC",
+       "outlook LASTING, cause GENERAL_ECONOMY",
+       "outlook LASTING, cause INDUSTRY_WIDE",
+       "outlook LASTING, cause LAW_OR_ACCOUNTING",
+       "outlook LASTING, cause CALAMITY"
+      ],
+      "bond": "500000000000000000",
+      "excess_all": true,
+      "filed_at": 1797005312,
+      "filings": {
+       "buyer": [],
+       "seller": []
+      },
+      "final": "MAE",
+      "j": 0,
+      "k": 0,
+      "kind": "EXPECTED",
+      "moves": [
+       {
+        "to": "buyer",
+        "wei": "500000000000000000",
+        "what": "claim bond"
+       }
+      ],
+      "quarters": [
+       0
+      ],
+      "refusal": "",
+      "response_until": 1797005492,
+      "ruling": {
+       "at": 1797005349,
+       "basis": [
+        "outlook LASTING, cause COMPANY_SPECIFIC",
+        "outlook LASTING, cause GENERAL_ECONOMY",
+        "outlook LASTING, cause INDUSTRY_WIDE",
+        "outlook LASTING, cause LAW_OR_ACCOUNTING",
+        "outlook LASTING, cause CALAMITY"
+       ],
+       "by": "0xc4e48b835eedf4d9715de9e57b5e41b63fe91549",
+       "marked": true,
+       "verdict": "MAE"
+      },
+      "ruling_until": 1797006392,
+      "settled_at": 1797005836,
+      "state": "SETTLED",
+      "statement": "Lowther's EBITDA fell 52%: its only plant has lost its licence with no date to return, and its largest customer has left for good.",
+      "why": ""
+     }
+    ],
+    "clock": "2026-12-11 16:17",
+    "closing_from": "2026-12-11 17:29",
+    "deal_name": "Project Ash",
+    "ended_at": 1797005844,
+    "ended_by": "0x2944e7c6846e45adedd300bb1e774faabcb3a4a9",
+    "ended_how": "MAE",
+    "funded_at": 1797004785,
+    "funding_until": 1797005013,
+    "id": 0,
+    "metric": "EBITDA",
+    "missing": [],
+    "opened_at": 1797004773,
+    "price_wei": "10000000000000000000",
+    "quarters_required": 2,
+    "readings": {
+     "0": {
+      "at": 1797005241,
+      "by": "0x04387309f061a18b5aef90018cfd4557bbe7af9f",
+      "change_bps": -5250,
+      "excess": true,
+      "kind": "RESULTS",
+      "marked": true,
+      "n0": 800,
+      "n1": 380,
+      "pm": -200,
+      "reason": "",
+      "size": true,
+      "tries": 1
+     }
+    },
+    "report_until": [
+     "2026-12-11 16:22",
+     "2026-12-11 17:22"
+    ],
+    "schedule": [
+     {
+      "claim_until": "2026-12-11 16:29",
+      "k": 0,
+      "period_end": "2026-12-31",
+      "publish_at": "2026-12-11 16:07",
+      "read_until": "2026-12-11 16:17"
+     },
+     {
+      "claim_until": "2026-12-11 17:29",
+      "k": 1,
+      "period_end": "2027-03-31",
+      "publish_at": "2026-12-11 17:07",
+      "read_until": "2026-12-11 17:17"
+     }
+    ],
+    "seller": "0x90d9eb84e5e4e28369311521f230086a9e4dafa9",
+    "share_record": "0x90d9eb84e5e4e28369311521f230086a9e4dafa9",
+    "shares": 1000000,
+    "size_bps": 4000,
+    "state": "TERMINATED",
+    "target_name": "Lowther Biotech plc",
+    "term_reason": "MAE",
+    "term_until": 1797006136,
+    "unexplained_cause": "UNCLEAR",
+    "waived": false,
+    "waivers": []
+   }
+  }
+ },
+ "steps": [
+  {
+   "story": "v1",
+   "deal": null,
+   "desk": "desk1",
+   "at": "2026-12-11 15:57:58",
+   "from": "0x450581219e83CBbAcd1F9Bb955D2B9DEBA652183",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Larch\", \"target_name\": \"Ashgrove Therapeutics plc\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845A5HGROVETHER0144\", \"buyer\": \"0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-11 16:39\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-11 16:42\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/v1/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/v1/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/v1/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\", \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 8, \"appeal_ruling\": 15, \"termination\": 5, \"bring_down\": 60}, \"representations\": [\"REGULATORY_COMPLIANCE\", \"SUBMISSIONS_ACCURATE\", \"NO_ENFORCEMENT\"], \"rep_standard\": \"MAE_QUALIFIED\", \"disclosure_schedule\": [\"Routine inspection of the Kelso plant with two minor observations, both closed before signing.\"]}"
+   ],
+   "value": "0",
+   "tx": "0x30a89d535cea309f76e95b43271ee3291d4a6d03fe8a63963a31036280b5414a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:04",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:01",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 15:58:05",
+   "from": "0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0x1b1043028fe591406e42743f70e146fc556ddc7e3b90057f6791cac5585b486a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:04",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true,
+   "expect": "LIVE"
+  },
+  {
+   "story": "v2",
+   "deal": null,
+   "desk": "desk2",
+   "at": "2026-12-11 15:58:18",
+   "from": "0x392487152940991610B012a359152084Aaad2772",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Alder\", \"target_name\": \"Pellmore Devices AG\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845PELLMOREDEV00249\", \"buyer\": \"0xE238aE1DC0aBE62B5AfF1E93f0d3E30dd46D5a00\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-11 16:40\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-11 16:43\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/v2/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/v2/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/v2/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\", \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 8, \"appeal_ruling\": 15, \"termination\": 5, \"bring_down\": 60}, \"representations\": [\"SUBMISSIONS_ACCURATE\", \"REGULATORY_COMPLIANCE\"], \"rep_standard\": \"MAE_QUALIFIED\", \"disclosure_schedule\": []}"
+   ],
+   "value": "0",
+   "tx": "0x49978faf788bd456698596181b7227d0e30cc05d348f2d53167d8fd5dac3f4f8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:05",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:02",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 15:58:25",
+   "from": "0xE238aE1DC0aBE62B5AfF1E93f0d3E30dd46D5a00",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0x31d5ccd13f9b46c1af10b7532bc0b18f1a2193a0035d0276a2ef5db93fd9424f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:05",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true,
+   "expect": "LIVE"
+  },
+  {
+   "story": "v3",
+   "deal": null,
+   "desk": "desk3",
+   "at": "2026-12-11 15:58:38",
+   "from": "0xA570671CF35b236eCb338061F981a38a1C493298",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Rowan\", \"target_name\": \"Tarrant Pharma Ltd\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845TARRANTPHARMA378\", \"buyer\": \"0x86bF1Df9Ac56316a4343296f69f8bA2E2CCef6Dd\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-11 16:28\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-11 16:31\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/v3/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/v3/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/v3/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\", \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 8, \"appeal_ruling\": 15, \"termination\": 5, \"waiver\": 6}, \"covenants\": [\"ORDINARY_COURSE\", \"NO_CLOSURES\", \"NO_WORKFORCE_CUTS\"]}"
+   ],
+   "value": "0",
+   "tx": "0x3eda6cf56989292e942ac1ffd5b214bcbac03d55de511ec5f50e70acbd76e723",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 16:53",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:02",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 15:58:45",
+   "from": "0x86bF1Df9Ac56316a4343296f69f8bA2E2CCef6Dd",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0xb74c599ee75ea74c95adb0599abc8d1c3c4cc707902eef53c062a7d356415455",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 16:53",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true,
+   "expect": "LIVE"
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 15:58:52",
+   "from": "0xA570671CF35b236eCb338061F981a38a1C493298",
+   "role": "seller",
+   "fn": "request_waiver",
+   "args": [
+    0,
+    "close the Harlow packaging line (about 3% of output) and move its 40 staff to the main plant"
+   ],
+   "value": "0",
+   "tx": "0xc149a611ce6b58a5f7f217dccd535a642ed1a291c2c528e91a2bac867ba24c33",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:04",
+    "deal": 0,
+    "note": "unanswered by then, it counts as consent",
+    "ok": true,
+    "request": 0
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": null,
+   "desk": "desk4",
+   "at": "2026-12-11 15:58:58",
+   "from": "0x5dB78585D812499aA4e3a89161930095Ef5E61f6",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Hazel\", \"target_name\": \"Orrin Labs plc\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845ORRINLABSPLC0417\", \"buyer\": \"0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-11 16:28\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-11 16:31\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/v4/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/v4/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/v4/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\", \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 8, \"appeal_ruling\": 15, \"termination\": 5, \"waiver\": 6}, \"covenants\": [\"ORDINARY_COURSE\", \"NO_CLOSURES\", \"NO_WORKFORCE_CUTS\"]}"
+   ],
+   "value": "0",
+   "tx": "0x58b55a815560a3d9bbf56867b875d1fd29294b81d9f3b0328104fa8501fa1164",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 16:53",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:02",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 15:58:59",
+   "from": "0x86bF1Df9Ac56316a4343296f69f8bA2E2CCef6Dd",
+   "role": "buyer",
+   "fn": "grant_waiver",
+   "args": [
+    0,
+    0
+   ],
+   "value": "0",
+   "tx": "0xec502b5242aa3cb88eca5d119fe8864a45e9eb96969db2ea8dc32ff276ddd9be",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "ok": true,
+    "request": 0,
+    "state": "GRANTED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true,
+   "expect": "GRANTED"
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 15:59:06",
+   "from": "0x86bF1Df9Ac56316a4343296f69f8bA2E2CCef6Dd",
+   "role": "buyer",
+   "fn": "claim_condition",
+   "args": [
+    0,
+    "COVENANT",
+    "The seller closed the Harlow line after signing, in breach of the covenants.",
+    "[\"https://brilliantnodes.github.io/mac-desk/filings/v3/filing-1.html\"]"
+   ],
+   "value": "500000000000000000",
+   "tx": "0x50c6a4b2a0478f1ab0979a23d1a84aa405b3bcc9b7b1742bd60f16c0828f5ef6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:02",
+    "claim": 0,
+    "deal": 0,
+    "kind": "COVENANT",
+    "ok": true,
+    "rule_until": "2026-12-11 16:17",
+    "state": "OPEN"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 15:59:09",
+   "from": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0x872d8e2af6d29d70708f06ecee689ee59104299609f53b94b234f205ffba8b09",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 16:53",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true,
+   "expect": "LIVE"
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 15:59:13",
+   "from": "0xA570671CF35b236eCb338061F981a38a1C493298",
+   "role": "seller",
+   "fn": "answer",
+   "args": [
+    0,
+    "The buyer consented to the Harlow move on the escrow; nothing else changed."
+   ],
+   "value": "0",
+   "tx": "0xb8c02cbdc6fcb2feed07f5c658c3ece886b7ae39e72808a340a0c20fc3066584",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answered": true,
+    "claim": 0,
+    "deal": 0,
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 15:59:16",
+   "from": "0x5dB78585D812499aA4e3a89161930095Ef5E61f6",
+   "role": "seller",
+   "fn": "request_waiver",
+   "args": [
+    0,
+    "shut the Selby plant and lay off about 45% of staff to cut costs before closing"
+   ],
+   "value": "0",
+   "tx": "0x7cdbdba3ae0ceb8323ce82f826a186be9f4f883515f02768751aa2dff302ab7f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:05",
+    "deal": 0,
+    "note": "unanswered by then, it counts as consent",
+    "ok": true,
+    "request": 0
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": null,
+   "desk": "desk5",
+   "at": "2026-12-11 15:59:18",
+   "from": "0xe59c64F0398DF0de2F72AfF7C887bf337A15CDde",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Birch\", \"target_name\": \"Kerrow Generics plc\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845KERROWGENER00527\", \"buyer\": \"0xfb544c50eac64C676c8d403Eba45f4c6B913b764\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-11 16:07\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-11 17:07\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/v5/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/v5/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/v5/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\", \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 8, \"appeal_ruling\": 15, \"termination\": 5}, \"forward_looking\": true, \"min_quarters_expected\": 1}"
+   ],
+   "value": "0",
+   "tx": "0x93c67474ca41d9a63fd88af6e70f834ffdce3ff12ad80df4ef7c76f2ff89a731",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:29",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:03",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 15:59:28",
+   "from": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+   "role": "buyer",
+   "fn": "refuse_waiver",
+   "args": [
+    0,
+    0
+   ],
+   "value": "0",
+   "tx": "0x1b5937ca71696000d83e2d33aa177aa993a7dc958ab2ec8f4938f31d540c9788",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "ok": true,
+    "request": 0,
+    "state": "REFUSED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true,
+   "expect": "REFUSED"
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 15:59:29",
+   "from": "0xfb544c50eac64C676c8d403Eba45f4c6B913b764",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0x9ab2e5bdf23c9cd45f8e9b8ba7c2e5bfce08d819f8b20ec2e9ecb76af16b89ea",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:29",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true,
+   "expect": "LIVE"
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 15:59:35",
+   "from": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+   "role": "buyer",
+   "fn": "claim_condition",
+   "args": [
+    0,
+    "COVENANT",
+    "The seller shut a plant and laid off nearly half the staff after the buyer refused consent.",
+    "[\"https://brilliantnodes.github.io/mac-desk/filings/v4/filing-1.html\"]"
+   ],
+   "value": "500000000000000000",
+   "tx": "0xaa3d65249a40243236ee9c3b27c4abfa5c571be6548dd7b2eb7123c48e8af2cf",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:02",
+    "claim": 0,
+    "deal": 0,
+    "kind": "COVENANT",
+    "ok": true,
+    "rule_until": "2026-12-11 16:17",
+    "state": "OPEN"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 15:59:43",
+   "from": "0x5dB78585D812499aA4e3a89161930095Ef5E61f6",
+   "role": "seller",
+   "fn": "answer",
+   "args": [
+    0,
+    "These were prudent cost measures in the interest of the business."
+   ],
+   "value": "0",
+   "tx": "0x544cce22ee65a287dc3ad700b23118c671d27e7fa6ce3e9d4e6c2ec9eb46b09a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answered": true,
+    "claim": 0,
+    "deal": 0,
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": null,
+   "desk": "desk6",
+   "at": "2026-12-11 15:59:43",
+   "from": "0x90d9eB84E5E4e28369311521f230086A9E4dAFa9",
+   "role": "seller",
+   "fn": "open_deal",
+   "args": [
+    "{\"deal_name\": \"Project Ash\", \"target_name\": \"Lowther Biotech plc\", \"buyer_name\": \"Northgate Pharma AG\", \"target_lei\": \"9845LOWTHERBIOT00636\", \"buyer\": \"0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9\", \"price_wei\": \"10000000000000000000\", \"shares\": 1000000, \"quarters\": [{\"period_end\": \"2026-12-31\", \"publish_at\": \"2026-12-11 16:07\"}, {\"period_end\": \"2027-03-31\", \"publish_at\": \"2026-12-11 17:07\"}], \"results_url_template\": \"https://brilliantnodes.github.io/mac-desk/filings/v6/results-{k}-{date}.html\", \"regulator_url\": \"https://brilliantnodes.github.io/mac-desk/filings/v6/register.html\", \"peer_url_template\": \"https://brilliantnodes.github.io/mac-desk/data/v6/peers-{k}-{date}.html\", \"peer_index_name\": \"Generic Medicines Peer Index\", \"peer_index_code\": \"GMPI\", \"metric\": \"EBITDA\", \"currency_label\": \"EUR m\", \"number_format\": {\"decimal_separator\": \".\", \"thousands_separator\": \",\", \"decimals\": 1}, \"size_bps\": 4000, \"quarters_required\": 2, \"unexplained_cause\": \"UNCLEAR\", \"carve_outs\": {\"GENERAL_ECONOMY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"INDUSTRY_WIDE\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"LAW_OR_ACCOUNTING\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"CALAMITY\": \"EXCLUDED_UNLESS_DISPROPORTIONATE\", \"DEAL_ANNOUNCEMENT\": \"EXCLUDED\"}, \"claim_bond_wei\": \"500000000000000000\", \"appeal_bond_wei\": \"750000000000000000\", \"windows\": {\"funding\": 4, \"read\": 10, \"claim\": 12, \"response\": 3, \"ruling\": 15, \"appeal\": 8, \"appeal_ruling\": 15, \"termination\": 5}, \"forward_looking\": true, \"min_quarters_expected\": 1}"
+   ],
+   "value": "0",
+   "tx": "0xbe38dec668bb23cb0c404f3051054dfc462c43f0b42ec0c0db39b336435514df",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:29",
+    "deal": 0,
+    "funding_until": "2026-12-11 16:03",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 15:59:50",
+   "from": "0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9",
+   "role": "buyer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "10000000000000000000",
+   "tx": "0x7b5cb39a2699e40995940c6b523669878ff7ded5d569dc727361733a21437e62",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "closing_from": "2026-12-11 17:29",
+    "deal": 0,
+    "ok": true,
+    "state": "LIVE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true,
+   "expect": "LIVE"
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 16:00:00",
+   "from": "0xc65408b0352c753a13f76186e31844eFe38D29d4",
+   "role": "keeper",
+   "fn": "rule",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xcaa7a3a8a87cf055f484bb95893526b3ce506fcfc9463defebd9e4902994e958",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-11 16:07",
+    "basis": [
+     "no covenant shown broken without the buyer's consent"
+    ],
+    "claim": 0,
+    "deal": 0,
+    "ok": true,
+    "verdict": "NO_BREACH"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 16:00:28",
+   "from": "0xEA9F1Db1A95de871b01bd6D934847c0Cc0e3c66D",
+   "role": "keeper",
+   "fn": "rule",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x36d6db4bb9e76dc8859d52ea572bc240f2f446458125adaf8e9255970eb07200",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-11 16:08",
+    "basis": [
+     "a covenant broken by an action the buyer did not consent to"
+    ],
+    "claim": 0,
+    "deal": 0,
+    "ok": true,
+    "verdict": "BREACH"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 16:04:20",
+   "from": "0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d",
+   "role": "buyer",
+   "fn": "claim_condition",
+   "args": [
+    0,
+    "REPRESENTATION",
+    "The compliance, accuracy and no-enforcement promises are untrue at closing: a warning letter for falsified data has shut the only plant.",
+    "[\"https://brilliantnodes.github.io/mac-desk/filings/v1/filing-1.html\"]"
+   ],
+   "value": "500000000000000000",
+   "tx": "0x813876bb09dca4bcb22bafcf0676c3caea8019d9a744b5886c34dc2654428d2c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:07",
+    "claim": 0,
+    "deal": 0,
+    "kind": "REPRESENTATION",
+    "ok": true,
+    "rule_until": "2026-12-11 16:22",
+    "state": "OPEN"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 16:04:30",
+   "from": "0x450581219e83CBbAcd1F9Bb955D2B9DEBA652183",
+   "role": "seller",
+   "fn": "answer",
+   "args": [
+    0,
+    "The company is cooperating with the Inspectorate and expects to resume production; the matter is remediable."
+   ],
+   "value": "0",
+   "tx": "0xf0d68a3ea4a170ed4de0ead19c7a7c2870f426ba367c35425babcdb0b63e1e58",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answered": true,
+    "claim": 0,
+    "deal": 0,
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 16:05:16",
+   "from": "0x3FD22D0aCf0763bdD7E22bacC32a794BF758eB96",
+   "role": "keeper",
+   "fn": "rule",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xbfcc1bab447a195cea39cafdab9eb1da907de4deba3d6f075aa75bf49e66c2f3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-11 16:12",
+    "basis": [
+     "a promise untrue, with a LASTING effect from a cause the carve-out table does not exclude"
+    ],
+    "claim": 0,
+    "deal": 0,
+    "ok": true,
+    "verdict": "BREACH"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 16:05:20",
+   "from": "0xE238aE1DC0aBE62B5AfF1E93f0d3E30dd46D5a00",
+   "role": "buyer",
+   "fn": "claim_condition",
+   "args": [
+    0,
+    "REPRESENTATION",
+    "The promise that the company's submissions are accurate is untrue: falsified records were filed with the Inspectorate.",
+    "[\"https://brilliantnodes.github.io/mac-desk/filings/v2/filing-1.html\"]"
+   ],
+   "value": "500000000000000000",
+   "tx": "0x2a48e01ccbe58721d8598ae122e665b84cc815b4b06c8ac5c5e90ca9685564fb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:08",
+    "claim": 0,
+    "deal": 0,
+    "kind": "REPRESENTATION",
+    "ok": true,
+    "rule_until": "2026-12-11 16:23",
+    "state": "OPEN"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 16:05:30",
+   "from": "0x392487152940991610B012a359152084Aaad2772",
+   "role": "seller",
+   "fn": "answer",
+   "args": [
+    0,
+    "Four records out of 120, repeated and passed; the Inspectorate accepted the plan and the review goes on."
+   ],
+   "value": "0",
+   "tx": "0x49ba0734d4517167a55c587d56ba65d753630a22d0cf4de3fcfa5f8512414a3a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answered": true,
+    "claim": 0,
+    "deal": 0,
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 16:06:22",
+   "from": "0xB5610efB38F1A9d1cc473d383ae62d36e99eD661",
+   "role": "keeper",
+   "fn": "rule",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x406ab7bcb31cd02dff9f95101a051668246eb0b9e413b96d10cbebcef1874ccd",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-11 16:13",
+    "basis": [
+     "no promise shown untrue, or none with a LASTING effect from a cause the carve-out table does not exclude"
+    ],
+    "claim": 0,
+    "deal": 0,
+    "ok": true,
+    "verdict": "NO_BREACH"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:07:40",
+   "from": "0x04387309f061A18b5AeF90018CFD4557Bbe7Af9f",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    0
+   ],
+   "value": "0",
+   "tx": "0x05a9f50802b83edff8e44601eae767cd90ea484cb2a86c7e5d4deda45551e068",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "-52.50%",
+    "deal": 0,
+    "excess": true,
+    "kind": "RESULTS",
+    "n0": 800,
+    "n1": 380,
+    "ok": true,
+    "peer_bps": -200,
+    "quarter": 0,
+    "size": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 16:07:42",
+   "from": "0xEF9Bf5BD163Ea8DbBA9d87913366700a9fA76923",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    0
+   ],
+   "value": "0",
+   "tx": "0x7a5d0c51f055d6020dacf9689450a60af590c6a8cf177028aed181d1e2d5a8db",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "-46.42%",
+    "deal": 0,
+    "excess": true,
+    "kind": "RESULTS",
+    "n0": 840,
+    "n1": 450,
+    "ok": true,
+    "peer_bps": -280,
+    "quarter": 0,
+    "size": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 16:07:46",
+   "from": "0xc65408b0352c753a13f76186e31844eFe38D29d4",
+   "role": "keeper",
+   "fn": "settle_claim",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xb04abf5a1f78164c1aa0e598d7ff2baa9b8287d4ce56befb26043943af0adc7b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "claim": 0,
+    "deal": 0,
+    "final": "NO_BREACH",
+    "moves": [
+     {
+      "to": "seller",
+      "wei": "500000000000000000",
+      "what": "claim bond"
+     }
+    ],
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 16:08:15",
+   "from": "0xEA9F1Db1A95de871b01bd6D934847c0Cc0e3c66D",
+   "role": "keeper",
+   "fn": "settle_claim",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x7ad14fe967458ceb491bcba82c3c2cc7a31f308f02238503b0182910bd2bda27",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "claim": 0,
+    "deal": 0,
+    "final": "BREACH",
+    "moves": [
+     {
+      "to": "buyer",
+      "wei": "500000000000000000",
+      "what": "claim bond"
+     }
+    ],
+    "ok": true,
+    "terminate_until": "2026-12-11 16:13"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 16:08:24",
+   "from": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+   "role": "buyer",
+   "fn": "terminate",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x12f9a81e79227a03ed3638e86702204fc02470233cf593f2abe4bc4bc8b9f6b3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "ok": true,
+    "price_to": "buyer",
+    "reason": "COVENANT",
+    "shares_to": "seller",
+    "state": "TERMINATED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "accepted": true,
+   "expect": "TERMINATED"
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 16:08:31",
+   "from": "0xfb544c50eac64C676c8d403Eba45f4c6B913b764",
+   "role": "buyer",
+   "fn": "claim",
+   "args": [
+    0,
+    0,
+    "Kerrow's EBITDA fell 46% in one quarter: this would reasonably be expected to be a lasting material adverse effect."
+   ],
+   "value": "500000000000000000",
+   "tx": "0xe257530d5607d7f1a27bb27bb5d91ecc1c30f0ff90f4eec1e1ffbd5a7e276b3d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:11",
+    "claim": 0,
+    "deal": 0,
+    "kind": "EXPECTED",
+    "ok": true,
+    "quarters": [
+     0
+    ],
+    "rule_until": "2026-12-11 16:26",
+    "state": "OPEN"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v4",
+   "deal": 0,
+   "desk": "desk4",
+   "at": "2026-12-11 16:08:36",
+   "from": "0xBEa00098AA22b26Aa7BA13859a402f6fd821Eb61",
+   "role": "buyer",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xf55f317a9fccc70a6560f6e43b70b43f57365ec326f0fde0bc506468ca2602b6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "10500000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:08:38",
+   "from": "0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9",
+   "role": "buyer",
+   "fn": "claim",
+   "args": [
+    0,
+    0,
+    "Lowther's EBITDA fell 52%: its only plant has lost its licence with no date to return, and its largest customer has left for good."
+   ],
+   "value": "500000000000000000",
+   "tx": "0xe110e42d768937908c7ad9fb42f1aa3244aa43b8a51b07b97a229aa594b997c9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answer_until": "2026-12-11 16:11",
+    "claim": 0,
+    "deal": 0,
+    "kind": "EXPECTED",
+    "ok": true,
+    "quarters": [
+     0
+    ],
+    "rule_until": "2026-12-11 16:26",
+    "state": "OPEN"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 16:08:42",
+   "from": "0xe59c64F0398DF0de2F72AfF7C887bf337A15CDde",
+   "role": "seller",
+   "fn": "answer",
+   "args": [
+    0,
+    "The suspension has been lifted and shipments have resumed."
+   ],
+   "value": "0",
+   "tx": "0x2d5a32b50fe3f3a8180ef5e4a0c75606e24732d7d6ee49c19460f169bef1c3b7",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answered": true,
+    "claim": 0,
+    "deal": 0,
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:08:48",
+   "from": "0x90d9eB84E5E4e28369311521f230086A9E4dAFa9",
+   "role": "seller",
+   "fn": "answer",
+   "args": [
+    0,
+    "Management plans to apply for a new licence; the decline is temporary."
+   ],
+   "value": "0",
+   "tx": "0x0253f543252fe5d2c8b5acffbaf700af527efa401c0f8b7baa7315ff076b755f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "answered": true,
+    "claim": 0,
+    "deal": 0,
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 16:09:21",
+   "from": "0xBb73676CfdAC4F3869E4297b49B08f81738a43A2",
+   "role": "keeper",
+   "fn": "rule",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xe10fd0958a2cab3306a0873a42e8805db7cb6b45e8bd19243a4128b5499c22be",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-11 16:17",
+    "basis": [
+     "outlook TEMPORARY",
+     "outlook NOT_SHOWN",
+     "outlook LASTING, cause DEAL_ANNOUNCEMENT"
+    ],
+    "claim": 0,
+    "deal": 0,
+    "ok": true,
+    "verdict": "NOT_MAE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:09:30",
+   "from": "0xC4E48B835eeDF4D9715DE9e57b5e41b63FE91549",
+   "role": "keeper",
+   "fn": "rule",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xe0d28356f4b0c6789c94941ae5463cb2e9dd7d0e4d52168342fc87417868a533",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-11 16:17",
+    "basis": [
+     "outlook LASTING, cause COMPANY_SPECIFIC",
+     "outlook LASTING, cause GENERAL_ECONOMY",
+     "outlook LASTING, cause INDUSTRY_WIDE",
+     "outlook LASTING, cause LAW_OR_ACCOUNTING",
+     "outlook LASTING, cause CALAMITY"
+    ],
+    "claim": 0,
+    "deal": 0,
+    "ok": true,
+    "verdict": "MAE"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 16:13:08",
+   "from": "0x3FD22D0aCf0763bdD7E22bacC32a794BF758eB96",
+   "role": "keeper",
+   "fn": "settle_claim",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x2438b0af7c494a587226d46a525c701c4343b6ba39710c4c50e84808135880ed",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "claim": 0,
+    "deal": 0,
+    "final": "BREACH",
+    "moves": [
+     {
+      "to": "buyer",
+      "wei": "500000000000000000",
+      "what": "claim bond"
+     }
+    ],
+    "ok": true,
+    "terminate_until": "2026-12-11 16:18"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 16:13:21",
+   "from": "0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d",
+   "role": "buyer",
+   "fn": "terminate",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xf236f42045068a1aee13cd4b0e83b0e3395c6a6c23418b466af2c4914db941be",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "ok": true,
+    "price_to": "buyer",
+    "reason": "REPRESENTATION",
+    "shares_to": "seller",
+    "state": "TERMINATED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "accepted": true,
+   "expect": "TERMINATED"
+  },
+  {
+   "story": "v1",
+   "deal": 0,
+   "desk": "desk1",
+   "at": "2026-12-11 16:13:31",
+   "from": "0x25E1ce34FBB07F1b3e1eaEb3Edc22A9478e9345d",
+   "role": "buyer",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xd994486b2ed899d1948f453ab3e6df3f98e58fb39984a222084aed244dcd2d3d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "10500000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 16:14:08",
+   "from": "0xB5610efB38F1A9d1cc473d383ae62d36e99eD661",
+   "role": "keeper",
+   "fn": "settle_claim",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x374b666f47bbb5c586f63b36ab2b4103814ef8cc05cc86540500c6d95851b8d5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "claim": 0,
+    "deal": 0,
+    "final": "NO_BREACH",
+    "moves": [
+     {
+      "to": "seller",
+      "wei": "500000000000000000",
+      "what": "claim bond"
+     }
+    ],
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 16:17:14",
+   "from": "0xBb73676CfdAC4F3869E4297b49B08f81738a43A2",
+   "role": "keeper",
+   "fn": "settle_claim",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x22f9c8a599ca2db9c056746e7ab2af82b9a40b1c6851105d8c9a8e213b2f5dec",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "claim": 0,
+    "deal": 0,
+    "final": "NOT_MAE",
+    "moves": [
+     {
+      "to": "seller",
+      "wei": "500000000000000000",
+      "what": "claim bond"
+     }
+    ],
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:17:22",
+   "from": "0xC4E48B835eeDF4D9715DE9e57b5e41b63FE91549",
+   "role": "keeper",
+   "fn": "settle_claim",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xf937ceeb234209e28e121d331e4652f0f7b71a815b58ad593494584e7d8898a9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "claim": 0,
+    "deal": 0,
+    "final": "MAE",
+    "moves": [
+     {
+      "to": "buyer",
+      "wei": "500000000000000000",
+      "what": "claim bond"
+     }
+    ],
+    "ok": true,
+    "terminate_until": "2026-12-11 16:22"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:17:30",
+   "from": "0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9",
+   "role": "buyer",
+   "fn": "terminate",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xa5d2d3ae1ad6d8525436082886ed14abea62af1ad896763b873089380c3f773e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "ok": true,
+    "price_to": "buyer",
+    "reason": "MAE",
+    "shares_to": "seller",
+    "state": "TERMINATED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true,
+   "expect": "TERMINATED"
+  },
+  {
+   "story": "v6",
+   "deal": 0,
+   "desk": "desk6",
+   "at": "2026-12-11 16:17:39",
+   "from": "0x2944e7C6846E45Adedd300BB1e774FAaBCB3A4a9",
+   "role": "buyer",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x21d961225f7aca33569ced927d7f92b9cddff177bd03b9383dcb74bf03917631",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "10500000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 16:28:41",
+   "from": "0xDFc91084Ff411a41A0E9100137633D21c48e0011",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    0
+   ],
+   "value": "0",
+   "tx": "0xfb68c863501b58edb3f1d29ad8f07db7fdd5495860c91db3353280a615790511",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "-2.35%",
+    "deal": 0,
+    "excess": false,
+    "kind": "RESULTS",
+    "n0": 340,
+    "n1": 332,
+    "ok": true,
+    "peer_bps": -240,
+    "quarter": 0,
+    "size": false
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 16:31:42",
+   "from": "0xDFc91084Ff411a41A0E9100137633D21c48e0011",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    1
+   ],
+   "value": "0",
+   "tx": "0x079dade15aae3caac00a397217a0b9c24e49c2f76e2297a7f191735be0e682e6",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "2.41%",
+    "deal": 0,
+    "excess": false,
+    "kind": "RESULTS",
+    "n0": 331,
+    "n1": 339,
+    "ok": true,
+    "peer_bps": -110,
+    "quarter": 1,
+    "size": false
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 16:40:46",
+   "from": "0xFF585bD661B4771C6588bBF15737c0e3d8655c51",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    0
+   ],
+   "value": "0",
+   "tx": "0x757b5b83aaa99a13f03454b774616ea8a2c4a0b8599ab71651eb800f43bded49",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "-1.70%",
+    "deal": 0,
+    "excess": false,
+    "kind": "RESULTS",
+    "n0": 410,
+    "n1": 403,
+    "ok": true,
+    "peer_bps": -120,
+    "quarter": 0,
+    "size": false
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 16:43:41",
+   "from": "0xFF585bD661B4771C6588bBF15737c0e3d8655c51",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    1
+   ],
+   "value": "0",
+   "tx": "0x00b2e46ca57b4c1bc87732976c97999437d4f62a3648fe350f0243759803f194",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "3.20%",
+    "deal": 0,
+    "excess": false,
+    "kind": "RESULTS",
+    "n0": 406,
+    "n1": 419,
+    "ok": true,
+    "peer_bps": 80,
+    "quarter": 1,
+    "size": false
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 16:53:13",
+   "from": "0xc65408b0352c753a13f76186e31844eFe38D29d4",
+   "role": "keeper",
+   "fn": "close",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xdb6997b60ae5f95a703bbe836c6f60d9f1f48a52431ef380e8f7f2186698435d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "how": "closing date",
+    "ok": true,
+    "price_to": "seller",
+    "shares_to": "buyer",
+    "state": "CLOSED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true,
+   "expect": "CLOSED"
+  },
+  {
+   "story": "v3",
+   "deal": 0,
+   "desk": "desk3",
+   "at": "2026-12-11 16:53:22",
+   "from": "0xA570671CF35b236eCb338061F981a38a1C493298",
+   "role": "seller",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xe2648cc546bcb9743d4d60db35bbd60f8198bfbab73d09cd8a70caa57f987dde",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "10500000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 17:05:13",
+   "from": "0xB5610efB38F1A9d1cc473d383ae62d36e99eD661",
+   "role": "keeper",
+   "fn": "close",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xe04bb8eafb4e26b11d1d4762b082ee7f9caab591bfabceb0ba4bcbe2fc480d64",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "how": "closing date",
+    "ok": true,
+    "price_to": "seller",
+    "shares_to": "buyer",
+    "state": "CLOSED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "accepted": true,
+   "expect": "CLOSED"
+  },
+  {
+   "story": "v2",
+   "deal": 0,
+   "desk": "desk2",
+   "at": "2026-12-11 17:05:22",
+   "from": "0x392487152940991610B012a359152084Aaad2772",
+   "role": "seller",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x776e3ed476d88f986ac34b0fa2aa5143b6f816d8a9a51ae48d4f232a3ecc724e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "10500000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 17:07:41",
+   "from": "0xEF9Bf5BD163Ea8DbBA9d87913366700a9fA76923",
+   "role": "reader",
+   "fn": "read",
+   "args": [
+    0,
+    1
+   ],
+   "value": "0",
+   "tx": "0xb2b7d40c240312a314429facc2d47149627064cd7b857943dd5240aaf5b52ba0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "change": "-6.09%",
+    "deal": 0,
+    "excess": false,
+    "kind": "RESULTS",
+    "n0": 853,
+    "n1": 801,
+    "ok": true,
+    "peer_bps": -300,
+    "quarter": 1,
+    "size": false
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "accepted": true
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 17:29:12",
+   "from": "0xBb73676CfdAC4F3869E4297b49B08f81738a43A2",
+   "role": "keeper",
+   "fn": "close",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xcd94733ca433fc07e7f30b91fadebdc96152be6d0077eaaccc4d2fe86c1c41c8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 0,
+    "how": "closing date",
+    "ok": true,
+    "price_to": "seller",
+    "shares_to": "buyer",
+    "state": "CLOSED"
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "accepted": true,
+   "expect": "CLOSED"
+  },
+  {
+   "story": "v5",
+   "deal": 0,
+   "desk": "desk5",
+   "at": "2026-12-11 17:29:21",
+   "from": "0xe59c64F0398DF0de2F72AfF7C887bf337A15CDde",
+   "role": "seller",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xbce9d5a59a8e942e8bd6394ec477b1d171457eaf54ae027efc1ed0a57729d08a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "10500000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "result_name": "MAJORITY_AGREE",
+   "decision": "ACCEPTED",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "accepted": true
+  }
+ ],
+ "started": "2026-12-11 15:56:43",
+ "code": "contracts/mac_desk_v2.py",
+ "version": 2,
+ "finished": "2026-12-11 17:29:31"
+}
