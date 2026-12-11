@@ -74,7 +74,7 @@ def total_line(tot, rec) -> str:
     n = tot["acc"] + tot["nd"]
     line = f"**Total: {tot['ok']} of {tot['acc']} accepted rulings as expected. "
     if tot["nd"]:
-        line += (f"{tot['nd']} of {n} runs were not decided by the network and are not counted ({kinds}); a leader's answer in a run the "
+        line += (f"{tot['nd']} of {n} runs {'was' if tot['nd'] == 1 else 'were'} not decided by the network and {'is' if tot['nd'] == 1 else 'are'} not counted ({kinds}); a leader's answer in a run the "
                  "validators did not accept is not a ruling.**")
     else:
         line += f"Every one of the {n} runs was decided by the network.**"
@@ -108,7 +108,7 @@ def head(rec, chk, cases_file) -> list:
 
 
 # Run 3's registration: the commit that holds the final contract and probe, and when it reached GitHub (filled in after the push).
-REG3 = {"commit": "", "pushed": ""}
+REG3 = {"commit": "c539866", "pushed": "17:47:59"}
 
 
 def main():

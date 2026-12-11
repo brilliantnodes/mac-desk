@@ -4,4 +4,4 @@ export const EXPLORER = "https://explorer-studio.genlayer.com";
 export const REPO = "https://github.com/brilliantnodes/mac-desk";
 export const BASE = "https://brilliantnodes.github.io/mac-desk";
 // Version 2 try desk (contracts/mac_desk_v2.py), deployed for visitors.
-export const TRY_V2_ADDRESS = "0x68f71B27E090FD40C1A8AD7cd229EC3d40bCfC1F";
+export const TRY_V2_ADDRESS = "0x1C807f76f2a47B89fA3663cE39B0AB79E4f94a49";

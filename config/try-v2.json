@@ -1,7 +1,7 @@
 {
- "address": "0x68f71B27E090FD40C1A8AD7cd229EC3d40bCfC1F",
- "tx": "0x76bd3f1666a3bbbdfac2c31e9bde9d0acaf818a0b9959c4ffd351d85c7dd70d4",
- "deployed": "2026-12-11 15:45:32",
+ "address": "0x1C807f76f2a47B89fA3663cE39B0AB79E4f94a49",
+ "tx": "0xd1701c0a26a23aa564ca93e8494ac99645678d4e8f9c277feb1df0efe9cb1f51",
+ "deployed": "2026-12-11 17:53:32",
  "code": "contracts/mac_desk_v2.py",
- "code_sha256": "c67a3943d8bd22bf7b93641dfec3e11f1dabaed6e9008694a5f4f5deedbf6a13"
+ "code_sha256": "40731fbefd5cb6362a6457ec0ba2918a12edf0fb7305d08013ee17e53b2718b6"
 }
