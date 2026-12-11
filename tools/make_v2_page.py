@@ -136,13 +136,13 @@ def main():
     rec_head = rec3
     older = ""
     if three:
-        older += (f"<p class=\"small\"><b>Run 2</b> ({e(rec2['started'][:10])}, the same case files, contract fixed after the first audit): {ok2} of "
+        older += (f"<p class=\"small\"><b>Run 2</b> ({e(rec2['started'][:10])}, new, tightened case files, contract fixed after the first audit): {ok2} of "
                   f"{acc2} accepted rulings as expected; " + (f"{s2['nd']} of {acc2 + s2['nd']} runs not decided ({s2['nd_text']})" if s2["nd"]
-                  else f"every one of the {acc2} runs decided") + ". A second independent audit then found a few more contract fixes (the consent "
+                  else f"every one of the {acc2} runs decided") + ". A second independent audit (like the first, by a separate Artificial Intelligence Agent that had not written the code; both audits' findings are in the tests) then found a few more contract fixes (the consent "
                   "record is now frozen when the claim is filed, the seller's request texts are fenced apart from the evidence, and a garbled "
                   "answer field is out of form); run 3 ran the same registered case files on the final contract.</p>")
-    nd_hero = f"{nd} of {acc + nd} runs were not decided ({nd_text})" if nd else f"every one of the {acc} runs was decided by the network"
-    nd_small = (f"{nd} of {acc + nd} runs were not decided ({nd_text}) and are not counted, even where the leader's answer was the expected one"
+    nd_hero = f"{nd} of {acc + nd} runs {'was' if nd == 1 else 'were'} not decided ({nd_text})" if nd else f"every one of the {acc} runs was decided by the network"
+    nd_small = (f"{nd} of {acc + nd} runs {'was' if nd == 1 else 'were'} not decided ({nd_text}) and {'is' if nd == 1 else 'are'} not counted, even where the leader's answer was the expected one"
                 if nd else f"every one of the {acc} runs reached a majority decision")
     lrows, lchk = live_rows(live)
     mut = (ROOT / "examples" / "mutation-result-v2.txt").read_text().strip().splitlines()[-1]

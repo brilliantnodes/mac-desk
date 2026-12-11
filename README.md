@@ -19,7 +19,8 @@ Fictional companies, regulator and index. Test GEN only. Not legal or investment
 On this branch, [`contracts/mac_desk_v2.py`](contracts/mac_desk_v2.py) adds three more ways out that real deals turned on: the **bring-down** of five listed seller representations (Akorn, Channel Medsystems), six listed **business-as-usual covenants** with the buyer's consents recorded on chain (AB Stable, Snow Phipps), and **expected harm**, an MAE that "would reasonably be expected" to last, on fewer quarters (IBP, Hexion). Version 1's contract is unchanged.
 
 - Design: [DESIGN-v2.md](DESIGN-v2.md). Results page: https://brilliantnodes.github.io/mac-desk/v2.html. Try page: https://brilliantnodes.github.io/mac-desk/try-v2.html
-- Real-case back-test on Studio's validators, two runs, every transaction linked: [eval/RESULTS.md](eval/RESULTS.md) (case files [eval/cases2.py](eval/cases2.py) and [eval/cases.py](eval/cases.py))
+- Real-case back-test on Studio's validators, three runs (run 3 on the final contract: 89 of 89 accepted rulings as expected, 1 of 90 runs timed out), every transaction linked: [eval/RESULTS.md](eval/RESULTS.md) (case files [eval/cases2.py](eval/cases2.py) and [eval/cases.py](eval/cases.py))
+- Six fictional live deals on the final contract, 6 of 6 as designed, 59 transactions checked on chain: [record](examples/live-studio-v2-m3.json), [check](examples/live-studio-v2-m3-check.json) (the same deals on the contract fixed after the first audit: [v2-m2](examples/live-studio-v2-m2-check.json))
 - Tests: `MD_CONTRACT=contracts/mac_desk_v2.py pytest tests/direct`; mutation check: `PYTHONPATH=. python tools/mutate_v2.py` ([result](examples/mutation-result-v2.txt))
 
 ## The problem

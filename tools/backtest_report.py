@@ -122,7 +122,8 @@ def main():
            "used the first case files; an independent audit found clues to the real cases in its renamed version, so run 2 (11 December) "
            "used tightened case files and the contract as fixed after that audit. A second independent audit then found a few more contract "
            "fixes, so run 3 (11 December) ran run 2's registered case files, unchanged, on the final contract. All three runs are reported "
-           "as they ran.", ""]
+           "as they ran. Each audit was done by a separate Artificial Intelligence Agent that had not written the code; their findings are "
+           "in the repository as tests (tests/direct/test_v2_audit1_port.py, tests/direct/test_v2_audit2.py).", ""]
     if r3:
         assert REG3["commit"], "fill in REG3 after pushing the final contract"
         t3, s3 = table(r3, k3, C2)
