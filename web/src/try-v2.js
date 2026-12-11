@@ -18,7 +18,8 @@ const PRICE = 2n * G, BOND = G / 5n, ABOND = (3n * G) / 10n;
 // and, with the forward-looking test, between two quarters: shorter ruling windows than version 1's try page keep the waits down.
 const WIN = { funding: 3, read: 10, claim: 10, response: 3, ruling: 8, appeal: 3, appeal_ruling: 8, termination: 4 };
 const RUN = WIN.response + WIN.ruling + WIN.appeal + WIN.appeal_ruling + 15;
-const BRING_DOWN = RUN, WAIVER = 3;
+// Consent answers get 9 minutes: all visitors share one desk, so a request may be accepted late (audit 11 Dec, M8).
+const BRING_DOWN = RUN, WAIVER = 9;
 const TRY = ["v1", "v2", "v3", "v4", "v5", "v6"];
 const CARVE = { GENERAL_ECONOMY: "EXCLUDED_UNLESS_DISPROPORTIONATE", INDUSTRY_WIDE: "EXCLUDED_UNLESS_DISPROPORTIONATE", LAW_OR_ACCOUNTING: "EXCLUDED_UNLESS_DISPROPORTIONATE", CALAMITY: "EXCLUDED_UNLESS_DISPROPORTIONATE", DEAL_ANNOUNCEMENT: "EXCLUDED" };
 
@@ -37,11 +38,16 @@ function plain(v) {
   return v;
 }
 let readQueue = Promise.resolve();
+let hourly = false; // set once Studio says the hourly allowance is used: no more automatic reads
 const read = (functionName, args = [], address = ADDRESS) => {
   const p = readQueue.then(async () => {
     for (let i = 0; ; i++) {
       try { return plain(await reader.readContract({ address, functionName, args })); }
-      catch (e) { if (i >= 4 || !/rate limit/i.test(String(e?.message || e))) throw e; await new Promise((r) => setTimeout(r, 1500 * (i + 1))); }
+      catch (e) {
+        const m = String(e?.message || e);
+        if (/hour/i.test(m) && /limit/i.test(m)) { hourly = true; throw new Error("Studio's hourly read allowance for this connection is used up; the page stops reading for now. Try again later."); }
+        if (i >= 2 || !/rate limit/i.test(m)) throw e; await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+      }
     }
   });
   readQueue = p.catch(() => {});
@@ -91,6 +97,7 @@ async function faucet(address) {
   if (j.error) throw new Error(j.error.message || "faucet error");
 }
 async function refreshBalances() {
+  if (hourly) return;
   for (const role of Object.keys(roles)) {
     const r = roles[role]; const box = $(`${role}-bal`);
     if (!r) { box.textContent = ""; continue; }
@@ -135,6 +142,14 @@ function leaderAnswer(tx) {
   } catch { return null; }
 }
 function votesOf(tx) { const v = tx?.consensus_data?.votes || {}; const vals = Object.values(v); const voted = vals.filter((x) => x !== "idle"); return { agree: voted.filter((x) => x === "agree").length, total: voted.length, idle: vals.length - voted.length }; }
+const quartersText = (qs) => (qs.length === 1 ? `quarter ${qs[0]}` : `quarters ${qs.join(" and ")}`);
+// The stored basis lists the answers that give the verdict (written by code; no model output is stored): one of them holds.
+function basisText(basis) {
+  if (!basis || !basis.length) return "";
+  if (basis.length === 1) return `Their agreement means: ${basis[0]}.`;
+  if (basis.every((x) => /^[A-Z_]+$/.test(x))) return `Their agreement means the cause is one of: ${basis.join(", ")}.`;
+  return `Their agreement means one of: ${basis.join("; ")}.`;
+}
 function describe(fn, a) {
   if (fn === "open_deal") return `Deal ${a.deal} opened. The buyer may fund until ${a.funding_until} UTC; closing from ${a.closing_from} UTC.`;
   if (fn === "fund") return `The price is in escrow. The deal is LIVE and closes from ${a.closing_from} UTC unless a claim succeeds.`;
@@ -142,10 +157,8 @@ function describe(fn, a) {
   if (fn === "claim_condition") return a.state === "OPEN" ? `${a.kind === "REPRESENTATION" ? "Bring-down" : "Business-as-usual"} claim admitted. The seller may answer until ${a.answer_until} UTC; rule until ${a.rule_until} UTC.` : "Claim recorded.";
   if (fn === "request_waiver") return `Consent request ${a.request} recorded. The buyer may answer until ${a.answer_until} UTC; ${a.note}.`;
   if (fn === "grant_waiver" || fn === "refuse_waiver") return `Request ${a.request}: ${a.state}. The validators will see this answer next to the evidence if the buyer claims a breach.`;
-  if ((fn === "rule" || fn === "rule_appeal") && a.verdict && /BREACH/.test(a.verdict)) return `The validators ruled ${a.verdict}: ${a.basis.join("; ")}.${a.appeal_until ? ` One appeal is possible until ${a.appeal_until} UTC.` : ""}`;
-  if (fn === "rule" && a.verdict && a.basis && a.basis.some((x) => /^outlook/.test(x))) return `The validators ruled ${a.verdict}. Their agreement establishes: ${a.basis.join("; ")}.${a.appeal_until ? ` One appeal is possible until ${a.appeal_until} UTC.` : ""}`;
-  if (fn === "claim") return a.state === "REFUSED" ? `Refused by code (${a.refusal}): ${a.why}. The bond is credited back.` : `Claim admitted on quarters ${a.quarters.join(" and ")}. The seller may answer until ${a.answer_until} UTC; rule until ${a.rule_until} UTC.`;
-  if (fn === "rule" || fn === "rule_appeal") return a.verdict ? `The validators ruled ${a.verdict}. Their agreement means the cause is one of: ${a.basis.join(", ")}.${a.appeal_until ? ` One appeal is possible until ${a.appeal_until} UTC.` : ""}` : `No ruling (${a.reason}): nothing is bound. Rule again while the window is open.`;
+  if (fn === "claim") return a.state === "REFUSED" ? `Refused by code (${a.refusal}): ${a.why}. The bond is credited back.` : `Claim admitted on ${quartersText(a.quarters)}. The seller may answer until ${a.answer_until} UTC; rule until ${a.rule_until} UTC.`;
+  if (fn === "rule" || fn === "rule_appeal") return a.verdict ? `The validators ruled ${a.verdict}. ${basisText(a.basis)}${a.appeal_until ? ` One appeal is possible until ${a.appeal_until} UTC.` : ""}` : `No ruling (${a.reason}): nothing is bound. Rule again while the window is open.`;
   if (fn === "appeal") return `Appeal filed. Rule on it until ${a.rule_until} UTC.`;
   if (fn === "settle_claim") return `Settled: ${a.final}. ${a.moves.map((m) => `${m.what} ${gen(m.wei)} to the ${m.to}`).join("; ")}.${a.terminate_until ? ` The buyer may terminate until ${a.terminate_until} UTC.` : ""}`;
   if (fn === "terminate") return `Terminated (${a.reason}): the price back to the buyer, the shares back to the seller.`;
@@ -186,7 +199,7 @@ async function send(who, functionName, args, value, what) {
   if (!fin.ok) { drawSteps(last, true); $("life-note").textContent = BAD[fin.st]; refreshAll(); return null; }
   const a = leaderAnswer(fin.tx);
   const v = votesOf(fin.tx);
-  if (v.total) $("life-votes").textContent = `Validator votes: ${v.agree} of the ${v.total} that voted agreed${v.idle ? ` (${v.idle} more not selected this round)` : ""}.`;
+  if (v.total) $("life-votes").textContent = `Validator votes: ${v.agree} of the ${v.total} that voted agreed${v.idle ? ` (${v.idle} more stopped once a majority was reached)` : ""}.`;
   if (a && a.reverted) { drawSteps("REVEALING", true); $("life-note").textContent = `The contract refused this step: ${a.reverted}`; }
   else if (a && a.ok === false) { drawSteps("REVEALING", true); $("life-note").textContent = `The contract refused this step and credited ${gen(a.refunded || "0")} straight back (withdraw it any time): ${a.error}`; }
   else $("life-note").textContent = a ? describe(functionName, a) : "Accepted by a majority of validators.";
@@ -203,7 +216,8 @@ function storyTerms(slug) {
   const s = STORIES.stories[slug];
   // The bring-down window (RUN minutes before closing) must open after funding: those deals publish their quarters later.
   // With the forward-looking test a claim may end with quarter 0, so quarter 1 comes RUN minutes after it.
-  const lead = s.kind === "REPRESENTATION" ? WIN.funding + RUN - (1 + WIN.read + WIN.claim) + 1 : 6; // closing = q0 + 1 + read + claim
+  // 4 more minutes for a slow send or a slow browser clock (audit 11 Dec, M8).
+  const lead = s.kind === "REPRESENTATION" ? WIN.funding + RUN - (1 + WIN.read + WIN.claim) + 1 + 4 : 6; // closing = q0 + 1 + read + claim
   const gap = s.kind === "EXPECTED" ? RUN : 1;
   const q0 = Math.ceil(nowS() / 60) * 60 + lead * 60;
   const t = {
@@ -276,6 +290,8 @@ function drawDeal(d, terms) {
   const doit = (label, cls, who, fn, args, value, what) => acts.append(btn(label, cls, () => { if (!who) return acctError("Create the accounts first."); send(who, fn, args, value || 0n, what); }));
   const open = d.claims.find((c) => ["OPEN", "RULED", "APPEALED"].includes(c.state));
   const running = d.term_until && now < d.term_until;
+  // get_deal's "waived" uses the clock of the last write: a lapsed right of these kinds is a waiver from the moment it lapses.
+  const waived = d.waived || (["MAE", "REPRESENTATION", "COVENANT"].includes(d.term_reason) && d.term_until > 0 && now >= d.term_until);
   if (d.state === "FUNDING") {
     if (now < d.funding_until) doit("Fund the price (buyer)", "go", B, "fund", [d.id], PRICE, `The buyer funds deal ${d.id}`);
     else doit("Void (never funded)", "secondary", anyone, "void", [d.id], 0n, `Void deal ${d.id}`);
@@ -285,9 +301,9 @@ function drawDeal(d, terms) {
       const r = d.readings[String(q.k)]; const pub = parseUTC(q.publish_at), ru = parseUTC(q.read_until);
       if ((!r || r.kind !== "RESULTS") && now >= pub && now < ru) doit(`Read quarter ${q.k}`, "", anyone, "read", [d.id, q.k], 0n, `Read quarter ${q.k}: the validators render the results page and the peer page`);
       if ((!r || r.kind !== "RESULTS") && now < pub) acts.append(el("span", "small", `Quarter ${q.k} is published ${rel(pub)}. `));
-      if ((!r || r.kind !== "RESULTS") && now >= ru && now < parseUTC(d.report_until[q.k]) && !running && !d.waived && !open && !(d.missing || []).includes(q.k) && !(r && r.target_seen)) doit(`Report quarter ${q.k} missing`, "warn", anyone, "report_missing", [d.id, q.k], 0n, `Report quarter ${q.k}'s results missing`);
+      if ((!r || r.kind !== "RESULTS") && now >= ru && now < parseUTC(d.report_until[q.k]) && !running && !waived && !open && (kind === "MAE" || kind === "EXPECTED") && !(d.missing || []).includes(q.k) && !(r && r.target_seen)) doit(`Report quarter ${q.k} missing`, "warn", anyone, "report_missing", [d.id, q.k], 0n, `Report quarter ${q.k}'s results missing`);
     }
-    const free = !open && !running && !d.waived && now < closeAt;
+    const free = !open && !running && !waived && now < closeAt;
     const decided = (k) => d.claims.some((c) => c.kind === k && c.state === "SETTLED" && c.final !== "NO_RULING");
     if (kind === "REPRESENTATION" && free && !decided("REPRESENTATION") && s) {
       const from = closeAt - terms.windows.bring_down * 60;
@@ -301,7 +317,9 @@ function drawDeal(d, terms) {
         doit(`Refuse request ${w.i} (buyer)`, "warn", B, "refuse_waiver", [d.id, w.i], 0n, `The buyer refuses request ${w.i}`);
         acts.append(el("span", "small", `Silence ${rel(w.until)} counts as consent. `));
       }
-      if (free && !decided("COVENANT")) doit("Claim a business-as-usual breach (buyer, bond 0.2)", "warn", B, "claim_condition", [d.id, "COVENANT", s.claim, JSON.stringify(s.filings)], BOND, "The buyer claims the company was not run as usual");
+      const pending = waivers.some((w) => w.state === "PENDING" && now < w.until);
+      if (free && !decided("COVENANT") && pending) acts.append(el("span", "small", "Answer the request before claiming: a claim's record holds only requests made before it, and a pending request is not a consent. "));
+      if (free && !decided("COVENANT") && !pending) doit("Claim a business-as-usual breach (buyer, bond 0.2)", "warn", B, "claim_condition", [d.id, "COVENANT", s.claim, JSON.stringify(s.filings)], BOND, "The buyer claims the company was not run as usual");
     }
     if (kind === "EXPECTED" && s && free) {
       const r0 = d.readings["0"]; const cu0 = parseUTC(d.schedule[0].claim_until);
@@ -334,14 +352,14 @@ function drawDeal(d, terms) {
     }
     if (running) { doit(`Terminate (buyer) · ${d.term_reason}`, "warn", B, "terminate", [d.id], 0n, "The buyer terminates"); acts.append(el("span", "small", `Termination right until ${rel(d.term_until)}; letting it pass is a waiver and the deal can close at once. `)); }
     const unreadOpen = d.schedule.some((q) => { const r = d.readings[String(q.k)]; return (!r || r.kind !== "RESULTS") && !(d.missing || []).includes(q.k) && now < parseUTC(d.report_until[q.k]); });
-    if (!open && !running && (d.waived || (now >= closeAt && !unreadOpen))) doit("Close the deal", "go", anyone, "close", [d.id], 0n, "Close: price to the seller, shares to the buyer");
+    if (!open && !running && (waived || (now >= closeAt && !unreadOpen))) doit("Close the deal", "go", anyone, "close", [d.id], 0n, "Close: price to the seller, shares to the buyer");
     else if (!open && !running) acts.append(el("span", "small", `The deal closes from ${d.closing_from.slice(11)} UTC (${rel(closeAt)})${unreadOpen ? ", once every quarter is read or its window has passed" : ""}. `));
   }
   if (["CLOSED", "TERMINATED", "VOID"].includes(d.state)) acts.append(el("span", "small", `Ended ${hhmm(d.ended_at)}: ${d.ended_how}. Withdraw what was credited from the accounts card.`));
   box.append(acts);
   for (const c of d.claims) {
     const cb = el("div", "claimbox"); const head = el("div");
-    const what = { REPRESENTATION: "bring-down", COVENANT: "business as usual", EXPECTED: `expected harm on quarter ${(c.quarters || []).join(", ")}`, MAE: `MAE on quarters ${(c.quarters || []).join(" and ")}` }[c.kind || "MAE"];
+    const what = { REPRESENTATION: "bring-down", COVENANT: "business as usual", EXPECTED: `expected harm on ${quartersText(c.quarters || [])}`, MAE: `MAE on ${quartersText(c.quarters || [])}` }[c.kind || "MAE"];
     head.append(el("b", null, `Claim ${c.j} · ${what} · ${c.state}`));
     if (c.state === "REFUSED") head.append(el("span", null, ` · ${c.refusal}: ${c.why}`));
     if (c.ruling) { head.append(el("span", null, " · first ruling ")); head.append(verdictPill(c.ruling.verdict)); }
@@ -350,7 +368,7 @@ function drawDeal(d, terms) {
     cb.append(head);
     if (c.statement) cb.append(el("div", "small", `Buyer: "${c.statement}"`));
     if (c.answer) cb.append(el("div", "small", `Seller: "${c.answer}"`));
-    if (c.basis && c.basis.length) cb.append(el("div", "small", `What the validators' agreement establishes: ${c.basis.join("; ")}.`));
+    if (c.basis && c.basis.length) cb.append(el("div", "small", basisText(c.basis)));
     if (c.moves) cb.append(el("div", "small", `Bonds: ${c.moves.map((m) => `${m.what} ${gen(m.wei)} to the ${m.to}`).join("; ")}.`));
     if (c.attempts && c.attempts.some((x) => x.kind === "NONE")) cb.append(el("div", "small", `Rulings with no answer: ${c.attempts.filter((x) => x.kind === "NONE").map((x) => x.reason).join(", ")}.`));
     box.append(cb);
@@ -360,21 +378,31 @@ function drawDeal(d, terms) {
 }
 
 let gen0 = 0;
+const termsCache = new Map(), endedCache = new Map(); // terms never change; an ended deal never changes either
+async function dealAndTerms(i) {
+  if (endedCache.has(i)) return endedCache.get(i);
+  const t = termsCache.has(i) ? termsCache.get(i) : await read("get_terms", [i]);
+  termsCache.set(i, t);
+  const d = await read("get_deal", [i]);
+  if (["CLOSED", "TERMINATED", "VOID"].includes(d.state)) endedCache.set(i, [d, t]);
+  return [d, t];
+}
 async function loadDeals() {
   const box = $("deals"); const ids = myDeals(); const g = ++gen0;
   if (!ADDRESS) { box.replaceChildren(el("p", "small", "The version 2 try desk is being deployed; this page will point to it shortly.")); return; }
   if (!ids.length) { box.replaceChildren(el("p", "small", "Open a deal to see it here.")); return; }
   const frag = document.createDocumentFragment();
   for (const i of ids.slice().reverse().slice(0, 4)) {
-    try { const [d, t] = await Promise.all([read("get_deal", [i]), read("get_terms", [i])]); frag.append(drawDeal(d, t)); } catch (e) { frag.append(el("p", "small", `Deal ${i}: ${short(e)}`)); }
+    try { const [d, t] = await dealAndTerms(i); frag.append(drawDeal(d, t)); } catch (e) { frag.append(el("p", "small", `Deal ${i}: ${short(e)}`)); }
   }
   if (g === gen0) box.replaceChildren(frag);
 }
 async function refreshAll() { await loadDeals(); refreshBalances(); }
-$("btn-refresh").addEventListener("click", refreshAll);
+$("btn-refresh").addEventListener("click", () => { hourly = false; refreshAll(); });
 
 if (ADDRESS) $("desk-line").replaceChildren(el("span", null, "Version 2 try desk: "), link(`${EXPLORER}/address/${ADDRESS}`, ADDRESS));
 for (const role of Object.keys(roles)) if (store.get(`macdesk.temp.${role}`)) tempAccount(role);
 refreshAll();
-// Studio allows each visitor a limited number of reads an hour: refresh every 45 s, and only while the page is in view.
-setInterval(() => { if (!busy && !document.hidden) refreshAll(); }, 45000);
+// Studio allows each visitor a limited number of reads an hour (audit 11 Dec, M7): the timer reads only the deals still running, every
+// 90 s and only while the page is in view; the accounts' credits are read after each transaction and on Refresh.
+setInterval(() => { if (!busy && !document.hidden && !hourly && myDeals().some((i) => !endedCache.has(i))) loadDeals(); }, 90000);

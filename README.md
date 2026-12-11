@@ -14,6 +14,14 @@ Then money follows the verdict. On MAE, the buyer may terminate and gets its pri
 
 Fictional companies, regulator and index. Test GEN only. Not legal or investment advice.
 
+## Version 2: more than the MAE
+
+On this branch, [`contracts/mac_desk_v2.py`](contracts/mac_desk_v2.py) adds three more ways out that real deals turned on: the **bring-down** of five listed seller representations (Akorn, Channel Medsystems), six listed **business-as-usual covenants** with the buyer's consents recorded on chain (AB Stable, Snow Phipps), and **expected harm**, an MAE that "would reasonably be expected" to last, on fewer quarters (IBP, Hexion). Version 1's contract is unchanged.
+
+- Design: [DESIGN-v2.md](DESIGN-v2.md). Results page: https://brilliantnodes.github.io/mac-desk/v2.html. Try page: https://brilliantnodes.github.io/mac-desk/try-v2.html
+- Real-case back-test on Studio's validators, two runs, every transaction linked: [eval/RESULTS.md](eval/RESULTS.md) (case files [eval/cases2.py](eval/cases2.py) and [eval/cases.py](eval/cases.py))
+- Tests: `MD_CONTRACT=contracts/mac_desk_v2.py pytest tests/direct`; mutation check: `PYTHONPATH=. python tools/mutate_v2.py` ([result](examples/mutation-result-v2.txt))
+
 ## The problem
 
 Global M&A deal value was about $4.5 trillion in 2025 (LSEG data, as reported by the Financial Times). Most of those deals have weeks or months between signing and closing, and nearly every US public-company deal carries an MAE condition. Delaware courts read it narrowly:

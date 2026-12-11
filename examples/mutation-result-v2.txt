@@ -96,43 +96,71 @@ caught    92 repeated filings allowed
 caught    93 more than three filings
 caught    94 filings about another company read
 caught    95 dark filings read
-caught    96 seller's filings dropped
-caught    97 filings not fenced safely
-caught    98 consent texts outside the evidence cap
-caught    99 material standard ignored
-caught   100 remediable breach counts
-caught   101 carve-outs ignored for representations
-caught   102 unknown cause helps the buyer
-caught   103 out-of-form status tolerated
-caught   104 covenants outside the deal counted
-caught   105 covenant answer not a list tolerated
-caught   106 pending requests shown as consents
-caught   107 unanswered requests not deemed
-caught   108 late consent answers accepted
-caught   109 anyone may answer a request
-caught   110 unlimited requests
-caught   111 expected harm without the forward-looking term
-caught   112 expected harm on a short quarter
-caught   113 expected harm on an unfinalized quarter
-caught   114 no wait for an earlier quarter's mark
-caught   115 min_quarters_expected ignored
-caught   116 outlook ignored
-caught   117 missing outlook tolerated
-caught   118 expected claims do not use up their quarter
-caught   119 MAE claims with filings judged without them
-caught   120 a breach does not open the termination right
-caught   121 a lapsed breach right is not a waiver
-caught   122 bond to the seller on NO_BREACH lost
-caught   123 v1 equivalent: a lapsed missing-results right waives claims
-caught   124 v1 equivalent: the ruling reads only the last quarter
-caught   125 expected-harm ruling reads only the last quarter
-caught   126 v1 equivalent: winner may appeal
-caught   127 v1 equivalent: claim bond to the seller on UNCLEAR
-caught   128 v1 equivalent: a decided claim opens no termination window
-caught   129 appeal loser wrong on BREACH
+caught    96 too-long filings read
+caught    97 no budget for named filings
+caught    98 one shared budget for both parties' filings
+caught    99 filings not labelled with the party that named them
+caught   100 seller's filings dropped
+caught   101 filings not fenced safely (MAE claims)
+caught   102 filings not fenced safely (condition claims)
+caught   103 filings on a deal with version 1 terms (claim)
+caught   104 filings on a deal with version 1 terms (answer)
+caught   105 net earnings is not a version 2 term
+caught   106 a loss a year ago reads as a missing filing on version 2 deals
+caught   107 seller may answer twice
+caught   108 material standard ignored
+caught   109 remediable breach counts
+caught   110 carve-outs ignored for representations
+caught   111 unknown cause helps the buyer
+caught   112 promises outside the deal tolerated
+caught   113 a promise answered twice tolerated
+caught   114 out-of-form status tolerated
+caught   115 missing effect read as LASTING
+caught   116 missing cause read as COMPANY_SPECIFIC
+caught   117 the bring-down asks about signing
+caught   118 covenants outside the deal counted
+caught   119 unknown covenant names tolerated
+caught   120 covenant answer not a list tolerated
+caught   121 a verdict of another claim kind accepted
+caught   122 covenant exception dropped from the prompt
+caught   123 signing date dropped from the prompt
+caught   124 distribution cap not written out
+caught   125 consent texts not fenced
+caught   126 record words allowed in a request
+caught   127 party texts keep look-alikes of '='
+caught   128 requests made after the claim counted
+caught   129 pending requests shown as consents
+caught   130 unanswered requests not deemed
+caught   131 refusals shown as consents
+caught   132 refused requests hidden from the ruling
+caught   133 late consent answers accepted
+caught   134 anyone may answer a request
+caught   135 consent requests after the deal ended
+caught   136 unlimited requests
+caught   137 terms cap back to 5000
+caught   138 expected harm without the forward-looking term
+caught   139 expected harm on a short quarter
+caught   140 expected harm on an unfinalized quarter
+caught   141 no wait for an earlier quarter's mark
+caught   142 min_quarters_expected ignored
+caught   143 expected harm on an early quarter
+caught   144 outlook ignored
+caught   145 missing outlook tolerated
+caught   146 expected claims do not use up their quarter
+caught   147 MAE claims with filings judged without them
+caught   148 a breach does not open the termination right
+caught   149 a lapsed breach right is not a waiver
+caught   150 bond to the seller on NO_BREACH lost
+caught   151 v1 equivalent: a lapsed missing-results right waives claims
+caught   152 v1 equivalent: the ruling reads only the last quarter
+caught   153 expected-harm ruling reads only the last quarter
+caught   154 v1 equivalent: winner may appeal
+caught   155 v1 equivalent: claim bond to the seller on UNCLEAR
+caught   156 v1 equivalent: a decided claim opens no termination window
+caught   157 appeal loser wrong on BREACH
 skipped 35 v1: a lapsed missing-results right waives claims (rewritten in version 2; see its v1 equivalent)
 skipped 52 v1: the appeal reads only the last quarter (rewritten in version 2; see its v1 equivalent)
 skipped 59 v1: winner may appeal (rewritten in version 2; see its v1 equivalent)
 skipped 62 v1: claim bond to the seller on UNCLEAR (rewritten in version 2; see its v1 equivalent)
 skipped 65 v1: MAE opens no termination window (rewritten in version 2; see its v1 equivalent)
-132 of 132 mutants caught
+160 of 160 mutants caught

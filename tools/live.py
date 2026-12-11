@@ -157,6 +157,8 @@ class Deal:
                  "args": fargs, "value": str(value), "tx": tx, **{k: v for k, v in r.items() if k != "votes"}}
         if r.get("votes"):
             entry["votes"] = r["votes"]
+        if "decision" in r:  # the consensus outcome (FINALIZED alone is not acceptance); tools/verify_v2.py re-reads it from the chain
+            entry["accepted"] = r.get("status") in TAKEN and (r.get("decision") == "ACCEPTED" or r.get("result_name") == "MAJORITY_AGREE")
         if expect is not None:
             entry["expect"] = expect
         with LOCK:

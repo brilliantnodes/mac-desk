@@ -80,12 +80,17 @@ class Deal(L.Deal):
         return t
 
     def read_as(self, t, k):
+        """Read quarter k until a reading is accepted or its window ends; never once the deal has ended (audit 11 Dec, L8:
+        run 1 sent 31 reads that the contract refused because the deal was already terminated)."""
         until(L.parse(t["quarters"][k]["publish_at"]) + 5)
         end = L.parse(t["quarters"][k]["publish_at"]) + WIN["read"] * 60
-        while time.time() < end - 30:
-            out, _r = self.step("reader", "read", [self.i, k])
+        while time.time() < end - 30 and not getattr(self, "ended", False):
+            out, r = self.step("reader", "read", [self.i, k])
             if out.get("kind") == "RESULTS":
                 return out
+            if "the deal is" in json.dumps(r.get("result"), default=str):
+                self.ended = True
+                return None
             time.sleep(20)
         return None
 
@@ -109,12 +114,14 @@ class Deal(L.Deal):
     def finish(self, final):
         if final in ("BREACH", "MAE"):
             self.step("buyer", "terminate", [self.i], expect="TERMINATED")
+            self.ended = True
         else:
             d = self.get()
             until(L.parse(d["closing_from"]) + 5)
             for _ in range(20):
                 out, r = self.step("keeper", "close", [self.i], expect="CLOSED")
                 if out.get("state") == "CLOSED":
+                    self.ended = True
                     break
                 time.sleep(30)
         self.withdraw_all()

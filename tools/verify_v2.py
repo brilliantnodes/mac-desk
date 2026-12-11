@@ -6,6 +6,7 @@ contracts/probe_v2.py; every ruling must be on chain as recorded).
 
     /tmp/venv-live/bin/python tools/verify_v2.py examples/live-studio-v2-m1.json [--code-rev <commit>]
     /tmp/venv-live/bin/python tools/verify_v2.py examples/backtest-studio.json [--code-rev <commit>]
+    /tmp/venv-live/bin/python tools/verify_v2.py examples/backtest-studio-run2.json [--code-rev <commit>]
 
 For every recorded transaction: re-read it from the chain; its status must be
 ACCEPTED or FINALIZED and its execution result must equal the record; for
@@ -112,7 +113,7 @@ def backtest(path, rec, c, rpc):
             codes[r["probe"]] = base64.b64decode(rpc("gen_getContractCode", [r["probe"]])) == local
         res = plain(decoded(lr))
         acc = accepted(t)
-        if r["status"] in ("ACCEPTED", "FINALIZED"):  # accepted when recorded: the chain must show a majority decision and the recorded result
+        if r.get("accepted", r["status"] in ("ACCEPTED", "FINALIZED")):  # accepted when recorded: the chain must show a majority decision and the result
             m = acc and res == r["result"]
         else:  # not decided when recorded: a timeout can still be decided later by the network; the chain's own outcome stands
             m = True
