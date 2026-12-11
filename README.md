@@ -14,7 +14,7 @@ Then money follows the verdict. On MAE, the buyer may terminate and gets its pri
 
 Fictional companies, regulator and index. Test GEN only. Not legal or investment advice.
 
-## Version 2: more than the MAE
+## Version 2: more than the Material Adverse Effect
 
 On this branch, [`contracts/mac_desk_v2.py`](contracts/mac_desk_v2.py) adds three more ways out that real deals turned on: the **bring-down** of five listed seller representations (Akorn, Channel Medsystems), six listed **business-as-usual covenants** with the buyer's consents recorded on chain (AB Stable, Snow Phipps), and **expected harm**, an MAE that "would reasonably be expected" to last, on fewer quarters (IBP, Hexion). Version 1's contract is unchanged.
 

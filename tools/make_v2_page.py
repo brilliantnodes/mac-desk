@@ -148,7 +148,7 @@ def main():
     mut = (ROOT / "examples" / "mutation-result-v2.txt").read_text().strip().splitlines()[-1]
     body = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAC Desk v2 · more than the MAE, back-tested on five court cases</title>
+<title>MAC Desk v2 · more than the Material Adverse Effect, back-tested on five court cases</title>
 <meta name="description" content="MAC Desk v2 on GenLayer: bring-down of representations, business-as-usual covenants with on-chain consent, and forward-looking MAE claims, back-tested on five cases decided by the Delaware Court of Chancery, on Studio's validators.">
 <link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./assets/main-C50k7qNZ.css"><style>{CSS}</style></head>
 <body>
@@ -156,7 +156,7 @@ def main():
 <nav><a href="#new">What is new</a><a href="#cases">Real cases</a><a href="#live">Live deals</a><a href="./try-v2.html">Try it</a><a href="#check">Check it</a><a href="{REPO}/tree/{BRANCH}">Code</a></nav></div></header>
 <section class="hero"><div class="wrap">
 <p class="kicker">MAC Desk v2 · Intelligent Contract on GenLayer · Brilliant Nodes</p>
-<h1>More than the MAE: <em>broken promises, business as usual, expected harm</em></h1>
+<h1>More than the Material Adverse Effect: <em>broken promises, business as usual, expected harm</em></h1>
 <p class="lead">Buyers rarely walk away on a material adverse effect alone. In AB Stable the court found no MAE, yet the buyer could walk because the seller had stopped running its hotels as usual. In Akorn the seller's promises about regulatory compliance had become untrue by closing. MAC Desk v2 lets the escrow rule on those conditions too: the bring-down of five listed representations, six listed business-as-usual covenants, and expected harm. We tested it on the facts of five cases decided by the Delaware Court of Chancery.</p>
 <div class="cta"><a class="btn" href="./try-v2.html">Try v2 on GenLayer Studio</a><a class="btn ghost" href="#cases">See the real cases</a></div>
 <div class="facts-row">

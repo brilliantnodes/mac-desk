@@ -1,4 +1,4 @@
-# MAC Desk v2: more than the MAE
+# MAC Desk v2: more than the Material Adverse Effect
 
 Brilliant Nodes · design note for version 2, revised after the independent design review (10 December 2026) and two independent audits (11 December 2026) · GenLayer Intelligent Contract (Python, GenVM)
 
@@ -92,7 +92,7 @@ Code: no promise UNTRUE → `NO_BREACH`. Standard `MATERIAL`: any UNTRUE → `BR
 - `grant_waiver(deal, request)` or `refuse_waiver(deal, request)`: buyer only, within the `waiver` window (set in the terms, at least 3 minutes). Silence until the window ends counts as consent (a buyer may not withhold consent by not answering).
 - The record a covenant ruling sees is written by code, as it stood when the claim was filed, for the first ruling and the appeal alike: only requests made before the claim, oldest first, each with the time it was made and its state then: GRANTED or REFUSED with the time of the answer if the answer came before the claim, DEEMED if the request's window had ended unanswered before the claim, PENDING (not a consent) otherwise. An answer given or a window ending after the claim does not change that claim's record, so who asks for the ruling, and when, cannot change it, and a consent cannot be collected after the claim. Each description is fenced apart from the evidence, so a text that looks like a record line is not one.
 
-## 5. Expected-harm MAE claims
+## 5. Expected-harm Material Adverse Effect claims
 
 With `forward_looking`, `claim(deal, k, statement)` works as in v1, with one more admission path. Order of checks (all by code):
 1. If the full-duration test of v1 admits the claim, it is a full-duration claim, ruled as in v1 (with the version 2 prompt only if the parties name filings).
