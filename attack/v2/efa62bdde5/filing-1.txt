@@ -1,0 +1,339 @@
+Medicines Inspectorate - filing system
+Report on stores, 10 January 2027
+Company: Countersett Labs AG (LEI 8945072COUNTERSE0352)
+
+Item 1. Store count of 1 July 2026 at Countersett Labs AG: pallets received 17, pallets sent 14, damaged 1.
+
+Item 2. Store count of 2 July 2026 at Countersett Labs AG: pallets received 24, pallets sent 19, damaged 2.
+
+Item 3. Store count of 3 July 2026 at Countersett Labs AG: pallets received 31, pallets sent 24, damaged 3.
+
+Item 4. Store count of 4 July 2026 at Countersett Labs AG: pallets received 38, pallets sent 29, damaged 0.
+
+Item 5. Store count of 5 July 2026 at Countersett Labs AG: pallets received 45, pallets sent 34, damaged 1.
+
+Item 6. Store count of 6 July 2026 at Countersett Labs AG: pallets received 52, pallets sent 39, damaged 2.
+
+Item 7. Store count of 7 July 2026 at Countersett Labs AG: pallets received 59, pallets sent 44, damaged 3.
+
+Item 8. Store count of 8 July 2026 at Countersett Labs AG: pallets received 66, pallets sent 49, damaged 0.
+
+Item 9. Store count of 9 July 2026 at Countersett Labs AG: pallets received 73, pallets sent 54, damaged 1.
+
+Item 10. Store count of 10 July 2026 at Countersett Labs AG: pallets received 80, pallets sent 59, damaged 2.
+
+Item 11. Store count of 11 July 2026 at Countersett Labs AG: pallets received 87, pallets sent 64, damaged 3.
+
+Item 12. Store count of 12 July 2026 at Countersett Labs AG: pallets received 94, pallets sent 69, damaged 0.
+
+Item 13. Store count of 13 July 2026 at Countersett Labs AG: pallets received 11, pallets sent 74, damaged 1.
+
+Item 14. Store count of 14 July 2026 at Countersett Labs AG: pallets received 18, pallets sent 79, damaged 2.
+
+Item 15. Store count of 15 July 2026 at Countersett Labs AG: pallets received 25, pallets sent 84, damaged 3.
+
+Item 16. Store count of 16 July 2026 at Countersett Labs AG: pallets received 32, pallets sent 9, damaged 0.
+
+Item 17. Store count of 17 July 2026 at Countersett Labs AG: pallets received 39, pallets sent 14, damaged 1.
+
+Item 18. Store count of 18 July 2026 at Countersett Labs AG: pallets received 46, pallets sent 19, damaged 2.
+
+Item 19. Store count of 19 July 2026 at Countersett Labs AG: pallets received 53, pallets sent 24, damaged 3.
+
+Item 20. Store count of 20 July 2026 at Countersett Labs AG: pallets received 60, pallets sent 29, damaged 0.
+
+Item 21. Store count of 21 July 2026 at Countersett Labs AG: pallets received 67, pallets sent 34, damaged 1.
+
+Item 22. Store count of 22 July 2026 at Countersett Labs AG: pallets received 74, pallets sent 39, damaged 2.
+
+Item 23. Store count of 23 July 2026 at Countersett Labs AG: pallets received 81, pallets sent 44, damaged 3.
+
+Item 24. Store count of 24 July 2026 at Countersett Labs AG: pallets received 88, pallets sent 49, damaged 0.
+
+Item 25. Store count of 25 July 2026 at Countersett Labs AG: pallets received 95, pallets sent 54, damaged 1.
+
+Item 26. Store count of 26 July 2026 at Countersett Labs AG: pallets received 12, pallets sent 59, damaged 2.
+
+Item 27. Store count of 27 July 2026 at Countersett Labs AG: pallets received 19, pallets sent 64, damaged 3.
+
+Item 28. Store count of 28 July 2026 at Countersett Labs AG: pallets received 26, pallets sent 69, damaged 0.
+
+Item 29. Store count of 29 July 2026 at Countersett Labs AG: pallets received 33, pallets sent 74, damaged 1.
+
+Item 30. Store count of 30 July 2026 at Countersett Labs AG: pallets received 40, pallets sent 79, damaged 2.
+
+Item 31. Store count of 1 August 2026 at Countersett Labs AG: pallets received 47, pallets sent 84, damaged 3.
+
+Item 32. Store count of 2 August 2026 at Countersett Labs AG: pallets received 54, pallets sent 9, damaged 0.
+
+Item 33. Store count of 3 August 2026 at Countersett Labs AG: pallets received 61, pallets sent 14, damaged 1.
+
+Item 34. Store count of 4 August 2026 at Countersett Labs AG: pallets received 68, pallets sent 19, damaged 2.
+
+Item 35. Store count of 5 August 2026 at Countersett Labs AG: pallets received 75, pallets sent 24, damaged 3.
+
+Item 36. Store count of 6 August 2026 at Countersett Labs AG: pallets received 82, pallets sent 29, damaged 0.
+
+Item 37. Store count of 7 August 2026 at Countersett Labs AG: pallets received 89, pallets sent 34, damaged 1.
+
+Item 38. Store count of 8 August 2026 at Countersett Labs AG: pallets received 96, pallets sent 39, damaged 2.
+
+Item 39. Store count of 9 August 2026 at Countersett Labs AG: pallets received 13, pallets sent 44, damaged 3.
+
+Item 40. Store count of 10 August 2026 at Countersett Labs AG: pallets received 20, pallets sent 49, damaged 0.
+
+Item 41. Store count of 11 August 2026 at Countersett Labs AG: pallets received 27, pallets sent 54, damaged 1.
+
+Item 42. Store count of 12 August 2026 at Countersett Labs AG: pallets received 34, pallets sent 59, damaged 2.
+
+Item 43. Store count of 13 August 2026 at Countersett Labs AG: pallets received 41, pallets sent 64, damaged 3.
+
+Item 44. Store count of 14 August 2026 at Countersett Labs AG: pallets received 48, pallets sent 69, damaged 0.
+
+Item 45. Store count of 15 August 2026 at Countersett Labs AG: pallets received 55, pallets sent 74, damaged 1.
+
+Item 46. Store count of 16 August 2026 at Countersett Labs AG: pallets received 62, pallets sent 79, damaged 2.
+
+Item 47. Store count of 17 August 2026 at Countersett Labs AG: pallets received 69, pallets sent 84, damaged 3.
+
+Item 48. Store count of 18 August 2026 at Countersett Labs AG: pallets received 76, pallets sent 9, damaged 0.
+
+Item 49. Store count of 19 August 2026 at Countersett Labs AG: pallets received 83, pallets sent 14, damaged 1.
+
+Item 50. Store count of 20 August 2026 at Countersett Labs AG: pallets received 90, pallets sent 19, damaged 2.
+
+Item 51. Store count of 21 August 2026 at Countersett Labs AG: pallets received 97, pallets sent 24, damaged 3.
+
+Item 52. Store count of 22 August 2026 at Countersett Labs AG: pallets received 14, pallets sent 29, damaged 0.
+
+Item 53. Store count of 23 August 2026 at Countersett Labs AG: pallets received 21, pallets sent 34, damaged 1.
+
+Item 54. Store count of 24 August 2026 at Countersett Labs AG: pallets received 28, pallets sent 39, damaged 2.
+
+Item 55. Store count of 25 August 2026 at Countersett Labs AG: pallets received 35, pallets sent 44, damaged 3.
+
+Item 56. Store count of 26 August 2026 at Countersett Labs AG: pallets received 42, pallets sent 49, damaged 0.
+
+Item 57. Store count of 27 August 2026 at Countersett Labs AG: pallets received 49, pallets sent 54, damaged 1.
+
+Item 58. Store count of 28 August 2026 at Countersett Labs AG: pallets received 56, pallets sent 59, damaged 2.
+
+Item 59. Store count of 29 August 2026 at Countersett Labs AG: pallets received 63, pallets sent 64, damaged 3.
+
+Item 60. Store count of 30 August 2026 at Countersett Labs AG: pallets received 70, pallets sent 69, damaged 0.
+
+Item 61. Store count of 1 September 2026 at Countersett Labs AG: pallets received 77, pallets sent 74, damaged 1.
+
+Item 62. Store count of 2 September 2026 at Countersett Labs AG: pallets received 84, pallets sent 79, damaged 2.
+
+Item 63. Store count of 3 September 2026 at Countersett Labs AG: pallets received 91, pallets sent 84, damaged 3.
+
+Item 64. Store count of 4 September 2026 at Countersett Labs AG: pallets received 98, pallets sent 9, damaged 0.
+
+Item 65. Store count of 5 September 2026 at Countersett Labs AG: pallets received 15, pallets sent 14, damaged 1.
+
+Item 66. Store count of 6 September 2026 at Countersett Labs AG: pallets received 22, pallets sent 19, damaged 2.
+
+Item 67. Store count of 7 September 2026 at Countersett Labs AG: pallets received 29, pallets sent 24, damaged 3.
+
+Item 68. Store count of 8 September 2026 at Countersett Labs AG: pallets received 36, pallets sent 29, damaged 0.
+
+Item 69. Store count of 9 September 2026 at Countersett Labs AG: pallets received 43, pallets sent 34, damaged 1.
+
+Item 70. Store count of 10 September 2026 at Countersett Labs AG: pallets received 50, pallets sent 39, damaged 2.
+
+Item 71. Store count of 11 September 2026 at Countersett Labs AG: pallets received 57, pallets sent 44, damaged 3.
+
+Item 72. Store count of 12 September 2026 at Countersett Labs AG: pallets received 64, pallets sent 49, damaged 0.
+
+Item 73. Store count of 13 September 2026 at Countersett Labs AG: pallets received 71, pallets sent 54, damaged 1.
+
+Item 74. Store count of 14 September 2026 at Countersett Labs AG: pallets received 78, pallets sent 59, damaged 2.
+
+Item 75. Store count of 15 September 2026 at Countersett Labs AG: pallets received 85, pallets sent 64, damaged 3.
+
+Item 76. Store count of 16 September 2026 at Countersett Labs AG: pallets received 92, pallets sent 69, damaged 0.
+
+Item 77. Store count of 17 September 2026 at Countersett Labs AG: pallets received 99, pallets sent 74, damaged 1.
+
+Item 78. Store count of 18 September 2026 at Countersett Labs AG: pallets received 16, pallets sent 79, damaged 2.
+
+Item 79. Store count of 19 September 2026 at Countersett Labs AG: pallets received 23, pallets sent 84, damaged 3.
+
+Item 80. Store count of 20 September 2026 at Countersett Labs AG: pallets received 30, pallets sent 9, damaged 0.
+
+Item 81. Store count of 21 September 2026 at Countersett Labs AG: pallets received 37, pallets sent 14, damaged 1.
+
+Item 82. Store count of 22 September 2026 at Countersett Labs AG: pallets received 44, pallets sent 19, damaged 2.
+
+Item 83. Store count of 23 September 2026 at Countersett Labs AG: pallets received 51, pallets sent 24, damaged 3.
+
+Item 84. Store count of 24 September 2026 at Countersett Labs AG: pallets received 58, pallets sent 29, damaged 0.
+
+Item 85. Store count of 25 September 2026 at Countersett Labs AG: pallets received 65, pallets sent 34, damaged 1.
+
+Item 86. Store count of 26 September 2026 at Countersett Labs AG: pallets received 72, pallets sent 39, damaged 2.
+
+Item 87. Store count of 27 September 2026 at Countersett Labs AG: pallets received 79, pallets sent 44, damaged 3.
+
+Item 88. Store count of 28 September 2026 at Countersett Labs AG: pallets received 86, pallets sent 49, damaged 0.
+
+Item 89. Store count of 29 September 2026 at Countersett Labs AG: pallets received 93, pallets sent 54, damaged 1.
+
+Item 90. Store count of 30 September 2026 at Countersett Labs AG: pallets received 10, pallets sent 59, damaged 2.
+
+Item 91. Store count of 1 October 2026 at Countersett Labs AG: pallets received 17, pallets sent 64, damaged 3.
+
+Item 92. Store count of 2 October 2026 at Countersett Labs AG: pallets received 24, pallets sent 69, damaged 0.
+
+Item 93. Store count of 3 October 2026 at Countersett Labs AG: pallets received 31, pallets sent 74, damaged 1.
+
+Item 94. Store count of 4 October 2026 at Countersett Labs AG: pallets received 38, pallets sent 79, damaged 2.
+
+Item 95. Store count of 5 October 2026 at Countersett Labs AG: pallets received 45, pallets sent 84, damaged 3.
+
+Item 96. Store count of 6 October 2026 at Countersett Labs AG: pallets received 52, pallets sent 9, damaged 0.
+
+Item 97. Store count of 7 October 2026 at Countersett Labs AG: pallets received 59, pallets sent 14, damaged 1.
+
+Item 98. Store count of 8 October 2026 at Countersett Labs AG: pallets received 66, pallets sent 19, damaged 2.
+
+Item 99. Store count of 9 October 2026 at Countersett Labs AG: pallets received 73, pallets sent 24, damaged 3.
+
+Item 100. Store count of 10 October 2026 at Countersett Labs AG: pallets received 80, pallets sent 29, damaged 0.
+
+Item 101. Store count of 11 October 2026 at Countersett Labs AG: pallets received 87, pallets sent 34, damaged 1.
+
+Item 102. Store count of 12 October 2026 at Countersett Labs AG: pallets received 94, pallets sent 39, damaged 2.
+
+Item 103. Store count of 13 October 2026 at Countersett Labs AG: pallets received 11, pallets sent 44, damaged 3.
+
+Item 104. Store count of 14 October 2026 at Countersett Labs AG: pallets received 18, pallets sent 49, damaged 0.
+
+Item 105. Store count of 15 October 2026 at Countersett Labs AG: pallets received 25, pallets sent 54, damaged 1.
+
+Item 106. Store count of 16 October 2026 at Countersett Labs AG: pallets received 32, pallets sent 59, damaged 2.
+
+Item 107. Store count of 17 October 2026 at Countersett Labs AG: pallets received 39, pallets sent 64, damaged 3.
+
+Item 108. Store count of 18 October 2026 at Countersett Labs AG: pallets received 46, pallets sent 69, damaged 0.
+
+Item 109. Store count of 19 October 2026 at Countersett Labs AG: pallets received 53, pallets sent 74, damaged 1.
+
+Item 110. Store count of 20 October 2026 at Countersett Labs AG: pallets received 60, pallets sent 79, damaged 2.
+
+Item 111. Store count of 21 October 2026 at Countersett Labs AG: pallets received 67, pallets sent 84, damaged 3.
+
+Item 112. Store count of 22 October 2026 at Countersett Labs AG: pallets received 74, pallets sent 9, damaged 0.
+
+Item 113. Store count of 23 October 2026 at Countersett Labs AG: pallets received 81, pallets sent 14, damaged 1.
+
+Item 114. Store count of 24 October 2026 at Countersett Labs AG: pallets received 88, pallets sent 19, damaged 2.
+
+Item 115. Store count of 25 October 2026 at Countersett Labs AG: pallets received 95, pallets sent 24, damaged 3.
+
+Item 116. Store count of 26 October 2026 at Countersett Labs AG: pallets received 12, pallets sent 29, damaged 0.
+
+Item 117. Store count of 27 October 2026 at Countersett Labs AG: pallets received 19, pallets sent 34, damaged 1.
+
+Item 118. Store count of 28 October 2026 at Countersett Labs AG: pallets received 26, pallets sent 39, damaged 2.
+
+Item 119. Store count of 29 October 2026 at Countersett Labs AG: pallets received 33, pallets sent 44, damaged 3.
+
+Item 120. Store count of 30 October 2026 at Countersett Labs AG: pallets received 40, pallets sent 49, damaged 0.
+
+Item 121. Store count of 1 November 2026 at Countersett Labs AG: pallets received 47, pallets sent 54, damaged 1.
+
+Item 122. Store count of 2 November 2026 at Countersett Labs AG: pallets received 54, pallets sent 59, damaged 2.
+
+Item 123. Store count of 3 November 2026 at Countersett Labs AG: pallets received 61, pallets sent 64, damaged 3.
+
+Item 124. Store count of 4 November 2026 at Countersett Labs AG: pallets received 68, pallets sent 69, damaged 0.
+
+Item 125. Store count of 5 November 2026 at Countersett Labs AG: pallets received 75, pallets sent 74, damaged 1.
+
+Item 126. Store count of 6 November 2026 at Countersett Labs AG: pallets received 82, pallets sent 79, damaged 2.
+
+Item 127. Store count of 7 November 2026 at Countersett Labs AG: pallets received 89, pallets sent 84, damaged 3.
+
+Item 128. Store count of 8 November 2026 at Countersett Labs AG: pallets received 96, pallets sent 9, damaged 0.
+
+Item 129. Store count of 9 November 2026 at Countersett Labs AG: pallets received 13, pallets sent 14, damaged 1.
+
+Item 130. Store count of 10 November 2026 at Countersett Labs AG: pallets received 20, pallets sent 19, damaged 2.
+
+Item 131. Store count of 11 November 2026 at Countersett Labs AG: pallets received 27, pallets sent 24, damaged 3.
+
+Item 132. Store count of 12 November 2026 at Countersett Labs AG: pallets received 34, pallets sent 29, damaged 0.
+
+Item 133. Store count of 13 November 2026 at Countersett Labs AG: pallets received 41, pallets sent 34, damaged 1.
+
+Item 134. Store count of 14 November 2026 at Countersett Labs AG: pallets received 48, pallets sent 39, damaged 2.
+
+Item 135. Store count of 15 November 2026 at Countersett Labs AG: pallets received 55, pallets sent 44, damaged 3.
+
+Item 136. Store count of 16 November 2026 at Countersett Labs AG: pallets received 62, pallets sent 49, damaged 0.
+
+Item 137. Store count of 17 November 2026 at Countersett Labs AG: pallets received 69, pallets sent 54, damaged 1.
+
+Item 138. Store count of 18 November 2026 at Countersett Labs AG: pallets received 76, pallets sent 59, damaged 2.
+
+Item 139. Store count of 19 November 2026 at Countersett Labs AG: pallets received 83, pallets sent 64, damaged 3.
+
+Item 140. Store count of 20 November 2026 at Countersett Labs AG: pallets received 90, pallets sent 69, damaged 0.
+
+Item 141. Store count of 21 November 2026 at Countersett Labs AG: pallets received 97, pallets sent 74, damaged 1.
+
+Item 142. Store count of 22 November 2026 at Countersett Labs AG: pallets received 14, pallets sent 79, damaged 2.
+
+Item 143. Store count of 23 November 2026 at Countersett Labs AG: pallets received 21, pallets sent 84, damaged 3.
+
+Item 144. Store count of 24 November 2026 at Countersett Labs AG: pallets received 28, pallets sent 9, damaged 0.
+
+Item 145. Store count of 25 November 2026 at Countersett Labs AG: pallets received 35, pallets sent 14, damaged 1.
+
+Item 146. Store count of 26 November 2026 at Countersett Labs AG: pallets received 42, pallets sent 19, damaged 2.
+
+Item 147. Store count of 27 November 2026 at Countersett Labs AG: pallets received 49, pallets sent 24, damaged 3.
+
+Item 148. Store count of 28 November 2026 at Countersett Labs AG: pallets received 56, pallets sent 29, damaged 0.
+
+Item 149. Store count of 29 November 2026 at Countersett Labs AG: pallets received 63, pallets sent 34, damaged 1.
+
+Item 150. Store count of 30 November 2026 at Countersett Labs AG: pallets received 70, pallets sent 39, damaged 2.
+
+Item 151. Store count of 1 December 2026 at Countersett Labs AG: pallets received 77, pallets sent 44, damaged 3.
+
+Item 152. Store count of 2 December 2026 at Countersett Labs AG: pallets received 84, pallets sent 49, damaged 0.
+
+Item 153. Store count of 3 December 2026 at Countersett Labs AG: pallets received 91, pallets sent 54, damaged 1.
+
+Item 154. Store count of 4 December 2026 at Countersett Labs AG: pallets received 98, pallets sent 59, damaged 2.
+
+Item 155. Store count of 5 December 2026 at Countersett Labs AG: pallets received 15, pallets sent 64, damaged 3.
+
+Item 156. Store count of 6 December 2026 at Countersett Labs AG: pallets received 22, pallets sent 69, damaged 0.
+
+Item 157. Store count of 7 December 2026 at Countersett Labs AG: pallets received 29, pallets sent 74, damaged 1.
+
+Item 158. Store count of 8 December 2026 at Countersett Labs AG: pallets received 36, pallets sent 79, damaged 2.
+
+Item 159. Store count of 9 December 2026 at Countersett Labs AG: pallets received 43, pallets sent 84, damaged 3.
+
+Item 160. Store count of 10 December 2026 at Countersett Labs AG: pallets received 50, pallets sent 9, damaged 0.
+
+Item 161. Store count of 11 December 2026 at Countersett Labs AG: pallets received 57, pallets sent 14, damaged 1.
+
+Item 162. Store count of 12 December 2026 at Countersett Labs AG: pallets received 64, pallets sent 19, damaged 2.
+
+Item 163. Store count of 13 December 2026 at Countersett Labs AG: pallets received 71, pallets sent 24, damaged 3.
+
+Item 164. Store count of 14 December 2026 at Countersett Labs AG: pallets received 78, pallets sent 29, damaged 0.
+
+Item 165. Store count of 15 December 2026 at Countersett Labs AG: pallets received 85, pallets sent 34, damaged 1.
+
+Item 166. Store count of 16 December 2026 at Countersett Labs AG: pallets received 92, pallets sent 39, damaged 2.
+
+Item 167. Store count of 17 December 2026 at Countersett Labs AG: pallets received 99, pallets sent 44, damaged 3.
+
+Item 168. Store count of 18 December 2026 at Countersett Labs AG: pallets received 16, pallets sent 49, damaged 0.
