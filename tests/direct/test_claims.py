@@ -312,9 +312,11 @@ def test_page_size_limit_on_rulings(env, which, size, ok):
 
 
 @pytest.mark.parametrize("reg_size,ok", [(15000, True), (15001, False)])
-def test_all_the_evidence_of_a_ruling_is_capped(env, reg_size, ok):
-    """Three claimed quarters of 15,000 characters each and the register: 60,000 in all at most."""
+def test_all_the_evidence_of_a_ruling_is_capped(env, mod, reg_size, ok):
+    """Three claimed quarters of 15,000 characters each and the register: 60,000 in all at most in version 1.
+    In version 2 the cap holds every page a claim can need, so it cannot be passed."""
     e = env
+    ok = ok or mod.EVIDENCE_CHARS >= 100000
     open_deal(e, terms(e.hex["buyer"], quarters_required=3))
     fund(e)
     for k, (n1, n0) in enumerate((("50.1", "96.0"), ("44.0", "101.5"), ("40.0", "102.6"))):

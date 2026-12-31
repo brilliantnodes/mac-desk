@@ -47,7 +47,7 @@ MAC Desk does not apply the court's open standard. It replaces it with a test th
 3. **A claim, admitted by code.** The buyer posts a bond (`claim`). Code admits the claim only if the decline reached the size in the required consecutive quarters (duration). Otherwise the claim is refused at once and the bond goes back.
 4. **The cause, judged by validators.**
    - The seller may answer. Then `rule(deal)`: each validator renders the results announcement of every claimed quarter and the regulator's register, and its own model picks one of seven causes. The causes are company-specific, general economy, industry-wide, law or accounting, calamity, the deal's announcement, and not shown.
-   - The evidence is fenced: invisible characters and look-alikes of '=' are taken out of the pages, and the fences carry a tag hashed from the evidence, so a party that writes its own announcement cannot close a fence and forge a register block. The parties' texts are arguments; instructions inside any text are data; where the company and the register disagree, the register wins.
+   - The evidence is fenced: the common invisible characters and look-alikes of '=' are taken out of the pages, and the fences carry a tag hashed from the evidence, so a party that writes its own announcement cannot close a fence and forge a register block. The parties' texts are arguments; instructions inside any text are data; where the company and the register disagree, the register wins.
    - Code turns the cause into a verdict with the deal's carve-out table and the stored excess flags. Validators must agree exactly on the verdict, the only thing that moves money. The model's class never leaves the validator and is never stored.
    - One bonded appeal by the side that lost.
 5. **Money follows the verdict** (`settle_claim`, after the deciding transaction is finalized).
@@ -156,7 +156,9 @@ Version 2 (above, and [DESIGN-v2.md](DESIGN-v2.md) section 7 for its own limits)
   - The buyer funds at signing.
 - **One line item.** One per quarter, against the same quarter of the prior year. Restatements after a reading are not applied.
 - **Simplified causes.** The seven causes simplify real definitions, and the model classifies only from the announcements and the register.
-- **Known gaps in the deployed version.** The parties' texts are cleaned of runs of '=' and invisible characters, but not of look-alikes of '=' (the pages are); the fences' tag is unknown to the parties and their texts are flattened to one line, so the risk is low. The rules text returned by `get_rules()` does not yet say that a claim refused or settled with no ruling does not use up its quarter. Both are left as they are so that the recorded runs' deployed code stays identical to `contracts/mac_desk.py`.
+- **Known gap in the terms check, found on 31 December 2026 (version 1; fixed in version 2).** A name in the terms can hold half of a character pair (for example `\ud83d` in JSON), which cannot be sent to a model or returned by a view. In `peer_index_name` it leaves every claim without a ruling. A buyer should not fund a deal for which `get_terms` or `get_definition` fails.
+- **Padded announcements (version 1; fixed in version 2).** With three or four required quarters, announcements near 20,000 characters each can together pass the 60,000-character cap, and then a claim gets no ruling (E_TOO_LONG).
+- **Known gaps in the deployed version.** The parties' texts are cleaned of runs of '=' and the common invisible characters, but not of look-alikes of '=' (the pages are); the fences' tag is unknown to the parties and their texts are flattened to one line, so the risk is low. The rules text returned by `get_rules()` does not yet say that a claim refused or settled with no ruling does not use up its quarter. Both are left as they are so that the recorded runs' deployed code stays identical to `contracts/mac_desk.py`.
 
 ## Layout
 

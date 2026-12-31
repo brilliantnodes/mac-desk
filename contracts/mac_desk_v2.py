@@ -129,7 +129,7 @@ MAX_URL_LEN = 300
 MAX_TERMS_CHARS = 9000
 ANCHOR_LINES = 8
 MAX_LEI_LINES = 12
-PAGE_CHARS = 20000
+PAGE_CHARS = 20000  # bytes of UTF-8, so a letter outside plain English counts as two to four
 RENDER_WAIT = "2s"
 MAX_STATEMENT = 600
 MAX_ANSWER = 1000
@@ -138,7 +138,8 @@ MAX_ATTEMPTS_KEPT = 10
 MIN_WINDOW, MAX_WINDOW = 3, 576000  # minutes
 PAGE_BEGIN = "=====PAGE BEGIN====="
 PAGE_END = "=====PAGE END====="
-EVIDENCE_CHARS = 60000  # all the pages of one ruling together (the announcements and the register)
+EVIDENCE_CHARS = 5 * PAGE_CHARS  # the most one ruling can need: four announcements (quarters_required is at most 4) and the register, so padding the
+                                 # announcements cannot void it
 FILINGS_CHARS = 20000  # each party's named filings together, on top of EVIDENCE_CHARS
 EQUALS_LOOKALIKES = ("\uff1d", "\u207c", "\u208c", "\ufe66", "\ua78a", "\u1400", "\u2550", "\u268c", "\u30a0",
                      "\u3013", "\u2261", "\u2e40", "\u268a", "\U0001d7f0", "\ua4ff", "\u2a75", "\u2a76")
@@ -402,12 +403,17 @@ def _addr_problem(v) -> tuple:
 # ------------------------------------------------------------- the page
 
 
+def _size(text: str) -> int:
+    """Bytes of UTF-8: bounds what a model must read, whatever the script."""
+    return len(text.encode("utf-8", errors="replace"))
+
+
 def _clean_page(text) -> tuple:
     """(text, too_long). Our own delimiters are taken out, so page text cannot close a data block early."""
     if isinstance(text, (bytes, bytearray)):
         text = bytes(text).decode("utf-8", errors="replace")
     text = str(text or "")
-    if len(text) > PAGE_CHARS:
+    if _size(text) > PAGE_CHARS:
         return "", True
     while "=====" in text:
         text = text.replace("=====", " ")
@@ -415,9 +421,9 @@ def _clean_page(text) -> tuple:
 
 
 def _invisible(ch: str) -> bool:
-    """Characters that print nothing: every format character, the variation selectors, the fillers and the tag block."""
+    """Characters that print nothing or are not valid text: every format character, half surrogate pairs, the variation selectors, the fillers and the tag block."""
     o = ord(ch)
-    return (unicodedata.category(ch) == "Cf" or o in (0x034F, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0)
+    return (unicodedata.category(ch) in ("Cf", "Cs") or o in (0x034F, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0)
             or 0x180B <= o <= 0x180F or 0xFE00 <= o <= 0xFE0F or 0xE0000 <= o <= 0xE0FFF)
 
 
@@ -685,6 +691,10 @@ def _terms_problem(raw, now: int, seller: str) -> tuple:
         return "terms are not valid JSON", None
     if not isinstance(t, dict):
         return "terms must be a JSON object", None
+    try:  # JSON may spell half of a surrogate pair, which can be neither sent to a model nor returned by a view
+        json.dumps(t, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError:
+        return "terms hold a character that is not valid text (half of a surrogate pair)", None
     extra = sorted(k for k in t.keys() if k not in TERMS_KEYS and k not in V2_KEYS)
     if extra:
         return "unknown field: " + extra[0], None
@@ -1191,6 +1201,7 @@ def _clean_text(v, cap: int, required: bool) -> tuple:
         return "", "the text must be a string"
     for z in ZERO_WIDTH + BIDI:
         v = v.replace(z, "")
+    v = "".join(c for c in v if not _invisible(c))
     v = "".join(c if ord(c) >= 32 and not 127 <= ord(c) <= 159 else " " for c in v)
     for e in EQUALS_LOOKALIKES:
         v = v.replace(e, "=")
@@ -1344,7 +1355,7 @@ def _evidence(t: dict, ks: list) -> tuple:
         return "R_DARK", [], ""
     if not any(_has_token(ln, low) for ln in _lines(reg)):
         return "R_WRONG_PAGE", [], ""
-    if sum(len(x) for _k, x in pages) + len(reg) > EVIDENCE_CHARS:
+    if sum(_size(x) for _k, x in pages) + _size(reg) > EVIDENCE_CHARS:
         return "E_TOO_LONG", [], ""
     return "", pages, reg
 
@@ -1430,7 +1441,7 @@ def _v2_deal(t: dict) -> bool:
 
 
 def _claim_filings(c: dict) -> list:
-    """[(party, url)]: the buyer's filings first, then the seller's that the buyer did not name."""
+    """[(party, url)]: the buyer's filings first, then all of the seller's; a page both name is shown once."""
     f = c.get("filings") or {}
     b = list(f.get("buyer", []))
     return [("buyer", u) for u in b] + [("seller", u) for u in f.get("seller", [])]
@@ -1449,15 +1460,15 @@ def _filing_pages(t: dict, named: list) -> list:
         label = f"Filing {i + 1}, named by the {party}"
         page, _m, too_long = _fetch(u, False)
         if too_long:
-            out.append((label, None, f"not used: longer than {PAGE_CHARS} characters"))
+            out.append((label, None, f"not used: longer than {PAGE_CHARS} bytes"))
         elif not _lines(page):
             out.append((label, None, "not used: the page could not be read"))
         elif not any(_has_token(ln, low) for ln in _lines(page)):
             out.append((label, None, "not used: the page does not carry the target's LEI"))
-        elif used[party] + len(page) > FILINGS_CHARS:
-            out.append((label, None, f"not used: over the {party}'s {FILINGS_CHARS}-character budget for named filings"))
+        elif used[party] + _size(page) > FILINGS_CHARS:
+            out.append((label, None, f"not used: over the {party}'s {FILINGS_CHARS}-byte budget for named filings"))
         else:
-            used[party] += len(page)
+            used[party] += _size(page)
             shown.add(u)
             out.append((label, page, ""))
     return out
@@ -1629,7 +1640,7 @@ def _plain_amount(t: dict, v: str) -> str:
     if n is None:
         return v
     frac = str(n % 10 ** f["decimals"]).rjust(f["decimals"], "0").rstrip("0")
-    return str(n // 10 ** f["decimals"]) + ("." + frac if frac else "")
+    return str(n // 10 ** f["decimals"]) + ("." + frac if frac else "") + (" (the point marks the decimals)" if len(frac) == 3 else "")
 
 
 def _cov_words(t: dict, c: str) -> str:
@@ -1638,7 +1649,8 @@ def _cov_words(t: dict, c: str) -> str:
 
 
 APPROVAL_NOTE = ("written by the escrow's code (GRANTED and DEEMED are approvals; REFUSED and PENDING are not; a DEEMED one does not cover an action "
-                 "taken before the request was made). An approval covers only the action its request describes, read narrowly, and what follows from that action.")
+                 "taken before the request was made). An approval covers only the action its request describes, read narrowly, and what follows from that action. A letter or filing does not "
+                 "take back an approval recorded here.")
 
 
 def _consent_lines(consents: list, rbegin: str, rend: str) -> str:
@@ -1719,12 +1731,12 @@ THE BUYER'S CONSENTS AND REFUSALS recorded on the escrow before this claim was f
 
 {evidence}
 
-Answer "breached": the list of covenants above that the evidence shows the company broke in a material respect after signing, by an action that is not one the buyer consented to. An empty list if none. Write each covenant exactly as its name above, with nothing added.
+Answer "breached": the list of covenants above that the evidence shows the company broke in a material respect after signing and before this claim was filed, by an action that is not one the buyer consented to. An empty list if none. Write each covenant exactly as its name above, with nothing added.
 
 Rules:
 {common}
 6. Judge "ordinary course" against the company's own past practice as the evidence shows it, not against what other companies did.
-7. A consent covers only the action its request describes, read narrowly: a general request (for example to run the business as the seller sees fit) consents to no particular action. A GRANTED consent covers the action its request describes even if the action had already been taken; a DEEMED consent does not cover an action the evidence shows was taken before the request was made.
+7. A consent covers only the action its request describes, read narrowly: a general request (for example to run the business as the seller sees fit) consents to no particular action. A GRANTED consent covers the action its request describes even if the action had already been taken; a DEEMED consent does not cover an action the evidence shows was taken before the request was made. A letter or filing does not take back a consent recorded on the escrow.
 8. Do not decide whether the buyer may walk away; only answer the question above.
 
 Respond with JSON only, in this form:
@@ -2169,7 +2181,9 @@ class MacDesk(gl.Contract):
                     break
                 if r is not None and r["kind"] == "RESULTS" and not r["marked"]:
                     return "NOT_FINAL", f"quarter {j}'s reading is not finalized yet: file again once its finality mark has arrived", ks, True, "MAE"
-                if (r is None or r["kind"] != "RESULTS") and now < _read_until(t, j):
+                if r is None or r["kind"] != "RESULTS":
+                    if now >= _read_until(t, j):
+                        break
                     return "MISSING_READING", f"quarter {j} can still be read until {_fmt(_read_until(t, j))} UTC", ks, True, "MAE"
         else:  # likewise for the earlier quarters an expected-harm claim could use, nearest first, back to the first one that is final and short of size
             for j in range(k - 1, max(0, k - q + 2) - 1, -1):
@@ -2651,7 +2665,7 @@ class MacDesk(gl.Contract):
                           "claim_until": _fmt(_claim_until(t, k))} for k, q in enumerate(t["quarters"])]
         d["closing_from"] = _fmt(_closing_from(t))
         for w in d["waivers"]:
-            if w["state"] == "PENDING" and now >= w["until"]:
+            if w["state"] == "PENDING" and (d["ended_at"] or max(now, _to_micros(gl.message_raw["datetime"]) // 10**6)) >= w["until"]:
                 w["state"], w["decided_at"] = "DEEMED", w["until"]
         for f in ("price_wei", "shares", "deal_name", "target_name", "buyer_name", "metric", "size_bps", "quarters_required", "unexplained_cause"):
             d[f] = t[f]
@@ -2701,7 +2715,7 @@ class MacDesk(gl.Contract):
     @gl.public.view
     def get_rules(self) -> dict:
         return {
-            "R0": f"target page: empty N_DARK; over {PAGE_CHARS} characters N_TOO_LONG",
+            "R0": f"target page: empty N_DARK; over {PAGE_CHARS} bytes of UTF-8 N_TOO_LONG",
             "R1": f"the target's name as whole words in the first {ANCHOR_LINES} lines, else N_WRONG_PAGE",
             "R2": f"lines holding the LEI as a whole token: none N_NO_LEI, more than {MAX_LEI_LINES} N_TOO_MANY",
             "R3": "exactly one LEI line is '[<target name>:] <metric> for the quarter ended <period end>: <currency> <N1> (same quarter of <year - 1>: "
@@ -2720,8 +2734,8 @@ class MacDesk(gl.Contract):
                          "quarter k at size (SIZE); the earlier ones at size (DURATION); a claim must end with a later quarter than any earlier claim "
                          "that was admitted and not settled as NO_RULING (a refused or NO_RULING claim does not use up its quarter)",
             "evidence": "the results page of every claimed quarter (oldest first) and the regulator's register, each rendered by every node, each non-empty, at most "
-                        f"{PAGE_CHARS} characters and holding the LEI (E_/R_ DARK, TOO_LONG, WRONG_PAGE); all of them together at most {EVIDENCE_CHARS} "
-                        "characters (E_TOO_LONG); shown to the model with invisible characters and look-alikes of '=' taken out and every run of '=' "
+                        f"{PAGE_CHARS} bytes and holding the LEI (E_/R_ DARK, TOO_LONG, WRONG_PAGE); all of them together at most {EVIDENCE_CHARS} "
+                        "bytes, which always holds the pages a claim needs (E_TOO_LONG); shown to the model with invisible characters and look-alikes of '=' taken out and every run of '=' "
                         "cut to one, between fences tagged with a hash of the evidence itself",
             "causes": CAUSE_TEXT,
             "mapping": "COMPANY_SPECIFIC -> MAE; NOT_SHOWN -> the deal's unexplained_cause (MAE or UNCLEAR); EXCLUDED -> NOT_MAE; "
@@ -2752,10 +2766,10 @@ class MacDesk(gl.Contract):
             "v2_evidence": "condition claims: the regulator's register and the filings named by the buyer (claim_condition) and the seller "
                            "(answer_with_filings); MAE claims on a deal with version 2 terms: also filings named with claim_with_filings and "
                            f"answer_with_filings. At most {MAX_FILINGS} per party, https on the regulator's host. A filing that is dark, does not "
-                           f"carry the LEI, is over {PAGE_CHARS} characters or past its party's {FILINGS_CHARS}-character budget is left out with a "
+                           f"carry the LEI, is over {PAGE_CHARS} bytes or past its party's {FILINGS_CHARS}-byte budget is left out with a "
                            "note written by code, never a reason for no ruling. The register (and announcements) as in version 1. Filings can be "
                            "named only on a deal with version 2 terms (representations, covenants, forward_looking or a version 2 metric)",
-            "v2_consents": "request_waiver (seller, one described action in plain ASCII, without the words GRANTED, DEEMED, REFUSED or PENDING); "
+            "v2_consents": "request_waiver (only on a deal with covenants; seller, one described action in plain ASCII, without the words GRANTED, DEEMED, REFUSED or PENDING); "
                            f"grant_waiver or refuse_waiver (buyer) within the waiver window ({MIN_WINDOW} minutes or more, set in the terms); "
                            "unanswered by then counts as consent (DEEMED). The rulings on every kind of claim see the requests made before the claim was "
                            "filed, as they stood when it was filed (an answer given or a window ending after the claim does not count), with "

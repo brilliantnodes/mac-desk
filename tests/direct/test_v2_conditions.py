@@ -291,7 +291,7 @@ def test_a_dark_register_binds_nothing(env):
 @pytest.mark.parametrize("body, note", [
     ("", "not used: the page could not be read"),
     ("wrong-lei", "not used: the page does not carry the target's LEI"),
-    ("long", "not used: longer than 20000 characters"),
+    ("long", "not used: longer than 20000 bytes"),
 ])
 def test_a_bad_filing_named_by_the_seller_is_left_out_not_a_veto(env, body, note):
     """Audit 11 Dec, C1: a seller naming a dark, foreign or overlong page used to void every ruling (NONE until the deadline)."""
@@ -321,7 +321,7 @@ def test_each_partys_filings_have_their_own_budget(env):
     e.vm.mock_web(r"^.*/8k-1\.html$", {"status": 200, "body": filing_page("ONE" + "f" * 14000)})
     e.vm.mock_web(r"^.*/8k-[23]\.html$", {"status": 200, "body": filing_page("f" * 14000)})
     e.vm.mock_web(r"^.*/8k-4\.html$", {"status": 200, "body": filing_page("SELLERS" + "s" * 19000)})
-    e.vm.mock_llm(r"(?s).*Filing 1, named by the buyer:.*ONE.*Filing 2, named by the buyer: \(not used: over the buyer's 20000-character budget.*"
+    e.vm.mock_llm(r"(?s).*Filing 1, named by the buyer:.*ONE.*Filing 2, named by the buyer: \(not used: over the buyer's 20000-byte budget.*"
                   r"Filing 4, named by the seller:.*SELLERS.*", rep_json(("NO_ENFORCEMENT", "UNTRUE", "LASTING", "COMPANY_SPECIFIC")))
     r = call(e, "rule", 0)
     assert r.get("verdict") == "BREACH", r
