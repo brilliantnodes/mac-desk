@@ -1,0 +1,5 @@
+Medicines Inspectorate - filing system
+Current report, 31 December 2026
+Company: Skelwith Vale Pharma plc (LEI 8945093SKELWITHV0331)
+
+Skelwith Vale Pharma plc shut its Skelwith plant for good on 31 December 2026 at 19:36 UTC. The buyer had consented to this on the escrow at 19:33 UTC on the same day. Until 19:36 UTC all sites were at work.
