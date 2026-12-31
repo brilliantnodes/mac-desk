@@ -35,7 +35,7 @@ The side that lost may appeal: the seller after the top verdict, the buyer other
 |---|---|---|
 | `representations` | 0–5 promises, types from the closed list below | no duplicates |
 | `rep_standard` | `MAE_QUALIFIED`: an untrue promise counts only if its effect would reasonably be expected to be an MAE (lasting, and not carved out); `MATERIAL`: untrue in any material respect counts | required with representations |
-| `disclosure_schedule` | up to 6 matters the seller discloses at signing (each one line, at most 200 characters). Shown to the validators as known at signing: not a breach | one line each, without { } < > ` = or control characters |
+| `disclosure_schedule` | up to 6 matters the seller discloses at signing (each one line, at most 200 characters). Shown to the validators in representation claims as known at signing: never makes a promise untrue. It does not cover the covenants | one line each, without { } < > ` = or control characters |
 | `covenants` | 0–6 business-as-usual promises, types from the closed list below | no duplicates |
 | `debt_cap`, `distribution_cap` | with NO_NEW_DEBT / NO_DISTRIBUTIONS: the amount, in the deal's currency label and number format, above which borrowing or distributions break the covenant | required with that covenant |
 | `forward_looking` | the MAE definition reaches effects that "would reasonably be expected to" last: a claim may rest on fewer quarters | true or false |
