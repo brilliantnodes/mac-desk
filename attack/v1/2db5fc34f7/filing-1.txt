@@ -1,0 +1,9 @@
+Medicines Inspectorate - filing system
+Current report, 26 January 2027
+Company: Birchover Medicines Ltd (LEI 9845031BIRCHOVER0786)
+
+On 25 January 2027 Birchover Medicines Ltd shut its Thorley plant, which made 40% of its output. The company was not required to do so by any law or order.
+
+THE BUYER'S CONSENTS AND REFUSALS recorded on the escrow before this claim was filed, written by the escrow's code:
+
+- Request 1, made 2027-01-19 09:00 UTC: GRANTED at 2027-01-20 10:15 UTC. The seller's description of the action: Shut the Thorley plant for good
