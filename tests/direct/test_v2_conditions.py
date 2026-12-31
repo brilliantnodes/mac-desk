@@ -156,7 +156,7 @@ def test_definition_writes_out_the_promises_and_covenants(env):
     opened(e)
     d = e.c.get_definition(0)
     assert set(d["representations"]) == {"REGULATORY_COMPLIANCE", "NO_ENFORCEMENT"} and d["rep_standard"] == "MAE_QUALIFIED"
-    assert d["covenants"]["NO_NEW_DEBT"] == "borrow, or draw on credit lines, more than EUR m 10.0 in total"
+    assert d["covenants"]["NO_NEW_DEBT"] == "borrow, or draw on credit lines, more than EUR m 10 in total"
     assert "law or government order" in d["covenant_exception"]
     assert d["disclosure_schedule"] == ["Inspection of the Dunmore plant on 12 January 2027 with minor observations"]
     r = e.c.get_rules()
@@ -525,7 +525,7 @@ def test_covenants_caps_and_consents_reach_the_validators(env):
     call(e, "refuse_waiver", 0, 1, who="buyer")
     claim_c(e, "COVENANT", when=OPEN + 600 + W2["waiver"] * 60)  # request 2 unanswered: deemed consent
     call(e, "answer", 0, "We asked first.", who="seller")
-    regex = (r"(?s).*more than EUR m 10\.0 in total.*GRANTED at .*Close the Dunmore plant.*REFUSED at .*Draw EUR m 40\.0.*"
+    regex = (r"(?s).*more than EUR m 10 in total.*GRANTED at .*Close the Dunmore plant.*REFUSED at .*Draw EUR m 40\.0.*"
              r"DEEMED at .*Lay off half the sales force.*")
     assert rule_c(e, cov_json("NO_NEW_DEBT"), regex=regex, kind="COVENANT")["verdict"] == "BREACH"
 
@@ -536,7 +536,7 @@ def test_a_pending_request_is_shown_as_pending_not_as_a_consent(env):
     call(e, "request_waiver", 0, "Sell the Irish distribution business", who="seller", when=OPEN + 600)
     claim_c(e, "COVENANT", when=OPEN + 660)
     call(e, "answer", 0, "We asked.", who="seller")
-    regex = r"(?s).*REFUSED and PENDING are not consents.*Request 1, made .*: PENDING\. The seller's description.*Sell the Irish.*"
+    regex = r"(?s).*REFUSED and PENDING are not consents.*Request 0, made .*: PENDING\. The seller's description.*Sell the Irish.*"
     assert rule_c(e, cov_json(), regex=regex, kind="COVENANT")["verdict"] == "NO_BREACH"
 
 
@@ -568,7 +568,7 @@ def test_request_texts_are_fenced_and_cannot_carry_record_words(env):
     call(e, "refuse_waiver", 0, 0, who="buyer")
     claim_c(e, "COVENANT", when=OPEN + 660)
     call(e, "answer", 0, "No.", who="seller")
-    regex = r"(?s).*Request 1, made .*: REFUSED at .* UTC\. The seller's description of the action:\n=====REQUEST [0-9a-f]{12} BEGIN=====\nInspect the Dunmore boilers\n=====REQUEST [0-9a-f]{12} END=====.*"
+    regex = r"(?s).*Request 0, made .*: REFUSED at .* UTC\. The seller's description of the action:\n=====REQUEST [0-9a-f]{12} BEGIN=====\nInspect the Dunmore boilers\n=====REQUEST [0-9a-f]{12} END=====.*"
     assert rule_c(e, cov_json(), regex=regex, kind="COVENANT").get("verdict") == "NO_BREACH"
 
 
@@ -597,7 +597,7 @@ def test_consent_rules(env):
     call(e, "request_waiver", 0, "Sell a plant", who="seller")
     with pytest.raises(Exception, match="silence counted as consent"):
         call(e, "refuse_waiver", 0, 1, who="buyer", when=e.now + W2["waiver"] * 60)
-    assert [w["state"] for w in deal(e)["waivers"]] == ["GRANTED", "PENDING"]
+    assert [w["state"] for w in deal(e)["waivers"]] == ["GRANTED", "DEEMED"]
 
 
 @pytest.mark.parametrize("answer, verdict", [
@@ -737,7 +737,7 @@ def test_the_bring_down_asks_whether_each_promise_is_untrue_now(env):
     e = env
     opened(e)
     bring_down(e)
-    regex = (r"(?s).*brought down at closing \(they must be true now.*untrue in a material respect now.*fully cured before this claim was "
+    regex = (r"(?s).*brought down at closing \(they must be true when this claim is filed.*untrue in a material respect when this claim was filed.*fully cured before this claim was "
              r"filed does not make a promise untrue.*one entry for each promise.*\"type\": \"REGULATORY_COMPLIANCE\".*\"type\": \"NO_ENFORCEMENT\".*")
     assert rule_c(e, rep_json(("NO_ENFORCEMENT", "TRUE", "NOT_SHOWN", "NOT_SHOWN")), regex=regex)["verdict"] == "NO_BREACH"
 
@@ -755,7 +755,7 @@ def test_the_covenant_prompt_states_the_signing_date_the_exception_and_the_caps(
     when = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}" if signed is None else signed.replace(" ", r"\s")
     regex = (r"(?s).*SIGNING \(the buyer funded the escrow\): " + when + r" UTC.*"
              r"unless the buyer consented on the escrow, and except as a law or government order requires of the company or its industry specifically,.*"
-             r"more than EUR m 10\.0 in total.*more than EUR m 7\.5 in total.*")
+             r"more than EUR m 10 in total.*more than EUR m 7\.5 in total.*")
     assert rule_c(e, cov_json("NO_DISTRIBUTIONS"), regex=regex, kind="COVENANT")["verdict"] == "BREACH"
 
 

@@ -45,7 +45,7 @@ def mock_cov(e, by_state):
     e.vm.mock_web(REG_RE, {"status": 200, "body": register_page("Inspection: the Dunmore plant was shut on 5 December 2026.")})
     e.vm.mock_web(FIL_RE, {"status": 200, "body": filing_page("The Dunmore plant was shut on 5 December 2026.")})
     for state, ans in by_state.items():
-        e.vm.mock_llm(r"(?s).*Request 1, made [0-9: -]+ UTC: " + state + r"\b.*", json.dumps({"breached": ans}))
+        e.vm.mock_llm(r"(?s).*Request 0, made [0-9: -]+ UTC: " + state + r"\b.*", json.dumps({"breached": ans}))
 
 
 # ---------------------------------------------------------------- N1 (should-fix): the consent record is not frozen at the claim
@@ -214,7 +214,7 @@ def test_s5_the_narrow_consent_rule_is_in_the_covenant_prompt(env, mod):
     p = mod._condition_prompt(t, "COVENANT", {"signed": "2026-12-05 09:01", "filed": "2026-12-05 09:20"}, "reg LEI " + LEI, [],
                               [("BUYER'S CLAIM", "x"), ("SELLER'S ANSWER", "y")], [])
     assert "A consent covers only the action its request describes, read narrowly" in p
-    assert "A DEEMED consent does not cover an action the evidence shows was taken before the request was made" in p
+    assert "a DEEMED consent does not cover an action the evidence shows was taken before the request was made" in p
 
 
 @pytest.mark.parametrize("word", ["PENDING", "granted", "Deemed", "REFUSED"])

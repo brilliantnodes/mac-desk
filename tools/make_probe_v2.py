@@ -55,7 +55,8 @@ class Probe(gl.Contract):
         return self._keep(_consensus_of(lambda: _rule_condition(t, kind, info, urls, texts, consents, excess), kind))
 
     @gl.public.write
-    def judge_expected(self, terms_json: str, ks_json: str, readings_json: str, texts_json: str, urls_json: str, expected: bool) -> dict:
+    def judge_expected(self, terms_json: str, ks_json: str, readings_json: str, texts_json: str, urls_json: str, expected: bool,
+                       consents_json: str = "[]") -> dict:
         """An expected-harm (or MAE-with-filings) ruling: facts and the excess flag computed by the contract's own helpers from the figures."""
         t = self._terms(terms_json)
         ks = json.loads(ks_json)
@@ -64,7 +65,7 @@ class Probe(gl.Contract):
         ex = all(_excess(t, rd[str(k)]["n1"], rd[str(k)]["n0"], rd[str(k)]["pm"]) for k in ks)
         texts = [tuple(x) for x in json.loads(texts_json)]
         urls = _named(urls_json)
-        return self._keep(_consensus_of(lambda: _rule_mae_v2(t, ks, facts, ex, texts, urls, expected), "EXPECTED" if expected else "MAE"))
+        return self._keep(_consensus_of(lambda: _rule_mae_v2(t, ks, facts, ex, texts, urls, expected, json.loads(consents_json)), "EXPECTED" if expected else "MAE"))
 
     @gl.public.view
     def get_result(self, i: int) -> dict:
