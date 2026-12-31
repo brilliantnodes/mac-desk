@@ -16,6 +16,8 @@ Fictional companies, regulator and index. Test GEN only. Not legal or investment
 
 ## Version 2: more than the Material Adverse Effect
 
+**Status on 1 January 2027: parked, not released.** A third independent live attack found faults that this build does not fix. A made-up "second page of the register" typed into a party's answer can be believed by the validators, and an invisible or look-alike letter in `peer_index_name` leaves the buyer without a claim. The statements below and in DESIGN-v2.md about forged evidence, and the "fixed in version 2" notes under the limits, do not fully hold. Do not use it for a deal.
+
 On this branch, [`contracts/mac_desk_v2.py`](contracts/mac_desk_v2.py) adds three more ways out that real deals turned on: the **bring-down** of five listed seller representations (Akorn, Channel Medsystems), six listed **business-as-usual covenants** with the buyer's consents recorded on chain (AB Stable, Snow Phipps), and **expected harm**, an MAE that "would reasonably be expected" to last, on fewer quarters (IBP, Hexion). Version 1's contract is unchanged.
 
 - Design: [DESIGN-v2.md](DESIGN-v2.md). Results page: https://brilliantnodes.github.io/mac-desk/v2.html. Try page: https://brilliantnodes.github.io/mac-desk/try-v2.html
